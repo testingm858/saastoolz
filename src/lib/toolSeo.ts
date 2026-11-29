@@ -71,7 +71,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "pdf-split": {
     title: "Split PDF Online Free — Extract Pages, No Signup | SaaSToolz",
     metaDescription:
-      "Split a PDF into a custom page range, equal-sized chunks, or specific page numbers. Free, instant, no signup.",
+      "Split PDF files online for free — extract pages or split by range in seconds. No signup, no watermark, files deleted within 1 hour.",
     intro:
       "Split PDF breaks one PDF into multiple files — pull out a range of pages, cut it into equal-sized chunks, or extract specific page numbers — without installing anything. Files are uploaded securely and deleted from our servers within 1 hour.",
     steps: [
@@ -155,7 +155,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "image-convert": {
     title: "Convert Images Free — JPG, PNG, WebP, AVIF | SaaSToolz",
     metaDescription:
-      "Convert images between JPG, PNG, WebP and AVIF in one click. Free, fast, no signup, no software to install.",
+      "Convert images between JPG, PNG, WebP and AVIF online, free — no signup, no software to install, files deleted within 1 hour.",
     intro:
       "Image Converter switches an image between JPG, PNG, WebP and AVIF formats — useful when a website needs a specific format, a design tool won't accept your current one, or you want the smaller file sizes that WebP/AVIF offer over JPG/PNG.",
     steps: [
