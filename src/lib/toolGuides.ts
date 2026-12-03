@@ -66,6 +66,45 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           "Combining several PDFs adds their file sizes together, so a merge of five already-large scanned documents can end up too big to email even though none of the originals were individually. If that happens, run the result through Compress PDF afterward — merge first, then compress, so you're only compressing once instead of five separate times.",
         ],
       },
+      {
+        title: "A worked example: assembling a job application",
+        paragraphs: [
+          "Say you're applying for a job and have three separate files: a 3-page cover letter, a 2-page CV, and a 1-page references sheet. Upload all three, drag them into the order cover letter → CV → references, and merge — the output is a single 6-page PDF in exactly that order, ready to attach to one email or upload to one application form instead of three.",
+          "The same pattern applies to any multi-document submission: a grant application with a form, supporting letter, and budget sheet; a set of scanned receipts for an expense claim; or a contract plus its signed appendices. Whatever the source files, the rule is the same — the final page order matches the order you arranged the thumbnails in before clicking merge.",
+        ],
+      },
+      {
+        title: "File size and limits",
+        list: {
+          items: [
+            "**Upload limit:** up to 20 MB per file without signing in (higher limits apply for signed-in and paid accounts).",
+            "**How many files:** no cap on the number of PDFs you merge in one pass — very large batches just take a few seconds longer.",
+            "**Resulting size:** the merged file's size is roughly the sum of the originals, since content is copied in rather than re-compressed. If the result is too large to email, run it through Compress PDF afterward.",
+          ],
+        },
+      },
+      {
+        title: "Merging a PDF on iPhone or Android",
+        paragraphs: [
+          "There's no app to install — the tool works the same way in your phone's browser (Safari on iPhone, Chrome on Android) as it does on desktop.",
+        ],
+        list: {
+          ordered: true,
+          items: [
+            "Open the Merge PDF page in your phone's browser.",
+            "Tap the upload area and choose **Browse** (or **Files** on iPhone) to select your PDFs from storage, a cloud drive, or — on Android — \"Recent\" downloads.",
+            "Drag the thumbnails into order with your finger, the same way you would with a mouse.",
+            "Tap merge, then download or share the result directly to another app (Mail, WhatsApp, Drive) using your phone's share sheet.",
+          ],
+        },
+      },
+      {
+        title: "Will bookmarks, links and form fields survive?",
+        paragraphs: [
+          "No, not reliably. Merging copies each page's visible content — text, images, layout — into the new file, but it does not carry over a source document's bookmarks (its outline/table-of-contents panel) or its fillable form fields as working form fields. If a source PDF has an interactive form, the fields may appear visually on the merged page but won't necessarily still function as fillable fields in the result.",
+          "Links that point to a page within the same source document also aren't guaranteed to still resolve correctly once that document's pages are renumbered inside the merged file. If bookmarks, a table of contents, or working form fields matter for your use case, treat the merged output as a flattened, read-focused document rather than an interactive one — and check it after merging rather than assuming it carried over.",
+        ],
+      },
     ],
   },
 
@@ -113,6 +152,32 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "Keeping files small from the start",
         paragraphs: [
           "If you're the one creating the original document (not just compressing someone else's), scanning at 150–200 DPI instead of 300+ for anything that isn't a photograph avoids the problem entirely — most scanning apps default higher than necessary for a document that's only going to be read on a screen.",
+        ],
+      },
+      {
+        title: "Compressing to a specific size target",
+        paragraphs: [
+          "Most portals state a hard cap rather than \"as small as possible,\" so pick the level by the number you're up against, not by habit.",
+        ],
+        list: {
+          items: [
+            "**Need under 5 MB** (a typical email attachment or portal cap): start with Recommended — it re-encodes embedded photos at JPEG quality 82 with a 3200px cap, which clears most email-size limits on an image-heavy document without a visible quality drop.",
+            "**Need under 2 MB** (a strict upload cap): use Smallest — it drops to quality 65 with an 1800px cap, roughly 215 DPI on an A4 page, which is still legible for on-screen reading and ordinary printing but will look soft if you zoom in close.",
+            "**Still over the limit after Smallest:** the file likely has very many pages or very large embedded photos rather than a compression-level problem — consider Split PDF to send it in parts, or review whether every page needs to be in full color.",
+          ],
+        },
+      },
+      {
+        title: "Compressing a scanned document specifically",
+        paragraphs: [
+          "Scanned pages are the case compression helps the most, because the entire page is one large embedded image rather than mostly-lightweight text. A multi-page scan saved at a scanner's default 300 DPI setting routinely compresses by well over half at the Recommended level, and more again at Smallest, since the fine detail a flatbed scanner captures is far beyond what a screen or an ordinary office printer can actually render.",
+          "The trade-off to watch for on a scanned document specifically: if the scan contains small, dense text (a contract's fine print, a receipt), check that text is still readable after compressing at Smallest before relying on it — Lossless is the safer choice for anything where every character matters and the file-size saving isn't the priority.",
+        ],
+      },
+      {
+        title: "When compression won't help",
+        paragraphs: [
+          "A PDF exported directly from Word, Google Docs, or a similar app, with no scanned pages or embedded photos, is usually already small — a few hundred kilobytes for dozens of pages of plain text — because text and vector content barely contribute to file size in the first place. Running it through Compress PDF typically won't shrink it much further, since there isn't a large image to re-encode. If a text-only PDF is unexpectedly large, the more likely cause is an embedded font set or a background image you may not realize is there, rather than something this tool's settings can fix.",
         ],
       },
     ],
@@ -2011,8 +2076,23 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "Why two word counters can give you different numbers",
         paragraphs: [
-          "Counting words depends on small decisions that are rarely spelled out: whether a hyphenated word counts as one or two, whether a standalone number counts, and how the text is split in the first place. This page does not state its exact word-splitting rule, so if your count must match another tool's exactly, compare the two on a short sample first.",
+          "This tool counts words by splitting on whitespace: any run of spaces, tabs or line breaks separates one word from the next. A hyphenated word like \"well-known\" counts as a single word, and a standalone number like \"42\" counts as a word too — neither is split further. If you're matching a limit set by a different tool, compare the two on a short sample first, since not every word counter uses the same rule.",
           "Sentences are counted by splitting on periods, question marks and exclamation points, so abbreviations such as \"Dr.\" or \"e.g.\" can shift the count by one. Paragraphs are counted by blank lines, so a draft separated by single line breaks may count as one long paragraph — add a blank line between paragraphs and run again.",
+        ],
+      },
+      {
+        title: "How long should it be? A length guide",
+        table: {
+          headers: ["Content", "Typical target"],
+          rows: [
+            ["Essay / academic assignment", "1,500–2,000 words (check your own brief — this varies widely)"],
+            ["Blog post (SEO-focused)", "1,000–1,500+ words, depending on topic depth"],
+            ["Meta description", "120–155 characters — see the guide below"],
+            ["Post on X / Twitter", "280 characters"],
+          ],
+        },
+        paragraphs: [
+          "For the meta description specifically — the snippet shown under a page's title in search results — see [How to Write a Meta Description That Gets Clicks](/blog/how-to-write-a-meta-description-that-gets-clicks) for the full character-limit breakdown and a formula for writing one that earns the click.",
         ],
       },
       {
@@ -2439,6 +2519,20 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           ],
         },
       },
+      {
+        title: "Healthy weight range by height",
+        paragraphs: [
+          "The normal-BMI band (18.5–24.9) applied to a few common heights — the same calculation the tool runs for your exact height:",
+        ],
+        table: {
+          headers: ["Height", "Normal-BMI weight range (kg)", "Normal-BMI weight range (lb)"],
+          rows: [
+            ["160 cm (5'3\")", "47.4–63.7 kg", "104–141 lb"],
+            ["170 cm (5'7\")", "53.5–72.0 kg", "118–159 lb"],
+            ["180 cm (5'11\")", "59.9–80.7 kg", "132–178 lb"],
+          ],
+        },
+      },
     ],
   },
 
@@ -2518,6 +2612,33 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         paragraphs: [
           "Check the monthly EMI against your budget first, but read the total interest too — on a long term it can be a large share of what you pay. A shorter term raises the monthly payment but usually cuts total interest sharply; a longer term does the opposite. The calculator shows both sides of that trade-off in numbers.",
           "This tool gives general estimates for informational purposes only and isn't financial advice. Consult a qualified financial advisor or your lender before making financial decisions.",
+        ],
+      },
+      {
+        title: "A worked example",
+        paragraphs: [
+          "Borrow $10,000 at a 10% annual rate over 60 months (5 years), and the calculator returns an EMI of $212.47 a month. Over the full 60 payments that totals $12,748.20 — $2,748.20 of it interest, on top of the $10,000 you borrowed.",
+        ],
+      },
+      {
+        title: "Same loan, different terms",
+        paragraphs: [
+          "The term you choose changes the shape of that cost more than most people expect. Here's the same $10,000 at 10% across four terms:",
+        ],
+        table: {
+          headers: ["Term", "Monthly EMI", "Total interest"],
+          rows: [
+            ["24 months", "$461.45", "$1,074.80"],
+            ["36 months", "$322.67", "$1,616.12"],
+            ["48 months", "$253.63", "$2,174.24"],
+            ["60 months", "$212.47", "$2,748.20"],
+          ],
+        },
+      },
+      {
+        title: "Shorter vs. longer term: the actual trade-off",
+        paragraphs: [
+          "Going from 24 to 60 months roughly cuts the monthly payment in half — but more than doubles the total interest paid, since the balance sits outstanding (and accruing interest) for over twice as long. Neither term is \"correct\": a shorter one minimizes total cost if the higher payment fits your budget, while a longer one frees up monthly cash flow at a real, calculable price. Run your own numbers both ways before choosing — the total-interest column, not the monthly payment, is where the actual cost of a longer term shows up.",
         ],
       },
     ],

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
-import { Eye, Wrench } from "lucide-react";
+import { Eye, Wrench, BookOpen } from "lucide-react";
 import { getToolById, FREE_TOOLS, CATEGORY_META } from "@/lib/tools";
 import { getToolSeo, RELATED_TOOL_OVERRIDES } from "@/lib/toolSeo";
 import { isFileTool } from "@/lib/file-tools";
@@ -53,6 +53,18 @@ const DISCLAIMER_TOOLS: Record<string, "medical" | "financial" | "legal"> = {
   "contract-builder": "legal",
 };
 
+// Contextual "Guide:" link to this tool's matching blog deep-dive — only the
+// 6 priority pages audited 2026-12-03 have a verified matching post so far;
+// add an entry here only once a specific post actually exists for the tool.
+const TOOL_GUIDE_LINKS: Record<string, { href: string; label: string }> = {
+  "bmi-calculator": { href: "/blog/bmi-explained-what-it-does-and-does-not-tell-you", label: "BMI Explained: What It Does and Doesn't Tell You" },
+  "loan-calculator": { href: "/blog/how-loan-emi-works", label: "How Loan EMI Actually Works" },
+  "word-counter": { href: "/blog/word-count-guide-how-long-should-your-text-be", label: "Word Count Guide: How Long Should Your Text Be?" },
+  "pdf-merge": { href: "/blog/how-to-merge-pdf-files-online-free", label: "How to Merge PDF Files Online for Free" },
+  "pdf-compress": { href: "/blog/compress-pdf-without-losing-quality", label: "How to Compress a PDF Without Losing Quality" },
+  "invoice-generator": { href: "/blog/how-to-create-a-free-professional-invoice-online-no-signup-required", label: "Create a Professional Invoice Online Free" },
+};
+
 // PRO tools are hidden site-wide — only free tools get a page at all
 // (isPremium is still checked below as a hard gate for any tool reached by
 // a stale/direct link, e.g. an old bookmark to a Pro tool's URL).
@@ -88,6 +100,13 @@ export default async function ToolPage({ params }: Props) {
   if (!tool || tool.isPremium) notFound();
 
   const catMeta = CATEGORY_META[tool.category];
+  // The "pdf" and "calculator" categories now have a dedicated, deeper hub
+  // page (built 2026-12-03) in addition to their plain /category listing —
+  // point the breadcrumb and the Related block's "see all" link at the hub
+  // for those two categories specifically; everything else still goes to
+  // its /category page.
+  const categoryHref =
+    tool.category === "pdf" ? "/tools/pdf-tools" : tool.category === "calculator" ? "/tools/calculators" : `/category/${tool.category}`;
   const relatedOverrideIds = RELATED_TOOL_OVERRIDES[tool.id];
   const relatedTools = relatedOverrideIds
     ? relatedOverrideIds.map((id) => getToolById(id)).filter((t) => t != null)
@@ -152,7 +171,7 @@ export default async function ToolPage({ params }: Props) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-          { "@type": "ListItem", position: 2, name: catMeta?.label ?? tool.category, item: `${BASE_URL}/category/${tool.category}` },
+          { "@type": "ListItem", position: 2, name: catMeta?.label ?? tool.category, item: `${BASE_URL}${categoryHref}` },
           { "@type": "ListItem", position: 3, name: tool.name, item: toolUrl },
         ],
       },
@@ -200,7 +219,7 @@ export default async function ToolPage({ params }: Props) {
       <nav className="text-sm text-gray-400 mb-6 flex items-center gap-2">
         <Link href="/" className="hover:text-gray-600">Home</Link>
         <span>/</span>
-        <Link href={`/category/${tool.category}`} className="hover:text-gray-600">{catMeta?.label}</Link>
+        <Link href={categoryHref} className="hover:text-gray-600">{catMeta?.label}</Link>
         <span>/</span>
         <span className="text-gray-700">{tool.name}</span>
       </nav>
@@ -210,7 +229,7 @@ export default async function ToolPage({ params }: Props) {
         <div className="flex items-center gap-3 mb-3">
           <span className="text-4xl">{tool.icon}</span>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">{tool.name}</h1>
+            <h1 className="text-2xl font-bold text-gray-900">{seo.h1 ?? tool.name}</h1>
             <p className="text-gray-500 text-sm mt-0.5">{tool.description}</p>
           </div>
         </div>
@@ -230,7 +249,16 @@ export default async function ToolPage({ params }: Props) {
       </div>
 
       {/* Short explanation of what the tool does */}
-      <p className="text-gray-600 leading-relaxed mb-8 max-w-3xl">{intro}</p>
+      <p className={`text-gray-600 leading-relaxed max-w-3xl ${TOOL_GUIDE_LINKS[tool.id] ? "mb-3" : "mb-8"}`}>{intro}</p>
+
+      {TOOL_GUIDE_LINKS[tool.id] && (
+        <Link
+          href={TOOL_GUIDE_LINKS[tool.id].href}
+          className="inline-flex items-center gap-1.5 text-sm text-violet-600 hover:text-violet-700 hover:underline mb-8"
+        >
+          <BookOpen className="w-3.5 h-3.5" /> Guide: {TOOL_GUIDE_LINKS[tool.id].label}
+        </Link>
+      )}
 
       {tool.id === "webhook-tester" ? (
         <WebhookTesterClient />
@@ -295,9 +323,16 @@ export default async function ToolPage({ params }: Props) {
       {/* Related tools */}
       {relatedTools.length > 0 && (
         <div className="mt-14">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">
-            {relatedOverrideIds ? "Related SaaSToolz tools" : `Related ${catMeta?.label}`}
-          </h2>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-bold text-gray-900">
+              {relatedOverrideIds ? "Related SaaSToolz tools" : `Related ${catMeta?.label}`}
+            </h2>
+            {(tool.category === "pdf" || tool.category === "calculator") && (
+              <Link href={categoryHref} className="text-sm text-violet-600 hover:text-violet-700 font-medium whitespace-nowrap">
+                See all {catMeta?.label} →
+              </Link>
+            )}
+          </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
             {relatedTools.map((t) => (
               <ToolCard

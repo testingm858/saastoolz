@@ -4,15 +4,25 @@
 // per tool, not templated filler; this only standardizes the layout.
 
 import type { ReactNode } from "react";
+import NextLink from "next/link";
 import type { ToolGuide, GuideListItem } from "@/lib/toolGuides";
 
-// Tiny inline "**bold**" parser so guide content can be authored as plain
-// strings (in toolGuides.ts) without reaching for dangerouslySetInnerHTML.
+// Tiny inline "**bold**" / "[text](/url)" parser so guide content can be
+// authored as plain strings (in toolGuides.ts) without reaching for
+// dangerouslySetInnerHTML.
 function renderInline(text: string): ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) {
+      return (
+        <NextLink key={i} href={link[2]} className="text-violet-600 hover:underline">
+          {link[1]}
+        </NextLink>
+      );
     }
     return <span key={i}>{part}</span>;
   });

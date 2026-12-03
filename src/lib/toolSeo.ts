@@ -21,13 +21,20 @@ export interface ToolSeoContent {
   intro: string;
   steps: string[];
   faqs: ToolFaq[];
+  // Optional — the visible <h1>. Falls back to the tool's short registry
+  // `name` (e.g. "BMI Calculator") when absent. Most tools don't need this:
+  // the short name reads fine as an H1. A handful of priority pages get a
+  // longer, keyword-bearing H1 distinct from the nav/breadcrumb/card label,
+  // which must stay short — so this only overrides the <h1>, nothing else.
+  h1?: string;
 }
 
 // ─── Hand-authored overrides — highest-traffic tool per category+intent ───────
 
 const OVERRIDES: Record<string, ToolSeoContent> = {
   "pdf-merge": {
-    title: "Merge PDF Files Online Free, No Signup | SaaSToolz",
+    title: "Merge PDF Files Online Free — Combine PDFs | SaaSToolz",
+    h1: "Merge PDF Files Into One Document — Free",
     metaDescription:
       "Combine multiple PDF files into one document in seconds. Drag, drop, reorder pages, and download — free, no signup, no watermark.",
     intro:
@@ -45,10 +52,16 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "The merged file is too large to email — what now?", a: "Run it through Compress PDF after merging. Merging combines file sizes, so five large scans merged together can exceed limits none of them hit individually." },
       { q: "What's the difference between merging and organizing?", a: "Merge combines multiple separate files into one; Organize reorders pages within a single file you already have, without adding or removing any." },
       { q: "Is my data safe when using this tool?", a: "Yes. Files are processed securely and deleted from our servers within 1 hour — nothing is stored long-term." },
+      { q: "Can I merge PDFs on my phone?", a: "Yes — it works the same way in your phone's browser as on desktop, with no app to install. Upload from your phone's storage or a cloud drive, arrange the thumbnails with your finger, and merge." },
+      { q: "Will bookmarks or links survive the merge?", a: "Not reliably. Page content copies over exactly, but a source document's bookmarks (table of contents) and working form fields aren't carried over as interactive elements — treat the result as a flattened document rather than an interactive one." },
+      { q: "What's the file size limit per PDF?", a: "Up to 20 MB per file without signing in; higher limits apply for signed-in and paid accounts. There's no limit on how many files you merge in one pass." },
+      { q: "Can I merge scanned documents with regular digital PDFs?", a: "Yes — the tool doesn't care how each source PDF was created. A scanned page and a digitally-exported page merge into the same output with no special handling needed." },
+      { q: "Do all the PDFs need to be the same page size?", a: "No. Each page keeps its own original dimensions in the merged file, so you can combine a US Letter document with an A4 one without resizing anything first." },
     ],
   },
   "pdf-compress": {
     title: "Compress PDF Online Free — Reduce File Size | SaaSToolz",
+    h1: "Compress PDF Online — Reduce File Size Free",
     metaDescription:
       "Shrink large PDF files for email or upload limits without losing readability. Choose a compression level, download instantly — free, no signup.",
     intro:
@@ -66,6 +79,11 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "What actually makes a PDF large in the first place?", a: "Embedded images almost always dominate — especially scanned pages saved at high resolution. Embedded fonts and page count matter too, but far less." },
       { q: "Which compression level should I pick?", a: "Recommended for most cases. Text stays selectable and sharp at every level. Use Lossless if no image may change at all; use Smallest only when you're up against a hard size limit, like a 5MB upload cap." },
       { q: "Is my data safe when using this tool?", a: "Yes. Files are processed securely and deleted from our servers within 1 hour." },
+      { q: "Can I compress several PDFs at once?", a: "No — this tool processes one PDF at a time. For multiple files, compress each one individually, one after another." },
+      { q: "Is there a file size limit for the PDF I upload?", a: "Up to 20 MB without signing in; higher limits apply for signed-in and paid accounts." },
+      { q: "Can I target an exact size, like \"under 2 MB\"?", a: "There's no direct size input — pick the level closest to your target instead: Recommended typically clears a 5 MB cap, and Smallest typically clears a 2 MB cap on an image-heavy PDF. If you're still over after Smallest, the file likely has unusually large or numerous images rather than a setting to adjust." },
+      { q: "Will compressing a text-only PDF do much?", a: "Usually not. Compression mainly re-encodes embedded images, so a PDF exported straight from Word or Docs with no scanned pages or photos is already small and won't shrink much further." },
+      { q: "Will compressing remove any pages or content?", a: "No — compression only changes how embedded images are encoded. Page count, text, and layout stay exactly as they were; nothing is deleted." },
     ],
   },
   "pdf-split": {
@@ -238,6 +256,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   },
   "word-counter": {
     title: "Word Counter Online Free — Words & Reading Time | SaaSToolz",
+    h1: "Free Word Counter — Words, Characters & Reading Time",
     metaDescription:
       "Count words, characters, sentences and paragraphs free — plus estimated reading time at 200 words per minute. Instant, no signup, nothing stored.",
     intro:
@@ -257,12 +276,17 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "Is this tool free to use?", a: "Yes — completely free, with no signup required." },
       { q: "Do I need to click \"Run\" after every edit?", a: "Yes, if you want the counts to reflect your latest text. You can keep editing and re-run any time — the numbers on screen are from your last run, not a live update." },
       { q: "Can I upload a Word document or PDF instead of pasting?", a: "There is no file upload — you paste or type your text directly into the box. To count a document, open it, copy the text you want counted, and paste it in." },
-      { q: "Why does another word counter give me a different number for the same text?", a: "Different tools split text into words in slightly different ways — for example, how they treat hyphenated words or standalone numbers — and this page does not state its exact word-splitting rule. For a strict limit, check your text in the tool the limit will be judged against." },
+      { q: "Why does another word counter give me a different number for the same text?", a: "This tool splits words on whitespace — a hyphenated word like \"well-known\" counts as one word, and a standalone number counts as a word too. Other tools sometimes split differently, so for a strict limit, check your text in the tool the limit will actually be judged against." },
       { q: "I only need the character count — do I still get the other counts?", a: "Yes. The tool returns the full breakdown every time: word count, character count with and without spaces, sentence and paragraph counts, and estimated reading time. Use the figure that matches your limit." },
+      { q: "Does this work for languages that don't use spaces, like Chinese or Japanese?", a: "Not accurately. Since words are counted by splitting on whitespace, a language written without spaces between words can come back as a single very long \"word\" rather than a real word count. Character count still works normally for any language, since it doesn't depend on spacing." },
+      { q: "How long should my essay or blog post be?", a: "It depends on the brief, but typical targets are 1,500–2,000 words for an essay and 1,000–1,500+ words for an SEO-focused blog post — see the length guide table on this page for more formats, including meta descriptions and social posts." },
+      { q: "Can I count just one paragraph instead of my whole document?", a: "Yes — paste only the section you want counted. The tool counts exactly what's in the box, so counting a selection just means pasting that selection instead of the full text." },
+      { q: "Does punctuation count toward the character count?", a: "Yes — both character totals (with and without spaces) count every character including punctuation; only the without-spaces total excludes whitespace specifically." },
     ],
   },
   "loan-calculator": {
-    title: "Loan / EMI Calculator — Free, Instant | SaaSToolz",
+    title: "EMI Calculator — Loan EMI, Interest & Schedule | SaaSToolz",
+    h1: "Loan EMI Calculator — Monthly Payment & Total Interest",
     metaDescription:
       "Calculate your monthly EMI, total interest and full amortization schedule for any loan amount, rate and term. Free, instant, no signup.",
     intro:
@@ -284,6 +308,10 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "Why are my early payments mostly interest?", a: "Interest is charged on the remaining balance, which is highest at the start. Each fixed payment first covers that month's interest and only the rest reduces the principal. As the balance falls, more of the same payment goes toward principal." },
       { q: "Should I choose a shorter term or a longer term?", a: "A shorter term usually means a higher monthly payment and less total interest; a longer term the reverse. Try both with the same amount and rate and weigh the payment you can afford against the extra interest. This is a general illustration, not financial advice." },
       { q: "What if my interest rate changes during the loan?", a: "This calculator works out the EMI for a fixed-rate loan. If your rate changes, the fixed EMI no longer applies from that point. Re-run it with the new rate and the remaining balance and term, and check the revised figures with your lender." },
+      { q: "Does this account for extra or early repayments?", a: "No — it calculates the standard fixed EMI schedule for the amount, rate and term you enter, without modeling extra payments or early payoff. For how an extra payment would change your schedule, speak to your lender directly." },
+      { q: "Is there a minimum or maximum loan amount?", a: "No minimum or maximum amount — enter any positive number. The term must be a whole number of months between 1 and 1200 (100 years)." },
+      { q: "What does the amortization schedule actually show?", a: "A row for every month of the term, splitting that month's fixed EMI into how much went to interest versus principal, plus the remaining balance after that payment — so you can see the principal/interest split shift as the loan is paid down." },
+      { q: "Can I calculate EMI for a 0% interest loan?", a: "Yes — enter 0 as the rate. With no interest, the calculator simply divides the loan amount evenly across the term, since every payment is pure principal." },
     ],
   },
   "zakat-calculator": {
@@ -333,8 +361,9 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   },
   "bmi-calculator": {
     title: "BMI Calculator — Free, Metric & Imperial | SaaSToolz",
+    h1: "Free BMI Calculator — Metric & Imperial",
     metaDescription:
-      "Calculate your Body Mass Index in metric or imperial units, with your category and healthy weight range for your height. Free, instant, no signup.",
+      "Calculate your BMI in kg/cm or lb/ft with WHO category and healthy weight range for your height. Free, instant, no signup.",
     intro:
       "BMI Calculator divides your weight by your height squared (metric: kg / m², imperial: 703 × lb / in²) to give your Body Mass Index, your category (underweight, normal, overweight, obese per WHO thresholds), and the healthy weight range for your exact height.",
     steps: [
@@ -353,6 +382,10 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "My BMI is just above or below a category boundary — what does that mean?", a: "The categories are fixed thresholds, so 25.0 is classed as overweight while 24.9 is normal, even though the numbers are almost the same. Look at the number and the healthy weight range as well as the label. BMI is a general screening number, not a diagnosis, so if a result surprises you, talk to a qualified healthcare provider." },
       { q: "Can I switch between metric and imperial after entering my numbers?", a: "Yes. You can switch units any time and the same figures are recalculated instantly, with no need to re-enter or convert them." },
       { q: "Is the BMI calculator free? Do I need an account?", a: "Yes, it is free and needs no signup. Your weight and height are sent to the server to compute the result and are not stored." },
+      { q: "What's a healthy weight range for my height?", a: "Enter your height to get your exact range, or check the reference table on this page for 160, 170 and 180 cm — the normal-BMI band (18.5–24.9) applied to each height." },
+      { q: "Is BMI calculated differently for men and women?", a: "No — the formula and the WHO category thresholds are the same for adult men and women. BMI doesn't account for the body-composition differences between sexes, which is part of why it's a screening tool rather than a precise health measure." },
+      { q: "Can I use this to track my weight over time?", a: "Yes — re-run it with updated numbers whenever you weigh yourself, and compare the BMI and category over successive checks. It's most informative compared against your own earlier results, measured the same way, rather than as a single one-off number." },
+      { q: "My BMI is outside the normal range — what should I do?", a: "Treat it as a prompt to talk to a doctor or other qualified health professional, not a diagnosis to act on alone. They can account for factors this calculator can't, like muscle mass, body composition, and your broader health history." },
     ],
   },
   "age-calculator": {
@@ -2171,8 +2204,9 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   },
   "invoice-generator": {
     title: "Free Invoice Generator Online — Instant PDF | SaaSToolz",
+    h1: "Free Invoice Generator — Professional PDF Invoices",
     metaDescription:
-      "Create a professional invoice and export it as PDF or PNG in seconds. Free, no signup, no watermark, no account required.",
+      "Create a professional invoice free — logo, tax, discounts, multi-currency — and export as PDF or PNG. No signup, no watermark.",
     intro:
       "Invoice Generator lets you build a professional invoice — fill your details, then export it as a print-ready PDF or PNG. The invoice document itself is built client-side and never uploaded.",
     steps: [
@@ -2190,6 +2224,11 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "Can I add my own logo and signature?", a: "Yes — add an image URL or upload a file for both your company logo and an authorized signature; they appear on the generated invoice." },
       { q: "What currencies are supported?", a: "Dozens of currencies are supported with the correct symbol shown automatically on totals." },
       { q: "Is there a limit on invoices?", a: "No — generate as many invoices as you need, completely free, with no signup or watermark." },
+      { q: "Should I export as PDF or PNG?", a: "PDF for anything you're sending to be paid or filed — it's the standard, print-ready format clients and accounting software expect. PNG is useful when you need the invoice as an image, for example to drop into a message or document that doesn't accept PDF attachments." },
+      { q: "Can different line items have different discount or tax rates?", a: "Yes — discount and tax are set per line item, not as one rate for the whole invoice, so you can mix taxed and tax-exempt items, or apply a discount to only one line, on the same invoice." },
+      { q: "Can I print the invoice directly instead of exporting a file first?", a: "Yes — there's a direct print option alongside PDF and PNG export, so you can send it straight to a printer without saving a file first." },
+      { q: "What happens to my invoice if I close the tab without exporting?", a: "Your progress is saved to your browser's local storage as you type, so reopening the page restores your draft. It's tied to that browser on that device, though — it won't follow you to a different browser or computer." },
+      { q: "Can I bill in a different currency than my own?", a: "Yes — choose any of the supported currencies for the invoice regardless of where your business is based; the correct symbol is applied automatically to all totals." },
     ],
   },
   "meta-tag-generator": {
@@ -2629,4 +2668,14 @@ export const RELATED_TOOL_OVERRIDES: Partial<Record<string, string[]>> = {
   // plain-text utilities — its actual companions (hash/uuid generators) are
   // in the "developer" category and would never show via a same-category match.
   "password-generator": ["username-generator", "hash-generator", "uuid-generator"],
+  // bmi-calculator's default same-category slice included gst-calculator
+  // (irrelevant to BMI) while missing bmr-calculator and calorie-calculator
+  // (its real companions — same health-metric group), since the category
+  // array's first 6 don't happen to include them. Audited 2026-12-03.
+  "bmi-calculator": ["age-calculator", "loan-calculator", "mortgage-calculator", "profit-calculator", "percentage-calculator", "bmr-calculator", "calorie-calculator"],
+  // word-counter sits in "seo", so its default same-category slice is all
+  // meta-tag/schema generators — useful, but misses its closest actual
+  // companions, the plain-text writing tools in the "writing" category.
+  // Leads with those, then keeps a few of the SEO tools. Audited 2026-12-03.
+  "word-counter": ["case-converter", "remove-duplicates", "remove-spaces", "keyword-density", "meta-tag-generator", "robots-txt"],
 };

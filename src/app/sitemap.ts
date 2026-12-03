@@ -23,19 +23,22 @@ const CONTENT_LAST_UPDATED = new Date("2026-11-06T00:00:00Z");
 // Real per-tool "content last changed" dates, taken from git history.
 const D_NOV6 = new Date("2026-11-06T00:00:00Z"); // Image Convert / Invoice copy fixes
 const D_NOV7 = new Date("2026-11-07T00:00:00Z"); // 10 expanded tool pages
+const D_DEC3 = new Date("2026-12-03T00:00:00Z"); // Dec 3 handover: H1s, content expansion, FAQs
 const TOOL_LAST_UPDATED: Record<string, Date> = {
   "image-convert": D_NOV6,
-  "invoice-generator": D_NOV6,
-  "word-counter": D_NOV7,
+  "invoice-generator": D_DEC3,
+  "word-counter": D_DEC3,
   "pdf-to-jpg": D_NOV7,
   "jpg-to-pdf": D_NOV7,
   "word-to-pdf": D_NOV7,
   "image-resize": D_NOV7,
-  "bmi-calculator": D_NOV7,
-  "loan-calculator": D_NOV7,
+  "bmi-calculator": D_DEC3,
+  "loan-calculator": D_DEC3,
   "mortgage-calculator": D_NOV7,
   "unit-converter": D_NOV7,
   "resume-builder": D_NOV7,
+  "pdf-merge": D_DEC3,
+  "pdf-compress": D_DEC3,
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -52,6 +55,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${BASE_URL}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${BASE_URL}/pricing`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE_URL}/tools/calculators`, lastModified: D_DEC3, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE_URL}/tools/pdf-tools`, lastModified: D_DEC3, changeFrequency: "weekly", priority: 0.8 },
   ];
 
   const categoryPages: MetadataRoute.Sitemap = Object.keys(CATEGORY_META)
