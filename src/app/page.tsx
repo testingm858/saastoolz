@@ -11,6 +11,7 @@ import AdSlot from "@/components/AdSlot";
 import { getAdCodes } from "@/lib/ads";
 import { canShowAds, adSlotVisible } from "@/lib/ads/policy";
 import { adSlotKey } from "@/lib/adPlacements";
+import { BASE_URL } from "@/lib/site";
 
 const HOME_TITLE = "Free Online Tools for PDF, Image & Dev Work | SaaSToolz";
 const HOME_DESCRIPTION = `Use ${FREE_TOOLS.length} free online tools for PDF conversion, image editing, developer utilities, SEO, writing, calculators and more. No signup required.`;
@@ -57,8 +58,52 @@ export default async function HomePage() {
   // collapses so the gap above and below the ad card matches.
   const bottomAdShown = adSlotVisible(adCodes[adSlotKey("home", "bottom")] ?? null);
 
+  // Homepage-specific structured data, in addition to the Organization/
+  // WebSite graph the root layout already emits on every page — both real,
+  // visible content: the category grid actually rendered below, and the
+  // same "why SaaSToolz" facts stated in the About section further down.
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ItemList",
+        name: "SaaSToolz tool categories",
+        itemListElement: categories.map(([key, meta], i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: meta.label,
+          url: `${BASE_URL}/category/${key}`,
+        })),
+      },
+      {
+        // Answer text is copied verbatim from the visible page (the "Why
+        // SaaSToolz" cards and the About section below) — matching the same
+        // "no markup for content users can't see" rule used on tool pages.
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Is SaaSToolz free?",
+            acceptedAnswer: { "@type": "Answer", text: `SaaSToolz is free forever, and the free tier is the whole product: all ${FREE_TOOLS.length} tools, no account, no trial that runs out.` },
+          },
+          {
+            "@type": "Question",
+            name: "Do I need to sign up to use the tools?",
+            acceptedAnswer: { "@type": "Answer", text: `SaaSToolz is a collection of ${FREE_TOOLS.length} free online tools for everyday work with PDFs, images, audio, text, and code — all in one place, with no signup and no account required.` },
+          },
+          {
+            "@type": "Question",
+            name: "What happens to the files I upload?",
+            acceptedAnswer: { "@type": "Answer", text: "Client-side tools never leave your device. Server-side tools are processed securely and deleted within 1 hour." },
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }} />
       {announcement && <AnnouncementBanner {...announcement} />}
 
       {/* Hero */}

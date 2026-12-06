@@ -6,6 +6,7 @@ import SessionProvider from "@/components/SessionProvider";
 import PageViewTracker from "@/components/analytics/PageViewTracker";
 import { Suspense } from "react";
 import AdSenseLoader from "@/components/AdSenseLoader";
+import WebMcpTools from "@/components/WebMcpTools";
 import { FREE_TOOLS } from "@/lib/tools";
 import { BASE_URL } from "@/lib/site";
 
@@ -22,6 +23,16 @@ const JSON_LD = {
       name: "SaaSToolz",
       url: BASE_URL,
       logo: `${BASE_URL}/logo.jpeg`,
+      // No public email or phone number exists for the site (an
+      // independent/solo project — see /about) — a ContactPoint pointing at
+      // the real contact form is the honest machine-readable contact
+      // signal; inventing a phone/email/address here would be fabricating
+      // facts the site doesn't actually publish.
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        url: `${BASE_URL}/contact`,
+      },
     },
     {
       "@type": "WebSite",
@@ -89,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             the script's mere presence can trigger Google Auto Ads with no
             <ins> tag or push() call needed. */}
         <AdSenseLoader />
+        <WebMcpTools />
         <Suspense fallback={null}>
           <PageViewTracker />
         </Suspense>
