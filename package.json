@@ -74,6 +74,9 @@
       "minimatch": "11.0.10"
     },
     "cross-spawn": "7.1.1",
-    "flatted": "3.5.0"
+    "flatted": "3.5.0",
+    "@eslint/eslintrc": {
+      "js-yaml": "4.3.3"
+    }
   }
 }
