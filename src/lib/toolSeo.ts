@@ -833,21 +833,21 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
     ],
   },
   "image-rotate": {
-    title: "Rotate Image Online — Free, Any Angle | SaaSToolz",
+    title: "Rotate Image Online — 90°, 180°, 270° | SaaSToolz",
     metaDescription:
-      "Rotate an image by any angle, not just 90-degree steps, directly in your browser. Free, instant, no signup, no watermark.",
+      "Rotate an image 90 degrees clockwise, counter-clockwise, or 180 degrees, directly in your browser. Free, instant, no signup, no watermark.",
     intro:
-      "Rotate Image turns an image by the exact angle you specify, not just fixed 90-degree steps — useful for straightening a tilted phone photo of a document as well as standard quarter-turn rotations.",
+      "Rotate Image turns an image a quarter-turn clockwise, a quarter-turn counter-clockwise, or a full half-turn (180 degrees) — the standard fix for a photo or scan that came out sideways or upside-down.",
     steps: [
       "Upload the image you want to rotate.",
-      "Enter the rotation angle in degrees.",
+      "Choose 90° clockwise, 180°, or 90° counter-clockwise.",
       "Click \"Rotate\" to process it.",
       "Download the rotated image.",
     ],
     faqs: [
-      { q: "Can I rotate by an angle other than 90, 180 or 270 degrees?", a: "Yes — any angle is accepted, which is what makes this different from a simple quarter-turn rotate button. A small angle like 3 or 5 degrees is exactly what you need to straighten a slightly tilted scan or photo." },
-      { q: "What happens to the corners when I rotate at an odd angle?", a: "Rotating at an angle that isn't a multiple of 90 degrees changes the image's bounding box, so the output canvas expands to fit the whole rotated image rather than cropping any of it off." },
-      { q: "Does rotating affect image quality?", a: "The image is re-encoded after rotating, at a quality that keeps it visually close to the original. For large quality-sensitive rotations, start from the highest-resolution source you have." },
+      { q: "Can I rotate by a custom angle, like 5 degrees to straighten a tilted scan?", a: "No — this tool offers three fixed options (90° clockwise, 180°, 90° counter-clockwise) for correcting sideways or upside-down images. It isn't built for fine-angle straightening of a slightly tilted photo." },
+      { q: "Does rotating affect image quality?", a: "A 90- or 180-degree rotation doesn't resample or distort pixels, so there's no quality loss from the rotation itself. The file is still re-encoded on the way out, at a quality that keeps it visually indistinguishable from the source." },
+      { q: "Will the image dimensions change?", a: "A 180° rotation keeps the same width and height. A 90° rotation (either direction) swaps width and height, since what was the long edge becomes the short edge." },
       { q: "Does this tool send my image to a server?", a: "Yes — your image is uploaded securely, rotated, and deleted from our servers within 1 hour." },
       { q: "Is this tool free to use?", a: "Yes — completely free, with no signup and no watermark on the output." },
     ],

@@ -1247,13 +1247,26 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "What this tool actually offers",
+        paragraphs: [
+          "Three fixed options: 90° clockwise, 180°, or 90° counter-clockwise. That covers every case of a photo or scan that's sideways or upside-down, but it's not a tool for straightening a slightly tilted image by a few degrees — there's no custom-angle input.",
+        ],
+      },
+      {
         title: "When you actually need this",
         list: {
           items: [
             "**Fixing a sideways or upside-down photo** before uploading it somewhere that ignores orientation metadata.",
-            "**Straightening a scanned image** that went into the scanner at an angle.",
+            "**Correcting a scan that fed into the scanner rotated** a quarter- or half-turn from upright.",
+            "**Preparing an image for a layout** that expects a specific orientation (portrait vs. landscape).",
           ],
         },
+      },
+      {
+        title: "Width and height after rotating",
+        paragraphs: [
+          "180° keeps the same width and height. A 90° rotation in either direction swaps them — a 1200×800 landscape photo becomes 800×1200 after a quarter-turn — since the rotation itself doesn't add or crop any pixels, it just turns the whole frame.",
+        ],
       },
     ],
   },
@@ -2148,14 +2161,32 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "The nine conversions available",
+        list: {
+          items: [
+            "**UPPERCASE / lowercase** — every letter capitalized, or every letter lowercase.",
+            "**Title Case** — the first letter of each word capitalized, the rest lowercase.",
+            "**Sentence case** — only the very first letter of the whole text capitalized.",
+            "**camelCase / PascalCase** — spaces removed and each word boundary capitalized, except the first word in camelCase.",
+            "**snake_case / kebab-case / CONSTANT_CASE** — spaces become underscores, hyphens, or (for CONSTANT_CASE) underscores with every letter capitalized.",
+          ],
+        },
+      },
+      {
         title: "When you actually need this",
         list: {
           items: [
-            "**Matching a coding convention** — camelCase for JavaScript variables, snake_case for Python.",
+            "**Matching a coding convention** — camelCase for JavaScript variables, snake_case for Python, kebab-case for CSS classes and URL slugs, CONSTANT_CASE for constants.",
             "**Fixing text pasted from somewhere with the wrong casing** — a heading in all caps that needs to become Title Case.",
             "**Formatting a list consistently** after combining text from multiple sources.",
           ],
         },
+      },
+      {
+        title: "A detail worth knowing: punctuation is stripped in code-style modes",
+        paragraphs: [
+          "snake_case, kebab-case, and CONSTANT_CASE don't just swap spaces for underscores or hyphens — anything that isn't a letter, digit, or the connecting character itself is removed outright. \"Q&A Session!\" becomes \"qa_session\" in snake_case, not \"q_a_session_\". That's the expected behavior for turning arbitrary text into a valid variable, filename, or CSS class name, but it means the original punctuation doesn't survive the trip.",
+        ],
       },
     ],
   },
@@ -2166,7 +2197,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this do?",
         paragraphs: [
-          "Scans a block of text line by line and removes any exact duplicates, keeping only the first occurrence of each — a quick fix for lists that have accumulated repeats from being combined or edited over time.",
+          "Scans a block of text line by line and removes any exact duplicates, keeping only the first occurrence of each — a quick fix for lists that have accumulated repeats from being combined or edited over time. The tool also tells you how many lines were removed, so you can sanity-check that the result is what you expected.",
         ],
       },
       {
@@ -2175,6 +2206,22 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Cleaning a combined list** — merging two spreadsheets' worth of email addresses or names that overlap.",
             "**Deduplicating a list of URLs or keywords** before further processing.",
+            "**Tidying a log file or export** that accumulated repeated rows from being re-run or re-saved.",
+          ],
+        },
+      },
+      {
+        title: "What counts as a duplicate",
+        paragraphs: [
+          "Matching is exact and case-sensitive: \"Apple\" and \"apple\" are treated as different lines and both kept, and a line with one extra trailing space is not considered a duplicate of an otherwise-identical line. If your list has near-duplicates that differ only in case or stray whitespace, run it through Remove Extra Spaces first (to normalize whitespace) — there's no case-insensitive mode for this tool specifically.",
+        ],
+      },
+      {
+        title: "Before you run it",
+        list: {
+          items: [
+            "**Keep the first occurrence in mind** — if a later copy of a line has different surrounding context you wanted, it's discarded; only the first instance survives.",
+            "**Order is otherwise preserved.** Lines aren't resorted — the surviving lines stay in their original order, just with repeats removed.",
           ],
         },
       },
@@ -2187,17 +2234,24 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this do?",
         paragraphs: [
-          "Strips extra spaces, tabs, and blank lines from text — common after copying content from a PDF or another application, which often introduces inconsistent whitespace that's tedious to clean up by hand.",
+          "Strips extra spaces, tabs, and blank lines from text — common after copying content from a PDF or another application, which often introduces inconsistent whitespace that's tedious to clean up by hand. Cleanup runs line by line: any run of spaces or tabs within a line collapses to a single space, leading and trailing whitespace on each line is trimmed, and lines that are empty after trimming are dropped entirely.",
         ],
       },
       {
         title: "When you actually need this",
         list: {
           items: [
-            "**Cleaning text copied from a PDF**, which often adds irregular spacing.",
-            "**Tidying up code or data** before importing it somewhere that's sensitive to extra whitespace.",
+            "**Cleaning text copied from a PDF**, which often adds irregular spacing between words or extra blank lines between paragraphs.",
+            "**Tidying up code or data** before importing it somewhere that's sensitive to extra whitespace, like a CSV or config file.",
+            "**Fixing pasted content from a chat app or email** before publishing it, where line breaks and spacing rarely survive the copy cleanly.",
           ],
         },
+      },
+      {
+        title: "What this doesn't do",
+        paragraphs: [
+          "Because blank lines are removed completely rather than collapsed, this isn't the right tool if you need to keep paragraph breaks (a single blank line separating paragraphs) while only fixing the spacing within each line — it will merge every paragraph's lines together with no separator. If that's your case, clean up each paragraph separately, or re-add blank lines between paragraphs afterward.",
+        ],
       },
     ],
   },
@@ -2208,7 +2262,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this do?",
         paragraphs: [
-          "Sorts the lines of a block of text alphabetically, A–Z or Z–A — a quick way to organize a list without opening a spreadsheet just for a sort operation.",
+          "Sorts the lines of a block of text alphabetically, A–Z or Z–A — a quick way to organize a list without opening a spreadsheet just for a sort operation. Blank lines are dropped from the result rather than sorted to the top or bottom, and sorting is case-insensitive by default unless you turn on case-sensitive comparison.",
         ],
       },
       {
@@ -2216,9 +2270,16 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         list: {
           items: [
             "**Alphabetizing a list of names** for a directory or reference document.",
-            "**Organizing keywords or tags** for easier scanning.",
+            "**Organizing keywords or tags** for easier scanning before you paste them somewhere else.",
+            "**Putting a CSS property list or a set of config keys in a consistent order** for easier diffing later.",
           ],
         },
+      },
+      {
+        title: "Case-sensitive vs. case-insensitive sorting",
+        paragraphs: [
+          "With case sensitivity off (the default), \"apple\" and \"Apple\" sort next to each other based on the letters alone, ignoring capitalization — the ordering most people expect from an alphabetical sort. Turn case sensitivity on only if you specifically need uppercase letters to sort before lowercase ones (the standard behavior of a strict character-code sort, where every capital letter sorts before every lowercase letter).",
+        ],
       },
     ],
   },
@@ -2229,17 +2290,24 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this do?",
         paragraphs: [
-          "Reverses text, word order, or line order — flipping the character sequence of a string, the order of words in a sentence, or the order of lines in a list, depending on what you need.",
+          "Reverses text, word order, or line order — flipping the character sequence of a string, the order of words in a sentence, or the order of lines in a list, depending on which mode you choose.",
         ],
       },
       {
         title: "When you actually need this",
         list: {
           items: [
-            "**Checking a palindrome** or working with reversed-text puzzles.",
-            "**Reversing line order** in a log file or list that's sorted the wrong way for what you need.",
+            "**Checking a palindrome** or working with reversed-text puzzles and wordplay.",
+            "**Reversing line order** in a log file or list that's sorted the wrong way for what you need (oldest-first instead of newest-first, for example).",
+            "**Reversing word order** to check a sentence reads the same, or for a specific text-manipulation task that needs it.",
           ],
         },
+      },
+      {
+        title: "Why character reversal doesn't break emoji",
+        paragraphs: [
+          "A naive character reversal in JavaScript (splitting a string by individual UTF-16 code units) corrupts any character outside the basic range — emoji and many less-common symbols are actually a pair of UTF-16 units, and reversing those two halves independently turns the emoji into two broken, unrenderable characters instead of keeping it intact. This tool reverses by Unicode code point instead, so \"Hi 😀 there\" correctly reverses to \"ereht 😀 iH\" with the emoji preserved, not corrupted.",
+        ],
       },
     ],
   },
@@ -2254,6 +2322,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "How this generator builds names",
+        paragraphs: [
+          "Each username pairs a random adjective with a random noun (from a pool of 10 of each), optionally followed by a random 3-digit number from 100 to 999 if you want extra uniqueness. You can generate up to 50 at once, which is enough to scan through and pick whichever one sounds right, or to seed a batch of test accounts in one go.",
+        ],
+      },
+      {
         title: "When you actually need this",
         list: {
           items: [
@@ -2262,6 +2336,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
             "**Generating test accounts** for development or QA work.",
           ],
         },
+      },
+      {
+        title: "A note on uniqueness",
+        paragraphs: [
+          "With only 10 adjectives and 10 nouns, there are 100 possible adjective-noun combinations before the optional number suffix — fine for picking something that sounds good, but not a guarantee the exact name is unique on whatever platform you're signing up for. Add the number suffix, or check availability on the target platform directly, if you need a specific unique handle rather than just a starting point.",
+        ],
       },
     ],
   },
@@ -2542,17 +2622,24 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this actually calculate?",
         paragraphs: [
-          "Calculates the precise time elapsed between a birth date and today (or any target date) — down to the exact years, months, and days, accounting correctly for varying month lengths and leap years, which manual date math easily gets wrong.",
+          "Calculates the precise time elapsed between a birth date and today (or any target date) — down to the exact years, months, and days, plus the total number of days elapsed, accounting correctly for varying month lengths and leap years, which manual date math easily gets wrong.",
         ],
       },
       {
         title: "When you actually need this",
         list: {
           items: [
-            "**Verifying eligibility** for something with a precise age requirement.",
-            "**Calculating age as of a specific past or future date**, not just today.",
+            "**Verifying eligibility** for something with a precise age requirement, like a minimum age at a specific cutoff date.",
+            "**Calculating age as of a specific past or future date**, not just today — useful for working out exactly how old someone was (or will be) on a particular event date.",
+            "**Settling an exact age dispute or calculation** that needs to account for leap years correctly rather than a rough days ÷ 365 estimate.",
           ],
         },
+      },
+      {
+        title: "How the years/months/days breakdown is worked out",
+        paragraphs: [
+          "Years, months and days are counted the way you'd count by hand on a calendar: whole years first, then whole months within the current year, then whatever days are left over — not simply the total days divided and rounded. When the day-of-month of the target date hasn't been reached yet in the current month, a month's worth of days is borrowed from the previous calendar month (correctly using that month's actual length, so borrowing from February gives 28 or 29 days, not a flat 30). The separate total-days figure, by contrast, is a straight count of calendar days between the two dates — useful when you want one plain number rather than the years/months/days breakdown.",
+        ],
       },
     ],
   },
@@ -2746,8 +2833,15 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Setting a price** that hits a target margin, working backward from cost.",
             "**Comparing profitability** across products with different cost structures.",
+            "**Checking whether a discount still leaves an acceptable margin** before approving it.",
           ],
         },
+      },
+      {
+        title: "A worked example",
+        paragraphs: [
+          "Sell something for $80 that cost you $50 to make or buy: profit is $30, margin is 37.5% ($30 ÷ $80), and markup is 60% ($30 ÷ $50). Same transaction, two genuinely different percentages — quoting \"60% margin\" when you mean 60% markup overstates how much of the sale price is actually profit.",
+        ],
       },
     ],
   },
@@ -2769,6 +2863,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "Why this comes up so often",
         paragraphs: [
           "Discounts, tips, tax, growth rates, and grade calculations all reduce to one of the three questions above — having a quick calculator for all three avoids re-deriving the formula each time.",
+        ],
+      },
+      {
+        title: "A note on percentage change specifically",
+        paragraphs: [
+          "Percentage change is calculated relative to the *starting* value, not the ending one — going from 80 to 92 is a +15% change, but going back from 92 to 80 is a −13.04% change, not −15%, since the base you're measuring against is different each direction. That asymmetry is why \"up 50%, then down 50%\" never actually returns to the original number.",
         ],
       },
     ],
@@ -2807,8 +2907,15 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Scheduling a meeting** across time zones without a manual offset error.",
             "**Coordinating with a remote team or client** in a different region.",
+            "**Working out what time a scheduled event lands at** for someone in another part of the world.",
           ],
         },
+      },
+      {
+        title: "Why this uses zone names, not fixed offsets",
+        paragraphs: [
+          "Entering a city or region's IANA time zone name (like `America/New_York` or `Asia/Tokyo`) rather than a fixed UTC offset (like UTC-5) is what makes daylight saving handled correctly for the specific date you're converting — the name carries that region's actual daylight saving rules, so the same zone name correctly resolves to a different offset in July than in January.",
+        ],
       },
     ],
   },
@@ -2819,7 +2926,13 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "How a due date is typically estimated",
         paragraphs: [
-          "The most common method estimates a due date as 40 weeks from the first day of the last menstrual period — a standard convention used as a starting estimate, not a guarantee, since only a small percentage of births happen exactly on the calculated date.",
+          "The most common method estimates a due date as 280 days (40 weeks) from the first day of the last menstrual period — a standard convention used as a starting estimate, not a guarantee, since only a small percentage of births happen exactly on the calculated date.",
+        ],
+      },
+      {
+        title: "How the trimesters are divided",
+        paragraphs: [
+          "This tool marks the first trimester as weeks 0–12, the second as weeks 13–26, and the third from week 27 onward — a common way of splitting the 40 weeks, though you may see slightly different week cutoffs used elsewhere, since there's no single universal definition.",
         ],
       },
       {
@@ -2865,9 +2978,15 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "The formula behind the number",
+        paragraphs: [
+          "This uses the Mifflin-St Jeor equation: 10 × weight (kg) + 6.25 × height (cm) − 5 × age, with 5 added for men or 161 subtracted for women — widely regarded as more accurate for most people than the older Harris-Benedict equation it replaced.",
+        ],
+      },
+      {
         title: "An important note",
         paragraphs: [
-          "BMR is estimated from standard formulas based on age, sex, height, and weight — actual metabolism varies by individual, so treat this as a reference point rather than a precise measurement.",
+          "BMR is estimated from standard formulas based on age, sex, height, and weight — actual metabolism varies by individual (body composition and genetics both play a role the formula can't see), so treat this as a reference point rather than a precise measurement.",
         ],
       },
       {
@@ -2885,7 +3004,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this calculate?",
         paragraphs: [
-          "Estimates the total fuel cost and consumption for a trip, based on distance, your vehicle's fuel efficiency, and the current fuel price — useful for budgeting a road trip or comparing the running cost of different vehicles.",
+          "Estimates the total fuel cost and consumption for a trip, based on distance, your vehicle's fuel efficiency, and the current fuel price — useful for budgeting a road trip or comparing the running cost of different vehicles. Alongside the total cost, it also works out cost per kilometer, which is the number that actually transfers to a different trip length.",
         ],
       },
       {
@@ -2894,8 +3013,15 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Budgeting a road trip** before you leave.",
             "**Comparing running costs** between two vehicles with different fuel efficiency.",
+            "**Deciding whether driving or another option is cheaper** for a specific trip, once you know the real fuel cost.",
           ],
         },
+      },
+      {
+        title: "Getting an accurate fuel efficiency number",
+        paragraphs: [
+          "Your vehicle's manufacturer-stated efficiency is a lab figure — real-world efficiency is usually somewhat lower, and varies with driving style, terrain, and whether it's mostly highway or stop-and-go city driving. If you know your actual efficiency from past fill-ups (distance driven ÷ liters used), use that instead of the spec sheet number for a more realistic estimate.",
+        ],
       },
     ],
   },
@@ -2951,13 +3077,64 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this actually calculate?",
         paragraphs: [
-          "Multiplies the number of attendees, their approximate salaries, and the meeting's duration to estimate its real cost in paid time — a number that's easy to underestimate when a meeting \"only\" takes an hour but involves eight people.",
+          "Multiplies the number of attendees, their average hourly salary, and the meeting's duration to estimate its real cost in paid time, plus a cost-per-minute figure — a number that's easy to underestimate when a meeting \"only\" takes an hour but involves eight people.",
         ],
+      },
+      {
+        title: "When you actually need this",
+        list: {
+          items: [
+            "**Making the case to shorten or cancel a recurring meeting** with a concrete number instead of a vague sense that it's \"a lot of meetings.\"",
+            "**Deciding whether a meeting needs everyone invited**, or just the people directly affected by the decision.",
+            "**Comparing a meeting's cost against what it actually resolved** — if the decision could've been an email, the cost makes that obvious.",
+          ],
+        },
       },
       {
         title: "Why this number is worth knowing",
         paragraphs: [
-          "A recurring weekly meeting with a dozen attendees can cost more over a year than people expect once salary time is actually totaled up — a useful gut-check before defaulting to \"let's just get everyone in a room.\"",
+          "A recurring weekly meeting with a dozen attendees can cost more over a year than people expect once salary time is actually totaled up — a useful gut-check before defaulting to \"let's just get everyone in a room.\" A quick back-of-envelope approach: use each attendee's actual annual salary divided by roughly 2,000 working hours a year for a realistic average hourly figure, rather than guessing.",
+        ],
+      },
+    ],
+  },
+
+  "zakat-calculator": {
+    heading: "Everything you need to know about calculating Zakat",
+    sections: [
+      {
+        title: "How this calculation works, step by step",
+        list: {
+          ordered: true,
+          items: [
+            "**Total your zakatable assets.** Add up cash and bank balances, the value of gold and silver you hold, investments, business assets, and any money owed to you that you expect to collect.",
+            "**Subtract debts due now.** Short-term liabilities — money you owe that's due immediately, not a long-term mortgage — are subtracted from the total to get your net zakatable wealth.",
+            "**Compare against the Nisab threshold.** If your net wealth meets or exceeds the Nisab value you entered, Zakat is due; if it's below, it isn't.",
+            "**The amount due, if eligible, is 2.5% of net wealth** — a fixed rate applied to whatever your net zakatable wealth comes to.",
+          ],
+        },
+      },
+      {
+        title: "Why you have to supply the Nisab value yourself",
+        paragraphs: [
+          "Nisab is traditionally defined as the value of 87.48g of gold or 612.36g of silver — but that's a weight, not a fixed currency amount, so it changes with the current gold or silver price and the currency you're calculating in. This tool has no live precious-metals price feed, so rather than build in a potentially stale or wrong number, it asks you to supply today's Nisab value in your own currency, which you can look up from a current gold/silver price or your local Islamic center.",
+        ],
+      },
+      {
+        title: "What typically counts as a zakatable asset",
+        list: {
+          items: [
+            "**Cash and bank balances** — straightforward, held for any reason.",
+            "**Gold and silver** — jewelry worn regularly is treated differently by some scholars than gold held purely as savings, so check guidance for your specific situation.",
+            "**Business inventory and investments** — stock held for resale, shares, and similar holdings.",
+            "**Receivables** — money others owe you that you genuinely expect to be repaid.",
+          ],
+        },
+      },
+      {
+        title: "What this tool doesn't decide for you",
+        paragraphs: [
+          "This performs the standard asset-based arithmetic once you've told it what counts and what your Nisab is — it doesn't make rulings about which specific assets are zakatable for your school of thought, how to treat worn jewelry, or anything else requiring religious guidance. For questions specific to your situation, consult a qualified scholar; use this tool for the calculation once you know what numbers to put in.",
         ],
       },
     ],
@@ -3002,13 +3179,26 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "How the tree is laid out",
+        paragraphs: [
+          "Strings, numbers, booleans, and null are each color-coded by type so you can scan a large object visually instead of reading every value. Objects and arrays below the second level of nesting start collapsed, showing a quick \"Object(3)\" or \"Array(12)\" count so you know what's inside before you click to expand it — the first two levels open automatically so you see the overall shape right away.",
+        ],
+      },
+      {
         title: "When you actually need this",
         list: {
           items: [
             "**Exploring a large, deeply-nested API response** without scrolling through everything at once.",
             "**Finding a specific field** buried several levels deep in a complex object.",
+            "**Getting a quick read on a response's shape** — how many items are in an array, how many keys an object has — without counting manually.",
           ],
         },
+      },
+      {
+        title: "If your JSON won't load",
+        paragraphs: [
+          "Everything runs in your browser using the same strict parser JavaScript itself uses, so if the input isn't valid JSON (a trailing comma, single quotes instead of double, an unquoted key) it shows the parser's own error message rather than a generic \"invalid\" notice — useful for locating exactly where the syntax breaks.",
+        ],
       },
     ],
   },
@@ -3019,7 +3209,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this do?",
         paragraphs: [
-          "Reindents minified or single-line XML with proper nesting and line breaks, and validates that it's well-formed — flagging unclosed tags or structural errors that are hard to spot in unformatted markup.",
+          "Reindents minified or single-line XML with proper nesting and line breaks, based on each tag's opening/closing pattern — turning a dense single-line document into something with visible structure.",
         ],
       },
       {
@@ -3027,9 +3217,16 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         list: {
           items: [
             "**Reading a config file or API response** delivered as compressed, single-line XML.",
-            "**Debugging a malformed XML document** before it's parsed by code that will fail on invalid structure.",
+            "**Reviewing a document's structure at a glance** before working with it further.",
+            "**Reviewing a SOAP request/response or an RSS feed** that arrived as one dense line.",
           ],
         },
+      },
+      {
+        title: "Formatting, not validating",
+        paragraphs: [
+          "This indents based on each tag's opening/closing pattern, matched heuristically rather than by parsing the document into a real XML tree — it doesn't check that every opening tag has a matching close or catch other structural errors. The indentation it produces can still help a malformed document stand out visually (nesting that looks obviously wrong once it's indented), but a clean-looking result isn't a guarantee the XML is actually well-formed. For that, validate it with your XML library or parser of choice.",
+        ],
       },
     ],
   },
@@ -3115,7 +3312,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this do?",
         paragraphs: [
-          "Reformats a SQL query with consistent indentation, capitalization, and line breaks around clauses (SELECT, FROM, WHERE, JOIN) — turning a dense one-line query into something you can actually scan and understand at a glance.",
+          "Recognizes the major SQL clause keywords — SELECT, FROM, WHERE, GROUP BY, ORDER BY, HAVING, LIMIT, INSERT INTO, VALUES, UPDATE, SET, DELETE FROM, the JOIN variants (LEFT/RIGHT/INNER/OUTER), ON, AND, OR, UNION and UNION ALL — and puts each on its own line, turning a dense one-line query into something you can actually scan clause by clause.",
         ],
       },
       {
@@ -3124,8 +3321,15 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Reviewing a query pulled from logs or a query builder**, which often comes out as one dense line.",
             "**Cleaning up a query before sharing it** in documentation or a code review.",
+            "**Comparing two similar queries** side by side — clause-per-line makes the actual differences easier to spot.",
           ],
         },
+      },
+      {
+        title: "What it won't do",
+        paragraphs: [
+          "This recognizes keywords by matching them in the text — it doesn't parse the query into a real SQL abstract syntax tree, so it won't catch a syntax error or tell you a query is invalid. A query with a typo in a keyword, or dialect-specific syntax outside the recognized list, still gets whatever keywords it does match broken onto new lines, with everything else left as-is.",
+        ],
       },
     ],
   },
@@ -3136,7 +3340,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this do?",
         paragraphs: [
-          "Reindents HTML markup with consistent nesting and line breaks, making the document's actual structure visible — which element is inside which — instead of a wall of tags with no visual hierarchy.",
+          "Reindents HTML markup based on each tag's opening/closing pattern, making the document's nesting visible — which element is inside which — instead of a wall of tags with no visual hierarchy.",
         ],
       },
       {
@@ -3145,8 +3349,15 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Reading minified HTML** pulled from a live page's source.",
             "**Cleaning up markup** exported from a design tool or CMS before further editing.",
+            "**Checking a document's nesting at a glance** before editing it further.",
           ],
         },
+      },
+      {
+        title: "A real limitation: void elements without a self-closing slash",
+        paragraphs: [
+          "The indenter expects every opening tag to eventually get a matching closing tag. HTML's void elements — `<br>`, `<img>`, `<input>`, `<hr>`, `<meta>`, `<link>` — never have one in standard HTML5 (unlike XML, where everything must close), and when they're written without a trailing `/>` the formatter can't tell them apart from a regular opening tag still waiting on its close. If your markup has these written as plain `<br>` rather than `<br />`, indentation can drift from that point on — write them self-closed first, or expect to double-check the output around them.",
+        ],
       },
     ],
   },
@@ -3157,7 +3368,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this do?",
         paragraphs: [
-          "Reindents minified or inconsistently-formatted CSS with one property per line and consistent spacing — making a stylesheet actually readable and diffable, instead of a dense block of rules on a handful of lines.",
+          "Reindents minified or inconsistently-formatted CSS with one property per line and one level of indent per brace depth — making a stylesheet actually readable and diffable, instead of a dense block of rules on a handful of lines. Nested at-rules like `@media` get their own indent level, same as a regular rule block.",
         ],
       },
       {
@@ -3166,6 +3377,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Reading a minified stylesheet** pulled from a production site.",
             "**Standardizing formatting** across a CSS file edited by multiple people with different styles.",
+            "**Reviewing a diff more easily** — one property per line makes a changed value obvious instead of buried in a dense block.",
           ],
         },
       },
@@ -3178,7 +3390,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this do?",
         paragraphs: [
-          "Reformats minified or poorly-indented JavaScript with consistent spacing, indentation, and line breaks — turning code that's technically valid but visually unreadable back into something you can actually follow and debug.",
+          "Reformats minified or poorly-indented JavaScript by tracking brace and bracket depth and inserting consistent 2-space indentation and line breaks after statements — turning code that's technically valid but visually unreadable back into something you can actually follow and debug.",
         ],
       },
       {
@@ -3187,8 +3399,15 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Reading minified production JavaScript** to debug an issue in a live site.",
             "**Reviewing code pulled from an obfuscated or bundled source** before you can understand what it does.",
+            "**Reformatting a snippet copied from somewhere** that stripped the original indentation.",
           ],
         },
+      },
+      {
+        title: "Beautifying isn't the same as de-obfuscating",
+        paragraphs: [
+          "This restores readable spacing and line breaks, but it doesn't rename single-letter minified variables back to meaningful names, or undo code that's been deliberately obfuscated (control-flow flattening, string encoding, and similar techniques) rather than just minified. For genuinely obfuscated code, expect readable-but-still-cryptic output — the structure becomes visible, the intent doesn't automatically become obvious.",
+        ],
       },
     ],
   },
@@ -3226,7 +3445,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does minifying do?",
         paragraphs: [
-          "Strips whitespace, comments, and unnecessary characters from a stylesheet, producing the smallest functionally-identical file — a direct, if modest, page-load performance win since browsers download CSS before rendering.",
+          "Strips comments, then collapses the whitespace around braces, colons, semicolons and commas, and drops a rule block's final semicolon — producing the smallest functionally-identical file. It's a direct, if modest, page-load performance win since browsers download and parse CSS before they can start rendering the page.",
         ],
       },
       {
@@ -3235,8 +3454,15 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Shipping production CSS** without a full build pipeline already handling it.",
             "**Quick size comparisons** before and after minification.",
+            "**Checking what a third-party minifier actually did** to a stylesheet you didn't write.",
           ],
         },
+      },
+      {
+        title: "Minifying vs. formatting",
+        paragraphs: [
+          "This is the opposite operation to **CSS Formatter** — minify for production and transport, format for reading and editing. Run a minified file through the formatter first if you need to actually read or modify it.",
+        ],
       },
     ],
   },
@@ -3247,7 +3473,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does minifying do?",
         paragraphs: [
-          "Strips unnecessary whitespace and comments from HTML, reducing the size of the initial document a browser downloads — a smaller effect than minifying JS/CSS typically, but still a small, real improvement for page load.",
+          "Strips HTML comments and collapses whitespace between tags, reducing the size of the initial document a browser downloads — a smaller effect than minifying JS/CSS typically produces, since most of a page's weight usually sits in scripts, styles and images rather than the markup itself, but still a small, real improvement for page load.",
         ],
       },
       {
@@ -3256,8 +3482,15 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Shipping a static HTML page** without a build tool already minifying it.",
             "**Reducing bandwidth** for a high-traffic static page.",
+            "**Stripping leftover development comments** before publishing a page.",
           ],
         },
+      },
+      {
+        title: "What's left untouched",
+        paragraphs: [
+          "Attribute values, inline scripts and inline styles aren't rewritten — only the whitespace between tags and HTML comments are affected. If a large share of your page's size is in an inline `<script>` or `<style>` block, minify that content with JS Minifier or CSS Minifier separately for the full effect.",
+        ],
       },
     ],
   },
@@ -3268,7 +3501,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What does this do?",
         paragraphs: [
-          "Renders Markdown as formatted HTML in real time as you type — so you can see exactly how headings, lists, links, and code blocks will actually look before publishing, rather than mentally parsing raw Markdown syntax.",
+          "Renders Markdown as formatted HTML in real time as you type — so you can see exactly how headings, bold/italic text, inline code, links and lists will actually look before publishing, rather than mentally parsing raw Markdown syntax.",
         ],
       },
       {
@@ -3277,30 +3510,43 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Writing documentation or a README** and checking formatting before committing it.",
             "**Drafting content for a platform that renders Markdown**, to catch formatting mistakes early.",
+            "**Checking a link or piece of emphasis actually renders** the way you intended before you publish.",
           ],
         },
+      },
+      {
+        title: "What's covered",
+        paragraphs: [
+          "Headings, **bold**, *italic*, `inline code`, links and bullet lists render live. Less common Markdown — tables, fenced code blocks, numbered lists, blockquotes — isn't part of what this preview renders, so check those elements in the platform you're actually publishing to rather than assuming this preview covers every case.",
+        ],
       },
     ],
   },
 
   "markdown-convert": {
-    heading: "Everything you need to know about converting Markdown",
+    heading: "Everything you need to know about converting Markdown to HTML",
     sections: [
       {
         title: "What does this do?",
         paragraphs: [
-          "Converts Markdown into HTML, PDF, or plain text — Markdown is great for writing, but the platform you're publishing to often needs one of these other formats instead.",
+          "Converts Markdown into HTML — covering headings, bold and italic text, inline code, links and bullet lists — so you can take writing authored in Markdown and get usable markup out, without reaching for a full static-site generator just to convert one document.",
         ],
       },
       {
         title: "When you actually need this",
         list: {
           items: [
-            "**Publishing Markdown-authored content** somewhere that requires HTML.",
-            "**Producing a shareable PDF** from documentation written in Markdown.",
-            "**Stripping formatting entirely** down to plain text for a context that can't render Markdown.",
+            "**Publishing Markdown-authored content** somewhere that expects HTML, like a CMS field or a hand-built page.",
+            "**Embedding formatted text** in an email template or app that renders HTML but not Markdown directly.",
+            "**Converting notes or documentation** written in Markdown into something you can paste into a rich-text editor.",
           ],
         },
+      },
+      {
+        title: "A security detail worth knowing",
+        paragraphs: [
+          "Every link's destination is checked against an allowlist of safe URL schemes (http, https, mailto, tel, in-page anchors, and relative paths) before it's placed in the output — a link written with an unsafe or malformed scheme is replaced with a harmless `#` rather than passed through as-is. This matters if you're converting Markdown from an untrusted source and pasting the HTML somewhere else, since it closes off one way a malicious link could otherwise end up live in your output.",
+        ],
       },
     ],
   },
@@ -3478,8 +3724,15 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           items: [
             "**Building a URL with a query parameter** that contains spaces or special characters.",
             "**Decoding a URL** to see what a percent-encoded parameter actually says.",
+            "**Debugging a link that isn't working** because a reserved character (like `&` or `?`) inside a parameter value is being read as part of the URL's own structure instead of data.",
           ],
         },
+      },
+      {
+        title: "Full encoding vs. standard encoding — which to use",
+        paragraphs: [
+          "Standard encoding leaves characters that give a URL its structure — `/`, `:`, `?`, `&`, `=`, `#` — untouched, so it's the right choice for encoding a whole URL you want to stay a valid, navigable link. Full encoding escapes virtually everything, including those structural characters, which is what you want for a single value being inserted into a query parameter or path segment — anywhere that value itself might contain a `&` or `/` that would otherwise be misread as part of the URL's structure rather than your data.",
+        ],
       },
     ],
   },
@@ -3609,11 +3862,27 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "What gets captured",
+        paragraphs: [
+          "Any GET, POST, PUT, PATCH, or DELETE request to your URL is captured — method, every header, query-string parameters, and the request body. The body is kept up to 10,000 characters (longer ones are truncated), which covers the vast majority of real webhook payloads from services like Stripe and GitHub.",
+        ],
+      },
+      {
+        title: "Session lifetime and limits",
+        list: {
+          items: [
+            "**Each generated URL lasts 30 minutes** from creation, then stops accepting and showing requests — generate a new one if you need more time.",
+            "**Only the most recent 20 requests are kept** per session; older ones roll off once you exceed that.",
+          ],
+        },
+      },
+      {
         title: "When you actually need this",
         list: {
           items: [
             "**Debugging a third-party integration** (Stripe, GitHub, a payment provider) to see exactly what payload it actually sends.",
             "**Testing a webhook consumer** during development, before your real endpoint is deployed.",
+            "**Confirming headers you can't otherwise see** — a signature header, a content-type, a custom auth token a provider sends.",
           ],
         },
       },
