@@ -1003,6 +1003,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         },
       },
       {
+        title: "One limit worth knowing",
+        paragraphs: [
+          "You can't remove every page — at least one has to remain, since the result wouldn't be a valid document otherwise. If you list the same page number more than once, it's only removed once; duplicates in your list don't cause an error or remove an extra page by mistake.",
+        ],
+      },
+      {
         title: "Remove vs. extract — opposite jobs",
         paragraphs: [
           "Remove Pages keeps everything *except* the pages you specify; **Extract PDF Pages** does the opposite — pulling out *only* the pages you specify into a new file, leaving the original untouched. Use whichever matches what you actually want to keep.",
@@ -1111,6 +1117,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
             "**Restructuring a document** — moving an appendix, reordering chapters — without touching the content itself.",
           ],
         },
+      },
+      {
+        title: "Every page, exactly once",
+        paragraphs: [
+          "The new order you specify has to include every page from the original document exactly once — it's a reordering operation, not a way to drop a page in the same step. If you also need to remove a page, do that with Remove PDF Pages either before or after reordering.",
+        ],
       },
       {
         title: "Organize vs. merge vs. split",
@@ -1364,6 +1376,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "A full data: URL or just the raw string both work",
+        paragraphs: [
+          "Paste either a complete `data:image/png;base64,...` URL or just the bare Base64 characters on their own — if there's no `data:` prefix, the output defaults to PNG. Either way, the decoded bytes are checked against the actual file-format signatures for PNG, JPEG, GIF, and WebP before being handed back, so a string that's merely base64-shaped but isn't genuinely image data (garbled input, or plain text that happens to use only base64-alphabet characters) is rejected rather than silently turned into a broken, unopenable file.",
+        ],
+      },
+      {
         title: "When you actually need this",
         list: {
           items: [
@@ -1419,6 +1437,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "Shorthand 3-digit HEX works too",
+        paragraphs: [
+          "A 3-digit shorthand like `#7af` is accepted as well as the full 6-digit form — each digit is doubled (`7af` becomes `77aaff`) before converting, the same expansion rule browsers themselves use, so you get the same RGB result either way.",
+        ],
+      },
+      {
         title: "When you actually need this",
         list: {
           items: [
@@ -1443,6 +1467,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "What's the difference between RGB and HEX?",
         paragraphs: [
           "Both describe the exact same color in different notations. RGB (like `rgb(124, 58, 237)`) writes out red, green, and blue as three separate 0–255 numbers; HEX (like `#7c3aed`) packs the same three values into a compact six-digit code. Which one you need depends on what you're writing code for.",
+        ],
+      },
+      {
+        title: "Each value has to be a valid 0–255 number",
+        paragraphs: [
+          "Red, green, and blue each need to be a number from 0 to 255 — anything outside that range (or not a number at all) is rejected rather than silently clamped, since a value outside that range doesn't correspond to a real color channel intensity and clamping it would quietly give you a different color than what you typed.",
         ],
       },
       {
@@ -1554,6 +1584,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "Why do audio formats even differ?",
         paragraphs: [
           "Audio formats trade off file size, quality, and compatibility differently. MP3 is universally supported and small but lossy (some audio detail is discarded); WAV is uncompressed and lossless but large; FLAC is lossless *and* compressed, a middle ground popular with audiophiles; OGG is an open, efficient lossy format used mainly in specific software and games.",
+        ],
+      },
+      {
+        title: "What this converts, and from what",
+        paragraphs: [
+          "Conversion runs through ffmpeg, a widely-used open-source audio/video engine, which can read essentially any audio format you'd realistically upload — so the input side is flexible even though the output is one of the four formats above (MP3, WAV, OGG, FLAC). MP3 output uses the LAME encoder and OGG uses Vorbis, both well-established, widely compatible encoders for those formats.",
         ],
       },
       {
@@ -1820,6 +1856,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           "There's no \"correct\" blob shape — generating a few random variations and picking the one that fits your layout is the normal workflow, since the appeal is in the organic irregularity itself.",
         ],
       },
+      {
+        title: "How the shape is actually built",
+        paragraphs: [
+          "The generator places a set number of points (3 to 12 — this is the \"complexity\" setting) evenly around a circle, nudges each one randomly inward or outward, then connects them with smooth curves rather than straight lines — that curve-smoothing is what makes the result look organic instead of like a jagged, randomly-pointed star. Every blob is driven by a numeric seed: reuse the same seed and settings later and you get back the exact same shape, which is useful if you want to regenerate a blob you liked without having to save the SVG itself.",
+        ],
+      },
     ],
   },
 
@@ -1980,6 +2022,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
             "**Confirming a redirect or status code** is what you expect it to be.",
           ],
         },
+      },
+      {
+        title: "A redirect shows its own headers, not the final page's",
+        paragraphs: [
+          "This checks exactly the URL you give it and doesn't automatically follow a redirect to see what's at the destination — so pointing it at a URL that 301s or 302s elsewhere shows you that redirect response's own headers (status 301/302, a `location` header) rather than the headers of the page it redirects to. That's useful in its own right for confirming a redirect is actually happening and where it points, but if you specifically need the destination's headers, check that URL directly.",
+        ],
       },
       {
         title: "Related check: redirects specifically",
@@ -2392,6 +2440,18 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         },
       },
       {
+        title: ".docx only — not the older .doc format",
+        paragraphs: [
+          "This reads the modern .docx format (a zip archive of XML, used by Word 2007 and every version since) — the legacy binary .doc format from older Word versions isn't supported. If you're starting from a .doc file, re-save it as .docx in Word first.",
+        ],
+      },
+      {
+        title: "A security detail worth knowing",
+        paragraphs: [
+          "Any hyperlink in the document is checked against a safe-scheme allowlist (http, https, mailto, tel, in-page anchors, relative paths) before it's carried into the output HTML — a link using an unsafe or unusual scheme is replaced rather than passed through as a live link. This matters if you're converting a .docx you received from someone else, since a malicious embedded link can't survive the conversion silently.",
+        ],
+      },
+      {
         title: "Why not just copy-paste from Word?",
         paragraphs: [
           "Pasting directly from Word into most web editors drags along a huge amount of hidden, editor-specific markup — converting first produces much cleaner, more predictable HTML.",
@@ -2520,8 +2580,17 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What this tool actually provides",
         paragraphs: [
-          "A starting template for common agreement types (NDAs, freelance contracts, and similar) with the standard clauses those documents typically include — a faster starting point than writing one from scratch, not a substitute for legal review on anything high-stakes.",
+          "Two specific templates — a mutual Non-Disclosure Agreement and a Freelance Services Agreement — each filled in with the names, dates, and terms you provide, with the standard clauses those two document types typically include. It's a faster starting point than writing one from scratch, not a substitute for legal review on anything high-stakes.",
         ],
+      },
+      {
+        title: "What's in each template",
+        list: {
+          items: [
+            "**Mutual NDA** — confidentiality obligation, a term length (defaulting to 24 months), standard exclusions (public, independently developed, or rightfully received information), and a governing-law clause.",
+            "**Freelance Services Agreement** — scope of work, fees and payment terms, effective date, an independent-contractor clause, an ownership/deliverables clause, and governing law.",
+          ],
+        },
       },
       {
         title: "When you actually need this",
@@ -2815,6 +2884,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           "GST/VAT rates and rules differ significantly by country and sometimes by product category — this calculator handles the math once you know your applicable rate, not the rate itself.",
         ],
       },
+      {
+        title: "The formula behind both directions",
+        paragraphs: [
+          "Adding tax (exclusive mode): tax = price × (rate ÷ 100), then total = price + tax. Removing tax from a total that already includes it (inclusive mode) works backward: base price = total ÷ (1 + rate ÷ 100), then the tax is simply the total minus that base price. Both results are rounded to two decimal places.",
+        ],
+      },
     ],
   },
 
@@ -2881,6 +2956,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "What rates does this use?",
         paragraphs: [
           "Converts between major currencies using daily reference exchange rates from the European Central Bank — the same kind of reference rate financial institutions use as a baseline, updated once a day rather than fluctuating tick-by-tick like live trading rates.",
+        ],
+      },
+      {
+        title: "30 major currencies — not every currency in the world",
+        paragraphs: [
+          "The ECB publishes daily rates for 30 major currencies (USD, EUR, GBP, JPY, and other widely-traded currencies), and that's the limit of what this converts between — smaller, less-traded, or pegged currencies that the ECB doesn't publish a reference rate for aren't available here, since there's no free, reliable public rate source to pull them from.",
         ],
       },
       {
@@ -2951,6 +3032,25 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "How daily calorie needs are estimated",
         paragraphs: [
           "This starts from your Basal Metabolic Rate (the energy your body uses at complete rest) and adjusts it based on your activity level, since someone doing manual labor or intense exercise burns significantly more than someone with a sedentary desk job at the exact same age, weight, and height.",
+        ],
+      },
+      {
+        title: "The five activity levels",
+        table: {
+          headers: ["Level", "Describes"],
+          rows: [
+            ["Sedentary", "Little or no regular exercise, mostly a desk job"],
+            ["Light", "Light exercise 1–3 days a week"],
+            ["Moderate", "Moderate exercise 3–5 days a week"],
+            ["Active", "Hard exercise 6–7 days a week"],
+            ["Very active", "Very hard exercise and a physically demanding job"],
+          ],
+        },
+      },
+      {
+        title: "Reading the four extra numbers",
+        paragraphs: [
+          "Alongside your maintenance calories (what keeps your weight steady), the result also shows a mild and a standard deficit and surplus — maintenance minus or plus 250 and 500 calories a day. A 500-calorie daily deficit is the rough, widely-used estimate for roughly a pound of fat loss per week; the 250-calorie figures are the gentler, half-that version of the same math.",
         ],
       },
       {
@@ -3036,6 +3136,21 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "The formula behind the number",
+        paragraphs: [
+          "Net profit is simply what you gained minus what it cost; ROI is that net profit divided by the cost, expressed as a percentage. Put a gain of $1,200 against a cost of $1,000 and you get a net profit of $200 and an ROI of 20% — spend the same $1,000 and only get back $900, and ROI comes out negative (-10%), which is the calculation's way of flagging that the investment lost money rather than made it.",
+        ],
+      },
+      {
+        title: "When you actually need this",
+        list: {
+          items: [
+            "**Comparing two marketing campaigns** with different budgets on equal footing.",
+            "**Deciding whether a project paid for itself**, once all the costs and returns are tallied.",
+          ],
+        },
+      },
+      {
         title: "What ROI doesn't tell you",
         paragraphs: [
           "ROI alone doesn't account for *when* the return happened — a 20% return over one month is very different from a 20% return over three years, even though the ROI figure looks identical. Factor in the time period when comparing two ROI figures.",
@@ -3066,6 +3181,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "MRR vs. ARR",
         paragraphs: [
           "ARR (Annual Recurring Revenue) is simply MRR × 12 — the same underlying number expressed on an annual basis, more commonly used for larger contracts or higher-level reporting.",
+        ],
+      },
+      {
+        title: "How this adds up your plans, and what net new MRR means",
+        paragraphs: [
+          "Enter each pricing plan's price and how many customers are on it; the calculator multiplies price by customer count for every plan and sums the results into your MRR. Separately, enter the MRR you gained from new customers this month and the MRR you lost from churned ones — net new MRR is just the difference between those two figures, the number that tells you whether you're actually growing month over month once churn is accounted for.",
         ],
       },
     ],
@@ -3149,6 +3270,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "What does minifying do?",
         paragraphs: [
           "Strips every unnecessary character — indentation, line breaks, extra spaces — from JSON, leaving the smallest possible valid representation of the same data. The content is identical; only the whitespace is gone.",
+        ],
+      },
+      {
+        title: "It validates along the way",
+        paragraphs: [
+          "Minifying works by actually parsing the JSON and re-serializing it without whitespace, not just stripping characters with find-and-replace — so invalid JSON gets rejected with a parse error instead of silently producing a broken, slightly-smaller version of the same invalid input. That also means JSON5 or JSONC-style input with comments or trailing commas won't minify; strict JSON doesn't support either.",
         ],
       },
       {
@@ -3241,6 +3368,21 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "This actually parses your YAML, unlike a regex-based formatter",
+        paragraphs: [
+          "Unlike this site's XML, HTML, or SQL formatters — which reformat by matching patterns in the text — this one parses the YAML into a real data structure first and re-serializes it with clean, consistent 2-space indentation. That means a genuinely broken YAML file (bad indentation, an unclosed quote, invalid syntax) gets rejected with a specific parse error telling you what's wrong, rather than silently reformatted around the mistake.",
+        ],
+      },
+      {
+        title: "Two things that don't survive the round trip",
+        list: {
+          items: [
+            "**Comments are not preserved.** Parsing and re-serializing produces a clean structural copy of the data — any `#` comments in your original file are gone from the output.",
+            "**YAML anchors and aliases are expanded, not kept.** A value referenced elsewhere in the file via `&anchor`/`*alias` syntax comes back as the full value repeated in place, not the original shorthand reference.",
+          ],
+        },
+      },
+      {
         title: "When you actually need this",
         list: {
           items: [
@@ -3259,6 +3401,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "What does this do?",
         paragraphs: [
           "Converts spreadsheet-style CSV rows and columns into a JSON array of objects, using the header row as each object's field names — the standard shape most APIs and JavaScript code expect data in.",
+        ],
+      },
+      {
+        title: "How quoted fields and values are handled",
+        paragraphs: [
+          "A CSV field wrapped in double quotes (needed when a value itself contains a comma, a line break, or a quote character) is parsed correctly rather than split on the comma inside it — including a doubled `\"\"` inside a quoted field, which is the standard CSV way of writing a literal quote. Every value comes out as a string in the resulting JSON, even one that looks numeric, since CSV itself carries no type information to tell \"42\" apart from the text \"42.\"",
         ],
       },
       {
@@ -3286,6 +3434,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "What does this do?",
         paragraphs: [
           "Converts a JSON array of objects into CSV rows and columns, using each object's fields as column headers — the format spreadsheets, and most non-technical stakeholders, actually expect to work with.",
+        ],
+      },
+      {
+        title: "How column headers are decided when objects differ",
+        paragraphs: [
+          "The header row is the full set of keys found across every object in the array, not just the first one — so if one entry has a field others don't, that field still gets its own column, and rows missing it just come out blank in that column rather than causing an error. Any value that itself contains a comma, quote, or line break gets properly quoted in the output, the same CSV-escaping convention spreadsheet software expects.",
         ],
       },
       {
@@ -3419,6 +3573,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "What does minifying actually do?",
         paragraphs: [
           "Strips whitespace and comments, and often shortens variable names, to produce the smallest functionally-identical version of the code — smaller files download and parse faster, which matters directly for page load performance.",
+        ],
+      },
+      {
+        title: "What this specific tool does and doesn't do",
+        paragraphs: [
+          "This strips both line (//) and block (/* */) comments and collapses surrounding whitespace, while staying string-aware — it tracks when it's inside a quoted string or template literal so it never mangles a `//` or `/*` that's actually part of a string's content rather than a real comment. What it doesn't do is shorten variable names or restructure the code the way a full build-tool minifier (Terser, esbuild) does — the output is the same code, just without the whitespace and comments, not a more aggressively compacted rewrite.",
         ],
       },
       {
@@ -3593,6 +3753,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         },
       },
       {
+        title: "This generates v4, in bulk",
+        paragraphs: [
+          "Every UUID this produces is version 4 — fully random, generated with the browser/runtime's native cryptographic random number generator rather than a hand-rolled random function, so the randomness is actually suitable for IDs that need to be unpredictable, not just unique. Generate up to 1,000 at once if you need a batch for seeding test data or a bulk import.",
+        ],
+      },
+      {
         title: "When you actually need this",
         paragraphs: [
           "Database primary keys, session identifiers, and idempotency keys are the most common uses — anywhere you need a unique ID without a database round-trip to check for collisions.",
@@ -3662,6 +3828,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "What does encoding a JWT involve?",
         paragraphs: [
           "Building a JWT means assembling a header and payload, then signing the combination with a secret key — that signature is what lets a server later verify the token wasn't altered after it was issued.",
+        ],
+      },
+      {
+        title: "This signs with HS256 specifically",
+        paragraphs: [
+          "The signature uses HMAC-SHA256 (HS256) — the common symmetric-secret JWT algorithm, where the same secret string both signs and verifies the token. If the API you're testing expects an asymmetric algorithm like RS256 (a public/private key pair rather than a shared secret), a token signed here won't validate against it; HS256 is what this tool produces. The issued-at time is added automatically, and an expiration claim is added too if you provide how many seconds from now it should expire.",
         ],
       },
       {
@@ -3747,11 +3919,18 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "Generate by words, sentences, or paragraphs",
+        paragraphs: [
+          "Choose whichever unit matches what you're mocking up: words for a short label or button, sentences for a snippet of body copy, paragraphs for a full block of placeholder text. Sentence and paragraph lengths vary a little from one to the next, the way real prose does, rather than every sentence coming out identically long.",
+        ],
+      },
+      {
         title: "When you actually need this",
         list: {
           items: [
             "**Mocking up a design or layout** before real content is ready.",
             "**Testing how a template handles varying text lengths** — headlines, short paragraphs, long paragraphs.",
+            "**Filling a CMS or email template during development** so you can see spacing and typography with something other than empty fields.",
           ],
         },
       },
@@ -3765,6 +3944,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "What does a diff actually show?",
         paragraphs: [
           "A diff compares two versions of text and highlights exactly what changed — additions, deletions, and modifications — instead of you having to read both versions side by side and spot the differences manually.",
+        ],
+      },
+      {
+        title: "How the comparison works",
+        paragraphs: [
+          "The comparison runs line by line, finding the longest run of lines the two versions have in common and marking everything else as added or removed around that shared backbone — the same underlying approach source control tools like Git use to produce a readable diff rather than a line-by-line \"these don't match\" report. It's a line-level diff, not word-level: if a single word changes in an otherwise-identical long line, the whole line shows as changed rather than just that word being highlighted.",
         ],
       },
       {
@@ -3788,6 +3973,17 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         paragraphs: [
           "A cron expression is a compact string (like `0 9 * * 1-5`) that defines a recurring schedule — five or six fields representing minute, hour, day, month, and weekday — used by schedulers across nearly every server and CI/CD platform to trigger recurring jobs.",
         ],
+      },
+      {
+        title: "The syntax this reads",
+        list: {
+          items: [
+            "**`*`** — every value for that field (every minute, every hour, and so on).",
+            "**`*/5`** — a step value: every 5 units, starting from the field's minimum.",
+            "**`1,3,5`** — a specific list of values, comma-separated.",
+            "**`1-5`** — a range, inclusive of both ends.",
+          ],
+        },
       },
       {
         title: "Why a visual builder helps",
@@ -3913,6 +4109,18 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         paragraphs: [
           "If your site runs on Nginx, Vercel, or another non-Apache platform, .htaccess rules simply won't be read at all — the equivalent configuration lives elsewhere (an nginx.conf, a vercel.json, etc.) for those platforms.",
         ],
+      },
+      {
+        title: "What this generator can build",
+        list: {
+          items: [
+            "**Force HTTPS** — redirects any plain HTTP request to the same URL over HTTPS.",
+            "**Add or remove the www prefix**, redirecting one form of your domain to the other.",
+            "**Custom redirects**, mapping a specific old path to a new one.",
+            "**HTTP Basic Auth**, password-protecting a directory with a realm name and a user file.",
+            "**Custom error pages**, mapping a status code like 404 to a specific page.",
+          ],
+        },
       },
     ],
   },
