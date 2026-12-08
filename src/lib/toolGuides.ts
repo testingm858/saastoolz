@@ -934,7 +934,13 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What is a watermark for?",
         paragraphs: [
-          "A watermark stamps text or an image across every page of a document — commonly used to mark a document as a draft, assert copyright or confidentiality, or brand a document with a logo before it's distributed.",
+          "A watermark stamps text across every page of a document — commonly used to mark a document as a draft, assert copyright or confidentiality, or signal a document's source before it's distributed.",
+        ],
+      },
+      {
+        title: "This is a text watermark specifically",
+        paragraphs: [
+          "The watermark is text you type in, not a logo or image file — rendered large, gray, and diagonally across the center of every page at an opacity you control. For \"DRAFT,\" \"CONFIDENTIAL,\" a company name, or any other short text mark, this is a quick one-step job; an image-based logo watermark isn't what this specific tool produces.",
         ],
       },
       {
@@ -942,7 +948,6 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         list: {
           items: [
             "**Marking a document \"DRAFT\" or \"CONFIDENTIAL\"** before it's shared for review.",
-            "**Branding a document** with a company logo before sending it externally.",
             "**Deterring unauthorized redistribution** of a document by making its source visibly traceable.",
           ],
         },
@@ -950,7 +955,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "Keep it readable",
         paragraphs: [
-          "A watermark set too dark or too large can make the underlying content hard to read — a lower opacity, diagonal placement is the common convention specifically because it stays visible without interfering with the actual text.",
+          "A watermark set too dark can make the underlying content hard to read — a lower opacity is the common convention specifically because it stays visible without interfering with the actual text; the diagonal placement and center position are fixed, not adjustable.",
         ],
       },
     ],
@@ -1494,27 +1499,34 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
   },
 
   "image-metadata": {
-    heading: "Everything you need to know about image metadata (EXIF)",
+    heading: "Everything you need to know about image metadata",
     sections: [
       {
-        title: "What is EXIF metadata?",
+        title: "What this actually shows you",
         paragraphs: [
-          "Most photos — especially from phones and digital cameras — carry hidden EXIF metadata: camera model, exposure settings, timestamp, and often the exact GPS coordinates of where the photo was taken. None of this is visible when you look at the image; it's embedded in the file itself.",
+          "This reads and displays an image's technical properties: format, pixel width and height, color space, channel count, whether it has an alpha (transparency) channel, the EXIF orientation flag, and DPI density. It's a read-only viewer — nothing about the file is changed or re-saved.",
+        ],
+      },
+      {
+        title: "This doesn't surface GPS coordinates or camera details",
+        paragraphs: [
+          "Some phone photos carry much more in their EXIF data than what's listed above — camera model, exposure settings, capture timestamp, and sometimes exact GPS coordinates. This viewer doesn't extract or display those specific fields, so don't treat an empty-looking result here as proof a photo is free of that information; it simply isn't in scope for what this tool reads out.",
         ],
       },
       {
         title: "When you actually need this",
         list: {
           items: [
-            "**Checking what a photo reveals** before sharing it publicly — GPS data in particular can expose a home address.",
-            "**Verifying when and how a photo was taken**, for organizing an archive or checking authenticity.",
+            "**Confirming an image's exact dimensions and color space** before using it somewhere with specific requirements.",
+            "**Checking the DPI density** embedded in an image meant for print.",
+            "**Understanding why an image displays rotated** — the EXIF orientation flag it reports is often the reason.",
           ],
         },
       },
       {
-        title: "Found something you don't want to share?",
+        title: "Want metadata actually removed?",
         paragraphs: [
-          "**Remove Image Metadata** strips this information out entirely, producing a copy of the image with no embedded EXIF data.",
+          "**Remove Image Metadata** strips a much broader set of embedded data on re-encode — EXIF, GPS, and the color (ICC) profile — even though this viewer doesn't individually list all of what gets removed. Use that tool directly if your goal is stripping a photo clean before sharing it, rather than reviewing it field by field first.",
         ],
       },
     ],
@@ -1617,6 +1629,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "The watermark clip loops for the whole track, not just once",
+        paragraphs: [
+          "Your watermark clip doesn't play just once at the start — it loops continuously underneath the entire main track for as long as the main track runs, mixed in at your chosen volume (defaulting to 35%). A short, few-second tag is enough; it repeats for the full duration rather than needing to be pre-stretched to match your track's length. The output is always exported as MP3, regardless of what format either input file was in.",
+        ],
+      },
+      {
         title: "When you actually need this",
         list: {
           items: [
@@ -1689,6 +1707,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           "A linear gradient blends colors along a straight line at an angle you choose; a radial gradient blends outward from a center point. Linear is the far more common default for backgrounds and buttons; radial suits spotlight or glow-style effects.",
         ],
       },
+      {
+        title: "A two-color blend, by design",
+        paragraphs: [
+          "This generates a gradient between exactly two colors — the simple, most common case, and the one that reliably looks good without careful color-stop placement. If you need a more elaborate multi-color gradient with custom stop positions, write that part of the CSS by hand starting from what this generates; the two-color output here is a solid base to build on.",
+        ],
+      },
     ],
   },
 
@@ -1717,6 +1741,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           "A large, dark shadow reads as heavy-handed in most modern interfaces — a small offset with a soft blur and low opacity is the far more common look in current design systems.",
         ],
       },
+      {
+        title: "Inset shadows work the same way, turned inward",
+        paragraphs: [
+          "Toggle inset on and the identical offset/blur/spread/color values produce a shadow that appears carved into the element instead of cast behind it — the same tool covers both the \"floating\" and \"pressed-in\" look, just with that one setting flipped.",
+        ],
+      },
     ],
   },
 
@@ -1737,6 +1767,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
             "**Getting a hover/active state that feels right** without guessing at CSS values repeatedly.",
           ],
         },
+      },
+      {
+        title: "What this generates, specifically",
+        paragraphs: [
+          "The output is a default state plus a `:hover` state (background color, padding, border-radius, font size, and a smooth background-color transition) — one consistent, ready-to-use button style. It doesn't generate `:active` or `:disabled` states, so add those by hand in your stylesheet if your button needs them; the hover transition this produces is still a solid foundation to extend from.",
+        ],
       },
       {
         title: "Don't forget the states",
@@ -1763,6 +1799,18 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
             "**Loading spinners and skeleton states**, giving visual feedback while content loads.",
             "**Attention-drawing micro-interactions** — a subtle pulse, bounce, or fade on an important element.",
             "**Page transition effects** as content enters or leaves the viewport.",
+          ],
+        },
+      },
+      {
+        title: "Six built-in motion presets",
+        list: {
+          items: [
+            "**Fade** — opacity from 0 to 1.",
+            "**Slide up / Slide in** — fades in while moving up (or in from the left) into place.",
+            "**Bounce** — a quick up-and-back vertical bounce.",
+            "**Spin** — a full 360° rotation.",
+            "**Pulse** — a subtle scale up and back down.",
           ],
         },
       },
@@ -1800,6 +1848,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           "Grid handles two-dimensional layouts (rows *and* columns together); **Flexbox Generator** handles one-dimensional layouts (a single row or column that needs to distribute space among its items). Many real layouts use both — Grid for the overall page structure, Flexbox for aligning items within one section of it.",
         ],
       },
+      {
+        title: "Equal columns by default, custom track sizes if you need them",
+        paragraphs: [
+          "Set a column and row count and the default output splits the space evenly between them (`repeat(n, 1fr)`) — the common case. If you need uneven columns instead (a fixed-width sidebar next to a flexible main area, say), you can override that with your own explicit track-size list rather than being limited to equal splits.",
+        ],
+      },
     ],
   },
 
@@ -1827,6 +1881,18 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         paragraphs: [
           "Flexbox handles one-dimensional layouts (a single row or column); **Grid Generator** handles two-dimensional layouts (rows *and* columns together). If you're laying out an entire page structure, Grid is usually the better starting point; for aligning items within one section, Flexbox is usually simpler.",
         ],
+      },
+      {
+        title: "The five properties this covers",
+        list: {
+          items: [
+            "**Direction** — row, column, or either reversed.",
+            "**Justify content** — how items space out along the main axis.",
+            "**Align items** — how items line up on the cross axis.",
+            "**Wrap** — whether items wrap onto new lines when they run out of room.",
+            "**Gap** — consistent spacing between items without needing margin hacks.",
+          ],
+        },
       },
     ],
   },
@@ -1901,6 +1967,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "What is a Twitter Card?",
         paragraphs: [
           "A Twitter Card is the rich preview (image, title, description) X/Twitter shows when a link is posted, controlled by a specific set of meta tags separate from — but similar to — Open Graph tags used by other platforms.",
+        ],
+      },
+      {
+        title: "Four card types, not just two",
+        paragraphs: [
+          "Beyond the common **summary** (small thumbnail) and **summary_large_image** (full-width image) cards, there's also **app** (for promoting a mobile app directly) and **player** (for embedding video/audio playback in the timeline) — pick whichever matches what the shared page actually is.",
         ],
       },
       {
@@ -2001,6 +2073,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           "Each language variant's hreflang tags need to list all the other variants, including itself — a common mistake is only linking one direction, which search engines may not honor correctly.",
         ],
       },
+      {
+        title: "The x-default fallback",
+        paragraphs: [
+          "Alongside your specific language/region pairs, you can add one `x-default` entry pointing at whichever page should be shown to a visitor whose language doesn't match any of your listed variants — a language-picker page or your main default-locale version are the usual choices for it.",
+        ],
+      },
     ],
   },
 
@@ -2061,6 +2139,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "Why chains matter for SEO",
         paragraphs: [
           "Each redirect hop dilutes link equity slightly and adds load time — a direct A→B redirect is always preferable to A→B→C→D, which is worth cleaning up whenever it's found.",
+        ],
+      },
+      {
+        title: "A hop limit, and what it protects against",
+        paragraphs: [
+          "The checker follows up to 10 redirect hops before stopping — plenty for any legitimate chain, and a safeguard against a redirect loop (A→B→A) that would otherwise never terminate. If you see a check stop at exactly 10 hops without reaching a final page, that's a strong signal something is actually looping rather than genuinely chaining that deep.",
         ],
       },
     ],
@@ -2189,9 +2273,15 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         },
       },
       {
-        title: "Decoding works the other way",
+        title: "Exactly five characters get encoded",
         paragraphs: [
-          "This tool also decodes — turning entity codes back into their original characters — useful when you've received HTML-encoded text and need to read or process the real content.",
+          "Encoding targets the five characters that actually matter for HTML safety and display — `&`, `<`, `>`, `\"`, and `'` — converting each to its named entity. Everything else in your input, including accented letters and other Unicode characters, passes through unchanged; this isn't a full Unicode-to-entity converter.",
+        ],
+      },
+      {
+        title: "Decoding works the other way, and covers more ground",
+        paragraphs: [
+          "Decoding reverses those same five named entities back to their original characters, and also handles numeric entities generally (`&#39;`, `&#233;`, and so on) — so it can decode HTML-encoded text from other sources too, not just output this tool itself produced.",
         ],
       },
     ],
@@ -2416,6 +2506,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "Why slugs matter for SEO",
         paragraphs: [
           "A clean, descriptive slug is both more readable for humans sharing a link and a minor positive signal for search engines, compared to a URL full of encoded spaces or random IDs.",
+        ],
+      },
+      {
+        title: "Accented characters are converted, not just dropped",
+        paragraphs: [
+          "A title like \"Café Menu — Déjà Vu\" doesn't lose the accented letters entirely — they're normalized to their closest plain-ASCII equivalent first (é becomes e, for example), then lowercased and hyphenated, so you get `cafe-menu-deja-vu` rather than those words getting mangled or dropped outright.",
         ],
       },
     ],
@@ -3721,6 +3817,18 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         ],
       },
       {
+        title: "Real JavaScript regex semantics, with every match shown",
+        paragraphs: [
+          "This runs your pattern through JavaScript's own native RegExp engine with all six standard flags available (g, i, m, s, u, y) — so what matches here is exactly what would match in actual JS code, not an approximation from a different regex dialect. Every match is listed with its position in the string and its captured groups, not just whether a match was found at all.",
+        ],
+      },
+      {
+        title: "Protected against a runaway pattern",
+        paragraphs: [
+          "Certain regex patterns (nested quantifiers like `(a+)+` against a long input being the classic example) can trigger catastrophic backtracking — exponential time that would otherwise hang the match indefinitely. This tool caps any single match attempt at one second and reports a clear timeout message instead of hanging, so a bad pattern fails fast rather than silently stalling.",
+        ],
+      },
+      {
         title: "When you actually need this",
         list: {
           items: [
@@ -3877,6 +3985,12 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
             "**Decoding a Base64 string** you've received to see what it actually contains.",
           ],
         },
+      },
+      {
+        title: "Decoding is checked before it runs",
+        paragraphs: [
+          "A string of letters and numbers can coincidentally use only valid Base64-alphabet characters without actually being Base64 — so decoding here first checks the input is a properly-formed Base64 string (right character set, correct length and padding) and reports it as invalid rather than silently returning garbled, meaningless text for an input that was never really encoded data in the first place.",
+        ],
       },
     ],
   },
