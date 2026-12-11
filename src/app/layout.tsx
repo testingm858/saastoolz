@@ -23,6 +23,7 @@ const JSON_LD = {
       name: "SaaSToolz",
       url: BASE_URL,
       logo: `${BASE_URL}/logo.jpeg`,
+      sameAs: ["https://www.facebook.com/saastoolz"],
       // No public email or phone number exists for the site (an
       // independent/solo project — see /about) — a ContactPoint pointing at
       // the real contact form is the honest machine-readable contact

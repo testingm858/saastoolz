@@ -40,6 +40,7 @@ ${categoryLines}
 
 ## Notes for agents
 
+- MCP server (Streamable HTTP, no auth): ${BASE_URL}/api/mcp offers a search_tools tool. Server card: ${BASE_URL}/.well-known/mcp/server-card.json
 - Every tool page states its own file-size limit, processing location (client vs. server), and data-retention policy in its FAQ — read the specific tool's page rather than assuming one tool's limits apply to another.
 - Tool IDs match their URL slug, e.g. ${BASE_URL}/tools/${FREE_TOOLS[0]?.id ?? "pdf-merge"}.
 `;
