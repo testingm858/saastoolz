@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Zap, Shield, Star } from "lucide-react";
 import { FREE_TOOLS, CATEGORY_META } from "@/lib/tools";
+import ColorToolLinks from "@/components/ColorToolLinks";
 import prisma from "@/lib/prisma";
 import ToolCard from "@/components/ToolCard";
 import HeroSearch from "@/components/HeroSearch";
@@ -180,6 +181,10 @@ export default async function HomePage() {
               </div>
             </Link>
           ))}
+        </div>
+
+        <div className="mb-10">
+          <ColorToolLinks />
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">

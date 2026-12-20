@@ -58,6 +58,18 @@ Full details for agents: [/llms.txt](/llms.txt)
 `;
 }
 
+// Old nested tool URLs that still show up in Google, pointed at the live pages.
+const MOVED: Record<string, string> = {
+  "/tools/color/color-palette-generator": "/tools/color-palette",
+  "/tools/color/hex-to-rgb": "/tools/hex-to-rgb",
+  "/tools/color/color-picker": "/tools/color-picker",
+  "/tools/password/password-generator": "/tools/password-generator",
+  "/tools/image/image-compressor": "/tools/image-compress",
+  "/tools/color/rgb-to-hex": "/tools/rgb-to-hex",
+  "/tools/seo/meta-tag-generator": "/tools/meta-tag-generator",
+  "/tools/image-compressor": "/tools/image-compress",
+};
+
 export function middleware(request: NextRequest) {
   const hostname = (request.headers.get("host") ?? "").split(":")[0];
 
@@ -68,6 +80,13 @@ export function middleware(request: NextRequest) {
     url.port = "";
     return NextResponse.redirect(url, 301);
   }
+
+  // Trailing slashes are handled here (skipTrailingSlashRedirect in
+  // next.config.ts) so a moved URL gets one 301, not a 308 followed by a 301.
+  const { pathname, search } = request.nextUrl;
+  const bare = pathname.replace(/\/+$/, "") || "/";
+  if (MOVED[bare]) return NextResponse.redirect(`https://${CANONICAL_HOST}${MOVED[bare]}${search}`, 301);
+  if (bare !== pathname) return NextResponse.redirect(new URL(`${bare}${search}`, request.url), 308);
 
   if (request.nextUrl.pathname === "/" && wantsMarkdown(request.headers.get("accept"))) {
     return new NextResponse(homepageMarkdown(), {

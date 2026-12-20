@@ -1411,6 +1411,19 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           "Use **HEX to RGB** or **RGB to HEX** to convert the sampled color between formats for whatever tool or codebase you're working in.",
         ],
       },
+      {
+        title: "How to pick a color from an image",
+        paragraphs: [
+          "1. Upload your image. 2. Click the pixel you want, or type its coordinates. 3. Copy the HEX, RGB or HSL value.",
+          "Flat graphics give stable values; JPEGs and photos vary from pixel to pixel. Next, [convert that HEX to RGB](/tools/hex-to-rgb), [turn RGB values into HEX](/tools/rgb-to-hex) or [generate matching shades](/tools/color-palette).",
+        ],
+      },
+      {
+        title: "Exact pixel, not an average",
+        paragraphs: [
+          "Anti-aliased edges return blended values, so pick a point well inside the shape.",
+        ],
+      },
     ],
   },
 
@@ -1444,6 +1457,20 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
           "Need to convert RGB back to HEX instead? **RGB to HEX** does the reverse.",
         ],
       },
+      {
+        title: "Worked example",
+        paragraphs: [
+          "`#7c3aed` → R `7c` = 124, G `3a` = 58, B `ed` = 237 → `rgb(124, 58, 237)`, which is about `hsl(262, 83%, 58%)`.",
+          "Shorthand `#7af` → `#77aaff` → `rgb(119, 170, 255)`.",
+        ],
+      },
+      {
+        title: "HEX or RGB — which one do you need?",
+        paragraphs: [
+          "CSS and design tokens usually use HEX. `rgba()` transparency and JavaScript canvas work need the RGB numbers.",
+          "If you [picked a color from an image](/tools/color-picker), you can [convert RGB back to HEX](/tools/rgb-to-hex), [build matching shades](/tools/color-palette) or [blend two colors](/tools/gradient-generator).",
+        ],
+      },
     ],
   },
 
@@ -1475,6 +1502,13 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "Going the other direction",
         paragraphs: [
           "Need to convert HEX back to RGB instead? **HEX to RGB** does the reverse.",
+        ],
+      },
+      {
+        title: "Worked example",
+        paragraphs: [
+          "124 → `7c`, 58 → `3a`, 237 → `ed`, giving `#7c3aed`. Decimal values are rounded first.",
+          "You can also [convert HEX to RGB](/tools/hex-to-rgb), [pick a color from an image](/tools/color-picker), [generate matching shades](/tools/color-palette) or [create a gradient](/tools/gradient-generator).",
         ],
       },
     ],
@@ -1642,7 +1676,7 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       {
         title: "What makes a color palette \"work\"?",
         paragraphs: [
-          "A good palette isn't a random set of colors you like — it's built around relationships: a primary color, one or two accents that complement it, and enough neutral tones (grays, off-whites) to give the design room to breathe. Generating a palette from a single base color keeps those relationships mathematically consistent instead of guessing.",
+          "A good palette is built around relationships between its colors. This generator builds one from a single base color by changing only the lightness, so every shade stays related to it.",
         ],
       },
       {
@@ -1650,8 +1684,8 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         list: {
           items: [
             "**Starting a new design or brand** without existing color guidelines.",
-            "**Finding colors that complement an existing brand color** for a new section or campaign.",
-            "**Breaking out of a color rut** when everything you pick manually starts looking the same.",
+            "**Extending an existing brand color** into lighter and darker shades for a new section or campaign.",
+            "**Building button states and backgrounds** that stay consistent with your main color.",
           ],
         },
       },
@@ -1659,6 +1693,18 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "Once you have a palette",
         paragraphs: [
           "Grab exact values with **HEX to RGB** for whatever format your CSS or design tool needs, and use **Gradient Generator** to build smooth transitions between two of your chosen colors.",
+        ],
+      },
+      {
+        title: "How to use the shades in a UI",
+        paragraphs: [
+          "Use the darkest shade for text and headings, the base color for primary buttons, the middle shades for hover and active states, and the lightest for backgrounds and cards. Check contrast before using a shade for text.",
+        ],
+      },
+      {
+        title: "Starting from a color you already have",
+        paragraphs: [
+          "[Pick it from a logo or screenshot](/tools/color-picker) first, then paste the HEX value here. You can also [convert HEX to RGB](/tools/hex-to-rgb), [create a gradient](/tools/gradient-generator) or read the [color palette guide](/blog/color-palette-guide).",
         ],
       },
     ],

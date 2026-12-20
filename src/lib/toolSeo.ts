@@ -27,6 +27,8 @@ export interface ToolSeoContent {
   // longer, keyword-bearing H1 distinct from the nav/breadcrumb/card label,
   // which must stay short — so this only overrides the <h1>, nothing else.
   h1?: string;
+  // Optional caveat shown prominently under the intro.
+  note?: string;
 }
 
 // ─── Hand-authored overrides — highest-traffic tool per category+intent ───────
@@ -431,7 +433,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "uuid-generator": {
     title: "UUID Generator — Free, Bulk v4 UUIDs | SaaSToolz",
     metaDescription:
-      "Generate cryptographically random v4 UUIDs one at a time or in bulk, up to 1000 at once. Free, instant, no signup.",
+      "Generate cryptographically random version 4 UUIDs one at a time or in bulk, up to 1000 at once. Free UUID generator, instant, no signup needed.",
     intro:
       "UUID Generator creates version 4 (random) UUIDs using the browser's or server's cryptographic random number generator — the standard way to generate unique identifiers with no coordination needed between systems.",
     steps: [
@@ -489,11 +491,10 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
     ],
   },
   "hex-to-rgb": {
-    title: "HEX to RGB Converter — Free, Instant | SaaSToolz",
-    metaDescription:
-      "Convert HEX color codes to RGB and HSL values instantly, in your browser. Free, no signup, no ads on results.",
-    intro:
-      "HEX to RGB converts a hex color code (like #7c3aed) into its RGB values (red, green and blue, each 0–255) and HSL values (hue, saturation, lightness), updating instantly as you type or pick a color.",
+    title: "HEX to RGB Converter — Free Online, Instant Result | SaaSToolz",
+    h1: "HEX to RGB Converter",
+    metaDescription: "Convert a HEX color code like #7c3aed to RGB and HSL values instantly in your browser. Free, no signup, works with 3- and 6-digit codes.",
+    intro: "Paste a HEX color code and get its RGB and HSL values instantly — for example, #7c3aed becomes rgb(124, 58, 237). It works with full 6-digit codes and 3-digit shorthand like #7af, updates as you type, and runs entirely in your browser: nothing you enter is sent to a server. Free, no signup.",
     steps: [
       "Type a hex color code, or use the color picker.",
       "The RGB values (0–255 for red, green, blue) appear instantly.",
@@ -506,6 +507,9 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "Does it support 3-digit hex codes like #fff?", a: "Yes — shorthand 3-digit hex codes are expanded to their full 6-digit equivalent automatically before conversion." },
       { q: "Can I go the other way, from RGB to HEX?", a: "Yes — use RGB to HEX for the reverse conversion." },
       { q: "Is this tool free to use?", a: "Yes — completely free, with no signup required." },
+      { q: "How do I convert HEX to RGB by hand?", a: "Split the code into three pairs and read each as a base-16 number. For example, 7c is 7 × 16 + 12 = 124, so #7c3aed is rgb(124, 58, 237)." },
+      { q: "What are white and black in RGB?", a: "#ffffff is rgb(255, 255, 255) and #000000 is rgb(0, 0, 0)." },
+      { q: "How do I get RGBA from a HEX code?", a: "Convert to RGB, then add an alpha value for transparency, for example rgba(124, 58, 237, 0.5)." },
     ],
   },
   "webhook-tester": {
@@ -715,7 +719,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "cron-generator": {
     title: "Cron Expression Explainer — Free, Instant | SaaSToolz",
     metaDescription:
-      "Paste a 5-field cron expression and see exactly what each field means in plain English. Free, instant, no signup.",
+      "Paste a 5-field cron expression and see what each field means in plain English before the schedule runs on your server. Free, instant, no signup.",
     intro:
       "Cron Expression Explainer takes a standard 5-field cron schedule (minute, hour, day of month, month, day of week) and breaks down exactly what each field means in plain English, so you can confirm a schedule does what you intended before it runs unattended on a server.",
     steps: [
@@ -775,7 +779,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "gradient-generator": {
     title: "CSS Gradient Generator — Free, Instant Code | SaaSToolz",
     metaDescription:
-      "Build a linear or radial CSS gradient visually and copy the ready-to-use code. Free, instant, no signup.",
+      "Build a linear or radial CSS gradient from two colors and an angle, preview it, and copy the ready-to-use code. Free tool, instant, no signup needed.",
     intro:
       "Gradient Generator lets you pick colors and a direction, then shows a live preview alongside the exact CSS code — linear-gradient or radial-gradient — ready to paste straight into your stylesheet.",
     steps: [
@@ -955,7 +959,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "audio-converter": {
     title: "Audio Converter — MP3, WAV, OGG, FLAC | SaaSToolz",
     metaDescription:
-      "Convert audio between MP3, WAV, OGG and FLAC in either direction. Free, instant, no signup, no watermark.",
+      "Convert audio files between MP3, WAV, OGG and FLAC in either direction, from large lossless masters to shareable MP3s. Free, no signup, no watermark.",
     intro:
       "Audio Converter switches an audio file between MP3, WAV, OGG and FLAC in either direction, so you can go from a large lossless WAV master down to a shareable MP3, or from a lossy format up to WAV when another tool specifically requires it.",
     steps: [
@@ -1019,7 +1023,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "js-beautifier": {
     title: "JS Beautifier — Free JavaScript Formatter | SaaSToolz",
     metaDescription:
-      "Paste minified or messy JavaScript and get readable, properly indented code back instantly. Free, no signup.",
+      "Paste minified or messy JavaScript and get readable code back with consistent 2-space indentation and line breaks. Free JS beautifier, no signup.",
     intro:
       "JS Beautifier reformats JavaScript by tracking brace and bracket depth and inserting consistent 2-space indentation and line breaks after every statement, turning a single minified line (or inconsistently formatted code) into something readable.",
     steps: [
@@ -1357,16 +1361,15 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
     ],
   },
   "color-picker": {
-    title: "Image Color Picker — Free, Exact Pixel RGB | SaaSToolz",
-    metaDescription:
-      "Click any pixel in an uploaded image to read its exact RGB color value. Free, instant, no signup.",
-    intro:
-      "Color Picker reads the exact RGB value of a single pixel at the coordinates you specify in an uploaded image — useful for grabbing an exact color from a screenshot, photo, or design mockup.",
+    title: "Color Picker from Image — Get Exact HEX & RGB | SaaSToolz",
+    h1: "Color Picker from Image",
+    metaDescription: "Upload an image and pick any pixel to get its exact HEX, RGB and HSL color values. Free online color picker, no signup, image deleted within 1 hour.",
+    intro: "Upload a screenshot, photo or logo and pick any pixel to read its exact color as HEX, RGB and HSL — no eyeballing. Handy for matching a brand color without the original design file. Free, no signup; image processed and deleted within 1 hour.",
     steps: [
       "Upload your image.",
-      "Click (or specify coordinates for) the pixel you want to sample.",
-      "The exact RGB value for that pixel is shown instantly.",
-      "Copy the color value for use elsewhere.",
+      "Click the pixel you want, or type its X and Y coordinates.",
+      "Read the HEX, RGB and HSL values in the result.",
+      "Copy the value you need.",
     ],
     faqs: [
       { q: "Does it sample an average color from an area, or one exact pixel?", a: "One exact pixel at the coordinates given — not an average or blend of surrounding pixels, so you get the precise value at that single point." },
@@ -1374,6 +1377,9 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "Does this account for the image's transparency?", a: "The image is processed with an alpha channel internally to read pixel data consistently, but the result returned is the RGB color value itself." },
       { q: "Does this tool send my image to a server?", a: "Yes — your image is uploaded securely, processed, and deleted from our servers within 1 hour." },
       { q: "Is this tool free to use?", a: "Yes — completely free, with no signup required." },
+      { q: "Can I get a logo's HEX code?", a: "Yes — click inside a solid area of the logo to read its HEX value." },
+      { q: "Why do nearby pixels give different values?", a: "Image compression and gradients change colors slightly from one pixel to the next, especially in JPEGs and photos." },
+      { q: "Which image formats can I upload?", a: "JPG, PNG, WebP, GIF, AVIF, TIFF and SVG." },
     ],
   },
   "json-viewer": {
@@ -1519,7 +1525,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "ip-lookup": {
     title: "IP Address Lookup — Free, Instant Geolocation | SaaSToolz",
     metaDescription:
-      "Look up an IP address's country, city, ISP, and approximate location. Free, instant, no signup.",
+      "Look up a public IP address's country, city, region, timezone, ISP, ASN and approximate coordinates. Free IP address lookup tool, no signup.",
     intro:
       "IP Address Lookup resolves a public IP address to its approximate geolocation — country, city, region, coordinates, timezone, ISP and ASN — using a dedicated geolocation service, rejecting private or reserved addresses since they have no public location to look up.",
     steps: [
@@ -1683,7 +1689,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "markdown-preview": {
     title: "Markdown Preview — Free, Live Rendering | SaaSToolz",
     metaDescription:
-      "Write Markdown and see it rendered live as formatted output. Free, instant, no signup.",
+      "Write Markdown and see headings, lists, links and inline code rendered as formatted output before you publish it. Free tool, instant, no signup.",
     intro:
       "Markdown Preview renders your Markdown as formatted output in real time, covering the common syntax — headers, bold and italic, inline code, links and lists — so you can check how your writing will actually look before publishing it.",
     steps: [
@@ -1845,15 +1851,15 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
     ],
   },
   "color-palette": {
-    title: "Color Palette Generator — Free, Instant | SaaSToolz",
-    metaDescription:
-      "Generate a coordinated color palette from a single base HEX color. Free, instant, no signup.",
-    intro:
-      "Color Palette Generator takes one base HEX color and builds a coordinated palette by varying its lightness while keeping the same hue and saturation — producing lighter and darker shades that stay visually related to your original color.",
+    title: "Color Palette Generator — Shades from One Color | SaaSToolz",
+    h1: "Color Palette Generator",
+    metaDescription: "Enter one HEX color and generate a matching palette of lighter and darker shades for UI, branding and design. Free, instant, no signup required.",
+    intro: "Enter one base color and generate a coordinated palette of lighter and darker shades that always work together — button states, backgrounds, borders, brand sections. Every shade keeps hue/saturation. Free, instant, no signup.",
+    note: "This is a monochromatic palette (shades of one color), not a complementary or contrasting one.",
     steps: [
       "Enter a base color as a HEX value.",
-      "Click \"Generate\" to build the palette.",
-      "Review the set of related shades produced.",
+      "Click \"Run — Color Palette Generator\".",
+      "Review the shades in the result.",
       "Copy any HEX value you want to use.",
     ],
     faqs: [
@@ -1862,17 +1868,18 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "Why would I want a monochromatic palette instead of varied colors?", a: "Monochromatic palettes are a common, safe choice for UI design since every shade naturally works together — useful for things like button states, backgrounds, or borders that need to feel related to a primary brand color." },
       { q: "Does this tool send my color to a server?", a: "Yes — it's sent to our servers to compute the palette and the result is returned to you; nothing is stored." },
       { q: "Is this tool free to use?", a: "Yes — completely free, with no signup required." },
+      { q: "My color is in RGB. What do I do?", a: "Convert it to HEX first with the RGB to HEX converter, then paste it here." },
+      { q: "Is every shade safe to use for text?", a: "No — check the contrast between text and background. The lightest shades rarely work as text on a white page." },
     ],
   },
   "rgb-to-hex": {
-    title: "RGB to HEX Converter — Free, Instant | SaaSToolz",
-    metaDescription:
-      "Convert RGB color values to their HEX equivalent instantly. Free, no signup.",
-    intro:
-      "RGB to HEX converts red, green and blue values (0-255 each) into their 6-digit HEX equivalent, validating that each channel is actually a valid number in range before converting.",
+    title: "RGB to HEX Converter — Free Online, Instant Result | SaaSToolz",
+    h1: "RGB to HEX Converter",
+    metaDescription: "Convert RGB values (0-255) to a 6-digit HEX color code instantly, with range checking on every channel. Free online converter, no signup needed.",
+    intro: "Enter red, green and blue values (0–255 each) and get the matching 6-digit HEX code — rgb(124, 58, 237) becomes #7c3aed. Each channel range-checked. Free, no signup.",
     steps: [
-      "Enter the red, green, and blue values (0-255 each).",
-      "Click \"Convert\" to get the HEX value.",
+      "Enter the red, green and blue values (0-255 each).",
+      "Click \"Run — RGB to HEX\".",
       "Copy the resulting HEX color code.",
     ],
     faqs: [
@@ -1881,6 +1888,9 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "Is HEX just another way of writing the same color as RGB?", a: "Yes — HEX and RGB represent exactly the same color space, just in different notations; converting between them loses no information." },
       { q: "Does this tool send my values to a server?", a: "Yes — they're sent to our servers to compute the result and the result is returned to you; nothing is stored." },
       { q: "Is this tool free to use?", a: "Yes — completely free, with no signup and no usage limits for casual use." },
+      { q: "What are white and black in HEX?", a: "rgb(255, 255, 255) is #ffffff and rgb(0, 0, 0) is #000000." },
+      { q: "Which values are rejected?", a: "Anything outside 0–255, or anything that is not a number." },
+      { q: "Is HEX case-sensitive?", a: "No — #7C3AED and #7c3aed are the same color." },
     ],
   },
   "json-to-csv": {
@@ -2125,7 +2135,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "svg-converter": {
     title: "SVG Converter — Free, Instant Rasterization | SaaSToolz",
     metaDescription:
-      "Convert an SVG vector file into a PNG, JPEG, or other raster image at high quality. Free, no signup.",
+      "Convert an SVG vector file into a PNG, JPEG or other raster image rendered at 300 DPI, with an optional output width. Free tool, no signup needed.",
     intro:
       "SVG Converter rasterizes a vector SVG file into a standard raster format like PNG or JPEG, rendering at 300 DPI for crisp results, with an optional width to resize the output.",
     steps: [
@@ -2421,7 +2431,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "Can I convert PNG images too, or only JPG?", a: "Both. The upload area accepts JPG or PNG images, and either type becomes a page in the resulting PDF. If you have a mix — say, screenshots saved as PNG and photos saved as JPG — you can upload them together in one batch." },
       { q: "Can I convert just one image to PDF?", a: "Yes. A single image becomes a one-page PDF, which is useful when a form or portal insists on a PDF upload and all you have is a photo of the document. Upload the one image, download the PDF, and you are done." },
       { q: "What if one of my images is over the 20 MB limit?", a: "The converter accepts files up to 20 MB each, so an oversized image will need shrinking first. Run it through Image Compressor or Image Resizer to bring it under the limit, then upload the smaller version. The visible quality loss from a modest compression is usually far smaller than people expect." },
-      { q: "Do I need to install anything or create an account?", a: "No. The conversion runs in your browser, and the page's own description says the tool is free with no signup. There is nothing to download and no account to create — upload, arrange, download, and your files are deleted from the servers within 1 hour." },
+      { q: "Do I need to install anything or create an account?", a: "No. The tool works from your browser and is free with no signup. There is nothing to download and no account to create — upload, arrange, download, and your files are deleted from the servers within 1 hour." },
     ],
   },
   "pdf-to-jpg": {

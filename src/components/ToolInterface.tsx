@@ -129,7 +129,9 @@ export default function ToolInterface({ tool }: ToolInterfaceProps) {
         return;
       }
 
-      const r = data.result;
+      // The palette page shows shades of one color only; the API also returns
+      // complementary colors, which would contradict the page.
+      const r = tool.id === "color-palette" ? { palette: data.result.palette } : data.result;
       setResult(typeof r === "string" ? r : JSON.stringify(r, null, 2));
       finish();
       setSuccess(true);

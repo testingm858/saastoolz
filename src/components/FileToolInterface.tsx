@@ -48,6 +48,33 @@ function parseFilename(disposition: string): string | undefined {
   return /filename="([^"]+)"/.exec(disposition)?.[1];
 }
 
+// Click a point on the image to fill in the color picker's X and Y.
+function PixelPreview({ file, onPick }: { file: File; onPick: (x: number, y: number) => void }) {
+  const ref = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const url = URL.createObjectURL(file);
+    if (ref.current) ref.current.src = url;
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
+  function handleClick(e: React.MouseEvent<HTMLImageElement>) {
+    const img = e.currentTarget;
+    const box = img.getBoundingClientRect();
+    const scale = (value: number, shown: number, actual: number) =>
+      Math.min(actual - 1, Math.max(0, Math.floor((value / shown) * actual)));
+    onPick(scale(e.clientX - box.left, box.width, img.naturalWidth), scale(e.clientY - box.top, box.height, img.naturalHeight));
+  }
+
+  return (
+    <div className="bg-white border border-gray-200 rounded-2xl p-4 text-center">
+      <p className="text-xs text-gray-500 mb-2">Click the image to pick a pixel.</p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img ref={ref} alt="Uploaded image" onClick={handleClick} className="mx-auto max-w-full h-auto cursor-crosshair" />
+    </div>
+  );
+}
+
 interface FileToolInterfaceProps {
   tool: Tool;
 }
@@ -617,6 +644,13 @@ export default function FileToolInterface({ tool }: FileToolInterfaceProps) {
             </div>
           )}
         </div>
+      )}
+
+      {tool.id === "color-picker" && files[0] && (
+        <PixelPreview
+          file={files[0]}
+          onPick={(x, y) => { setField("x", String(x)); setField("y", String(y)); }}
+        />
       )}
 
       {/* Options form */}

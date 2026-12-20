@@ -1,6 +1,7 @@
 // Image manipulation — built on sharp (native, but a standard, well-vetted
 // dependency with prebuilt binaries for all common platforms).
 
+import { rgbToHex, rgbToHsl } from "@/tools/design/color-tools";
 import sharp from "sharp";
 
 export type ImageFormat = "jpeg" | "png" | "webp" | "avif";
@@ -184,15 +185,14 @@ export async function stripImageMetadata(buffer: ArrayBuffer): Promise<{ bytes: 
   return { bytes, format };
 }
 
-export async function pickColorAtPixel(buffer: ArrayBuffer, x: number, y: number): Promise<{ r: number; g: number; b: number; x: number; y: number }> {
+export async function pickColorAtPixel(buffer: ArrayBuffer, x: number, y: number): Promise<{ hex: string; r: number; g: number; b: number; hsl: { h: number; s: number; l: number }; x: number; y: number }> {
   if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0) throw new Error("x and y must be non-negative integers");
-  const img = sharp(Buffer.from(buffer)).ensureAlpha();
-  const meta = await img.metadata();
-  if (!meta.width || !meta.height) throw new Error("Could not read image dimensions");
-  if (x >= meta.width || y >= meta.height) throw new Error(`(${x},${y}) is outside the image bounds (${meta.width}x${meta.height})`);
+  // rotate() applies EXIF orientation, so coordinates match what the browser shows.
+  const { data, info } = await sharp(Buffer.from(buffer)).rotate().toColorspace("srgb").ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  if (x >= info.width || y >= info.height) throw new Error(`(${x},${y}) is outside the image bounds (${info.width}x${info.height})`);
 
-  const { data } = await img.raw().toBuffer({ resolveWithObject: true });
   const channels = 4; // ensureAlpha() guarantees RGBA
-  const idx = (y * meta.width + x) * channels;
-  return { r: data[idx], g: data[idx + 1], b: data[idx + 2], x, y };
+  const idx = (y * info.width + x) * channels;
+  const [r, g, b] = [data[idx], data[idx + 1], data[idx + 2]];
+  return { hex: rgbToHex(r, g, b), r, g, b, hsl: rgbToHsl(r, g, b), x, y };
 }

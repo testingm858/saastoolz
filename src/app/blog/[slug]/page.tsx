@@ -8,6 +8,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { BASE_URL } from "@/lib/site";
 import { blogModifiedAt } from "@/lib/blog-dates";
 import { getVisitorId } from "@/lib/visitor";
+import ColorToolLinks from "@/components/ColorToolLinks";
 import LikeButton from "@/components/LikeButton";
 import AdSlot from "@/components/AdSlot";
 import { getAdCodes } from "@/lib/ads";
@@ -122,6 +123,8 @@ export default async function BlogPostPage({ params }: Props) {
           [&_hr]:border-gray-100 [&_hr]:my-8"
         dangerouslySetInnerHTML={{ __html: html }}
       />
+
+      {slug === "color-palette-guide" && <ColorToolLinks />}
 
       <AdSlot code={adCodes[adSlotKey("blog-post", "bottom")] ?? null} position="bottom" />
     </div>

@@ -30,6 +30,8 @@ import { canShowAds } from "@/lib/ads/policy";
 import { isBotOrPrefetchRequest } from "@/lib/bot-detect";
 import Disclaimer from "@/components/Disclaimer";
 import LikeButton from "@/components/LikeButton";
+import HexToRgbClient from "@/components/HexToRgbClient";
+import ColorToolLinks from "@/components/ColorToolLinks";
 import ShareBookmarkButtons from "@/components/ShareBookmarkButtons";
 import ToolTimeTracker from "@/components/analytics/ToolTimeTracker";
 import Link from "next/link";
@@ -57,6 +59,9 @@ const DISCLAIMER_TOOLS: Record<string, "medical" | "financial" | "legal"> = {
 // Contextual "Guide:" link to this tool's matching blog deep-dive — only the
 // 6 priority pages audited 2026-12-03 have a verified matching post so far;
 // add an entry here only once a specific post actually exists for the tool.
+// The color tools carry their own schema type and breadcrumb (Home → Tools → tool).
+const COLOR_TOOLS = new Set(["hex-to-rgb", "color-picker", "color-palette", "rgb-to-hex"]);
+
 const TOOL_GUIDE_LINKS: Record<string, { href: string; label: string }> = {
   "bmi-calculator": { href: "/blog/bmi-explained-what-it-does-and-does-not-tell-you", label: "BMI Explained: What It Does and Doesn't Tell You" },
   "loan-calculator": { href: "/blog/how-loan-emi-works", label: "How Loan EMI Actually Works" },
@@ -156,15 +161,16 @@ export default async function ToolPage({ params }: Props) {
   const seo = getToolSeo(tool);
   const { faqs, steps, intro } = seo;
 
+  const isColorTool = COLOR_TOOLS.has(tool.id);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        name: tool.name,
+        "@type": isColorTool ? "WebApplication" : "SoftwareApplication",
+        name: isColorTool ? seo.h1 : tool.name,
         description: seo.metaDescription,
         url: toolUrl,
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: isColorTool ? "DesignApplication" : "UtilitiesApplication",
         operatingSystem: "Any (web-based)",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       },
@@ -172,7 +178,7 @@ export default async function ToolPage({ params }: Props) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-          { "@type": "ListItem", position: 2, name: catMeta?.label ?? tool.category, item: `${BASE_URL}${categoryHref}` },
+          { "@type": "ListItem", position: 2, name: isColorTool ? "Tools" : (catMeta?.label ?? tool.category), item: `${BASE_URL}${isColorTool ? "/tools" : categoryHref}` },
           { "@type": "ListItem", position: 3, name: tool.name, item: toolUrl },
         ],
       },
@@ -253,6 +259,8 @@ export default async function ToolPage({ params }: Props) {
       {/* Short explanation of what the tool does */}
       <p className={`text-gray-600 leading-relaxed max-w-3xl ${TOOL_GUIDE_LINKS[tool.id] ? "mb-3" : "mb-8"}`}>{intro}</p>
 
+      {seo.note && <p className="text-sm font-medium text-gray-700 max-w-3xl -mt-5 mb-8">{seo.note}</p>}
+
       {TOOL_GUIDE_LINKS[tool.id] && (
         <Link
           href={TOOL_GUIDE_LINKS[tool.id].href}
@@ -272,6 +280,8 @@ export default async function ToolPage({ params }: Props) {
         <MetaTagGeneratorClient />
       ) : tool.id === "robots-txt" ? (
         <RobotsTxtGeneratorClient />
+      ) : tool.id === "hex-to-rgb" ? (
+        <HexToRgbClient />
       ) : tool.id === "bmi-calculator" ? (
         <BmiCalculatorClient />
       ) : tool.id === "age-calculator" ? (
@@ -347,6 +357,8 @@ export default async function ToolPage({ params }: Props) {
           </div>
         </div>
       )}
+
+      {isColorTool && <ColorToolLinks current={tool.id} />}
 
       {/* SEO FAQ — the exact same content is mirrored in the FAQPage schema above */}
       {faqs.length > 0 && (
