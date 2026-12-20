@@ -2218,7 +2218,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
     metaDescription:
       "Create a professional invoice free — logo, tax, discounts, multi-currency — and export as PDF or PNG. No signup, no watermark.",
     intro:
-      "Invoice Generator lets you build a professional invoice — fill your details, then export it as a print-ready PDF or PNG. The invoice document itself is built client-side and never uploaded.",
+      "Invoice Generator lets you build a professional invoice — fill your details, then export it as a print-ready PDF or PNG. The invoice document is built in your browser and is never uploaded. When you print or export it, we record the invoice number, your company name, email and tax number, the customer's name, company and email, the currency and the total. Line items and notes are not sent to us.",
     steps: [
       "Fill in your company details (name, logo, VAT/tax number, contact info).",
       "Add the customer's details and one or more line items with quantity, price, discount and tax.",
@@ -2230,7 +2230,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "What makes an invoice a \"tax invoice\"?", a: "A tax invoice adds your business's tax/VAT/GST registration number and shows the tax rate and amount separately per line — exact requirements vary by country, so check your local tax authority. This tool's company Tax/VAT Number field and per-item tax percentage cover the common case." },
       { q: "How should I number my invoices?", a: "Use a unique, sequential number for every invoice — never reused, never skipped — in a consistent format like INV-0001 or 2026-001. The tool generates one automatically, but you can overwrite it to match your own numbering sequence." },
       { q: "How long should a business keep its invoices?", a: "Most tax authorities require 5–7 years of financial records, invoices included — check your local requirements, and keep a backup copy (cloud storage or accounting software) rather than relying on a single local file." },
-      { q: "Does this tool store my invoices?", a: "Your draft is saved locally in your browser so you don't lose it on refresh; the metadata (company, customer, invoice number) is also logged for our own analytics, but the invoice document itself is generated client-side and never uploaded." },
+      { q: "Does this tool store my invoices?", a: "Your draft is saved in your browser so you don't lose it on refresh. The invoice document is built in your browser and is never uploaded. When you print or export it, we record the invoice number, your company name, email and tax number, the customer's name, company and email, the currency and the total. Line items and notes are not sent to us." },
       { q: "Can I add my own logo and signature?", a: "Yes — add an image URL or upload a file for both your company logo and an authorized signature; they appear on the generated invoice." },
       { q: "What currencies are supported?", a: "Dozens of currencies are supported with the correct symbol shown automatically on totals." },
       { q: "Is there a limit on invoices?", a: "No — generate as many invoices as you need, completely free, with no signup or watermark." },

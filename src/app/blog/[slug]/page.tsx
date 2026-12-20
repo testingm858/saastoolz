@@ -21,13 +21,20 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// <title> overrides for posts whose headline is too long for search results.
+const SHORT_TITLES: Record<string, string> = {
+  "complete-guide-to-pdf-tools": "Complete Guide to Working With PDFs Online | SaaSToolz",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await prisma.blogPost.findUnique({ where: { slug } });
   if (!post || !post.published) return {};
   // The root layout appends " | SaaSToolz" (12 chars); skip it when the post
   // title is already long so the part Google truncates is not the keywords.
-  const title = post.title.length + 12 > 60 ? { absolute: post.title } : post.title;
+  const title = SHORT_TITLES[slug]
+    ? { absolute: SHORT_TITLES[slug] }
+    : post.title.length + 12 > 60 ? { absolute: post.title } : post.title;
   return {
     title,
     description: post.excerpt ?? undefined,

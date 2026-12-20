@@ -16,7 +16,7 @@ export function GET() {
 
   const body = `# SaaSToolz
 
-> ${FREE_TOOLS.length} free online tools for PDFs, images, audio, text and code — no signup, no account, no watermark. Server-processed files are deleted within 1 hour; a couple of tools (Invoice Generator, JSON Viewer) run entirely client-side and never leave the browser.
+> ${FREE_TOOLS.length} free online tools for PDFs, images, audio, text and code — no signup, no account, no watermark. Server-processed files are deleted within 1 hour; a couple of tools (Invoice Generator, JSON Viewer) do their work in the browser. The Invoice Generator records the invoice number, company and customer contact details, currency and total on export; the invoice document is never uploaded.
 
 ## Tools by category
 

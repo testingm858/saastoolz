@@ -69,6 +69,7 @@ const nextConfig: NextConfig = {
     const pageCache = [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }];
     return [
       { source: "/uploads/:path*", headers: immutable },
+      { source: "/auth/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       // Scoped to the extension, not the whole /blog/ prefix — that prefix
       // is also the live blog post route (/blog/[slug]), which must stay
       // uncached.
