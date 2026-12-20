@@ -69,7 +69,7 @@ export default async function BlogPostPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: post.title,
+    headline: SHORT_TITLES[slug]?.replace(" | SaaSToolz", "") ?? post.title,
     description: post.excerpt ?? undefined,
     datePublished: post.publishedAt?.toISOString(),
     dateModified: blogModifiedAt(post).toISOString(),
