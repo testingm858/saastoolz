@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How SaaSToolz collects, uses and protects your data, including cookies, analytics and advertising, and the choices you have over your information.",
   alternates: { canonical: "/privacy" },
-  openGraph: { title: "Privacy Policy | SaaSToolz", description: "How SaaSToolz collects, uses and protects your data, including cookies, analytics and advertising, and the choices you have over your information.", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  openGraph: { type: "website", title: "Privacy Policy | SaaSToolz", description: "How SaaSToolz collects, uses and protects your data, including cookies, analytics and advertising, and the choices you have over your information.", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 
 const LAST_UPDATED = "September 15, 2026";

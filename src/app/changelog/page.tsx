@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Changelog — What's New on SaaSToolz",
   description: "See what's new on SaaSToolz: recently added free online tools, upgrades to existing tools and site improvements, updated whenever we ship.",
   alternates: { canonical: "/changelog" },
-  openGraph: { title: "Changelog | SaaSToolz", description: "See what's new on SaaSToolz: recently added free online tools, upgrades to existing tools and site improvements, updated whenever we ship.", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  openGraph: { type: "website", title: "Changelog | SaaSToolz", description: "See what's new on SaaSToolz: recently added free online tools, upgrades to existing tools and site improvements, updated whenever we ship.", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 
 const ENTRIES = [

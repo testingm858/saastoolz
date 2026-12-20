@@ -8,6 +8,7 @@ import ToolCard from "@/components/ToolCard";
 import AdSlot from "@/components/AdSlot";
 import { adSlotVisible } from "@/lib/ads/policy";
 import { cn } from "@/lib/utils";
+import { useBookmarks } from "@/lib/bookmarks";
 
 // PRO tools are hidden site-wide — this page only ever lists FREE_TOOLS, and
 // the "ai-*" (Pro) categories are dropped from the category filter below.
@@ -79,6 +80,9 @@ export default function ToolsListClient({ statsMap, adCode }: { statsMap: ToolSt
     });
   }, [query, category]);
 
+  const bookmarkIds = useBookmarks();
+  const bookmarked = FREE_TOOLS.filter((tool) => bookmarkIds.includes(tool.id));
+
   const gridColumns = useGridColumns();
   const gridClass = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3";
 
@@ -126,6 +130,17 @@ export default function ToolsListClient({ statsMap, adCode }: { statsMap: ToolSt
           </button>
         ))}
       </div>
+
+      {bookmarked.length > 0 && !query.trim() && category === "all" && (
+        <div className="mb-8 pb-8 border-b border-gray-100">
+          <h2 className="text-lg font-bold text-gray-900 mb-3">Your bookmarks</h2>
+          <div className={gridClass}>
+            {bookmarked.map((tool) => (
+              <ToolCard key={tool.id} tool={tool} visits={statsMap[tool.id]?.views ?? 0} likes={statsMap[tool.id]?.likes ?? 0} />
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Results */}
       {filtered.length === 0 ? (

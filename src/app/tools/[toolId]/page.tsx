@@ -30,6 +30,7 @@ import { canShowAds } from "@/lib/ads/policy";
 import { isBotOrPrefetchRequest } from "@/lib/bot-detect";
 import Disclaimer from "@/components/Disclaimer";
 import LikeButton from "@/components/LikeButton";
+import ShareBookmarkButtons from "@/components/ShareBookmarkButtons";
 import ToolTimeTracker from "@/components/analytics/ToolTimeTracker";
 import Link from "next/link";
 
@@ -245,6 +246,7 @@ export default async function ToolPage({ params }: Props) {
             </span>
           )}
           <LikeButton targetType="tool" targetId={tool.id} initialLiked={alreadyLiked} initialLikes={stats.likes} />
+          <ShareBookmarkButtons toolId={tool.id} toolName={tool.name} url={toolUrl} />
         </div>
       </div>
 

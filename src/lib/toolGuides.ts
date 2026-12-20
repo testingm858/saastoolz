@@ -669,42 +669,38 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       },
       {
         title: "How to convert Word to PDF, step by step",
-        list: {
-          ordered: true,
-          items: [
-            "**Save your document as .docx first.** Older .doc files are not supported — open the file in Word or a compatible word processor and use Save As to make a .docx copy. Keep it under the 20 MB limit.",
-            "**Upload the .docx file.** Drag it onto the upload area or click to browse. There is no button to press: processing starts automatically, and there are no settings to choose.",
-            "**Wait for the layout to finish, then download the PDF.** Headings, paragraphs, lists and tables are laid out page by page. Keep the original filename and change the extension, so `report-final.docx` becomes `report-final.pdf`.",
-            "**Open the PDF and check it before you send it.** Skim the whole document: headings in place, tables not split awkwardly, nothing missing. If it is wrong, fix the source .docx and convert again — your original is never changed.",
-          ],
-        },
+        paragraphs: [
+          "**1. Save your document as .docx first.** This tool is built for .docx, the modern Word format. If your file is still an older .doc, open it in Word or a compatible word processor and use Save As to save a .docx copy. Check it is under the 20 MB limit while you are there.",
+          "**2. Upload the .docx file.** Drag the file onto the upload area or click to browse and select it. There is no button to press: processing starts automatically as soon as you choose the file. No account or sign-in is needed, and there are no settings to choose.",
+          "**3. Wait for the layout to finish, then download the PDF.** The document's headings, paragraphs, lists, and tables are laid out automatically to fit the content, page by page. When the converted file is ready, download it and save it with a clear name — for example, keep the original filename and change the extension, so `report-final.docx` becomes `report-final.pdf` and the two versions are easy to tell apart later.",
+          "**4. Open the PDF and check it before you send it.** Skim the whole document, not just the first page: check headings are where you expect them, tables have not split awkwardly across a page break, and nothing important is missing. Because this is a text-fidelity conversion rather than a pixel-exact copy, the layout may differ slightly from Word. If the result looks right, it is ready to send; if not, fix the source .docx and convert it again. Your original Word file is never changed.",
+        ],
       },
       {
         title: "Who converts Word to PDF — and what for",
-        list: {
-          items: [
-            "**Freelancers and consultants sending a final deliverable.** A PDF makes it clear the document is finished: the client can read it on any device and cannot accidentally edit a figure. You keep the editable .docx.",
-            "**Keeping a finished version on file.** A contract signed in March or a policy approved in June, saved as PDF, is a fixed record of what was agreed, while the .docx remains available for a future version.",
-            "**Printing at a print shop or shared printer.** Word documents can reflow when the printer's computer lacks your fonts. A PDF locks the layout down before it reaches the printer.",
-          ],
-        },
+        paragraphs: [
+          "**Freelancers and consultants sending a final deliverable.** A proposal, report, or scope of work is finished when the client receives it, and a PDF makes that clear: the client can read it on any device and cannot accidentally edit a figure or reflow a paragraph. The freelancer keeps the editable .docx and sends the PDF as the version of record.",
+          "**Keeping a finished version on file.** Teams that revise documents constantly need a way to freeze a version. A contract signed off in March, a policy approved in June, a set of meeting minutes — saved as PDF, each is a fixed record of what was agreed, while the .docx remains available if a new version is needed later.",
+          "**Printing at a print shop or a shared printer.** Word documents can reflow when the printer's computer does not have the same fonts installed, so a carefully laid-out document can come back with different line breaks. A PDF locks the layout down before it reaches the printer, so what you checked on screen is what comes out on paper.",
+        ],
       },
       {
         title: "What \"text fidelity\" means in practice",
         paragraphs: [
-          "The conversion promises text fidelity rather than a pixel-exact copy. What carries over is the structure of your writing: headings at the right level, paragraphs in order, numbered and bulleted lists, table rows, and bold and italic emphasis. A reader gets the same words, in the same order, with the same emphasis.",
-          "What does not carry over is the visual dressing. Images are not reproduced at all, complex table styling is simplified, and custom fonts or colours are not reproduced. That suits a letter, report, set of terms or essay very well, and a heavily designed brochure badly — if the meaning lives in the pictures or the exact layout, look at the result first.",
+          "The page promises text fidelity rather than a pixel-exact copy, and it is worth understanding what that covers before you convert an important document. What carries over is the structure of your writing: headings at the right level, paragraphs in order, numbered and bulleted lists, table rows, and bold and italic emphasis within the text. A reader of the PDF will get the same words, in the same order, with the same emphasis.",
+          "What does not carry over is the visual dressing. Images are not reproduced in the PDF at all, so a document that depends on a chart, logo, or photograph will come out without it. Complex table styling — shaded cells, merged layouts, coloured borders — is simplified, and custom fonts or colours are not reproduced either. The result is a clean, readable PDF of your text, not a photograph of your Word screen.",
+          "That trade-off suits most everyday conversions very well. A letter, a report, a set of terms, or an essay is mostly words, and those words survive intact. It suits a heavily designed document badly: if your .docx is really a poster or brochure built around images and precise positioning, expect the PDF to look plainer, and check it before relying on it. If the meaning lives in the text, convert with confidence; if it lives in the pictures or the exact layout, look at the result first.",
         ],
       },
       {
         title: "Before you convert: a quick checklist",
         list: {
           items: [
-            "**Confirm the format is .docx.** An older .doc will not convert.",
-            "**Check the file size.** The limit is 20 MB per file. If you are close, embedded images are the likely cause — and they will not appear in the PDF anyway.",
-            "**Decide whether images matter.** If a picture, chart or logo is essential, this tool will leave it out.",
-            "**Proofread the .docx, not just the PDF.** Mistakes carry over exactly, so fix them in Word and convert the corrected file.",
-            "**Keep the original.** The .docx is your editable master copy.",
+            "**Confirm the format is .docx.** An older .doc will not convert — save a .docx copy first.",
+            "**Check the file size.** The limit is 20 MB per file. If your document is close to that limit, it is probably the embedded images pushing it up, and they will not appear in the PDF anyway.",
+            "**Decide whether images matter.** If a picture, chart, or logo is essential to the document, this tool will leave it out. Either accept a text-only PDF or use a converter that reproduces images.",
+            "**Proofread the .docx, not just the PDF.** Spelling mistakes and wrong figures carry over exactly. Fix them in Word, then convert the corrected file.",
+            "**Keep the original.** The .docx is your editable master copy. Save the PDF alongside it with a matching name, so you can always go back and produce a corrected PDF from the same source.",
           ],
         },
       },
@@ -738,41 +734,38 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       },
       {
         title: "How to convert PDF to JPG, step by step",
-        list: {
-          ordered: true,
-          items: [
-            "**Upload your PDF.** Drag it onto the upload area or click to browse. Each file can be up to 20 MB. Unlock a password-protected PDF first with the Unlock PDF tool.",
-            "**Choose which pages to convert, if you do not want them all.** Leave the page-range field blank for every page, or type comma-separated pages or ranges such as `1, 3, 5-8`. Page 1 is the first page of the file, so count from the cover.",
-            "**Let it process — there is no button to press.** Processing starts automatically as soon as you choose the file. A long document takes a few extra seconds.",
-            "**Download the images.** One page downloads as a single JPG; several pages download together as a .zip. Open one or two images to confirm the right pages came out before using them.",
-          ],
-        },
+        paragraphs: [
+          "**1. Upload your PDF.** Drag the PDF onto the upload area or click to browse and select it. Each file can be up to 20 MB. If your PDF is password-protected, unlock it first with the Unlock PDF tool — encrypted files cannot be processed directly.",
+          "**2. Choose which pages to convert, if you do not want them all.** The page-range field is optional. Leave it blank and every page becomes a JPG. To convert only certain pages, type comma-separated page numbers or ranges, for example `1, 3, 5-8` — pages 1 and 3, plus 5 to 8, skipping the rest. Page 1 is the first page of the PDF as it opens, so count from the cover, not from the first numbered page inside the document.",
+          "**3. Let it process — there is no button to press.** Processing starts automatically as soon as you choose the file, so there is nothing to click to begin. Wait for the result: each selected page is rendered as its own JPG image. A long document takes a few extra seconds.",
+          "**4. Download the images.** A single page downloads as one JPG; more than one page downloads together as a .zip file. Unzip it and check the images: open one or two and confirm the right pages came out, the text is readable, and nothing is cut off. Only then drop them into your slides, design, or post.",
+        ],
       },
       {
         title: "Who converts PDF to JPG — and what for",
-        list: {
-          items: [
-            "**Sharing a page where PDFs do not work.** Many chat apps and social platforms accept images but will not preview a PDF. A JPG shows up inline as a picture instead of an unopened file.",
-            "**Posting a document page on social media.** A certificate, poster or report cover can be shared as a post or story — convert just that page instead of sharing the whole document.",
-            "**Using a PDF page as an illustration.** A chart, map or table from a report works better inside an article as an image than as a link to a PDF most visitors will not open.",
-          ],
-        },
+        paragraphs: [
+          "**Sharing a page where PDFs do not work.** Many messaging apps, social platforms, and chat groups accept images but will not preview a PDF attachment — or will not accept one at all. A teacher sharing one page of a handout in a class group chat, or a club secretary posting a poster page, will get a far better result from a JPG, which shows up inline as a picture instead of an unopened file.",
+          "**Posting a document page on social media.** A certificate, an award page, a poster, or the cover page of a report is often shared as a post or a story, and social platforms want images. Converting just that page gives you a file you can upload directly, crop, or add to a carousel — without sharing the whole document.",
+          "**Using a PDF page as an illustration on a website or blog.** A page from a report — a chart, a map, a table of results — often makes a better illustration than a link to the full PDF, which most visitors will not open. As a JPG, that page can sit inside an article, where readers see it immediately. Convert only the pages you need, and you keep the download small.",
+        ],
       },
       {
         title: "JPG images from a PDF: what you actually get",
         paragraphs: [
-          "Each page becomes one JPG — a picture of that page, not an editable document. Text in the JPG is no longer selectable or searchable, so keep the original PDF if you need the words.",
-          "Images are rendered at a resolution suited for screen use and standard printing, which covers slides, websites, social posts and ordinary printouts. It does not promise the very high resolution needed for large-format print work; for that, use the original PDF. The exact file names inside the .zip are not specified, so rename the images after unzipping if you need a naming scheme.",
+          "Each page you convert becomes one JPG file — a picture of that page, not an editable document. Text in the JPG is no longer selectable or searchable: you cannot copy a paragraph out of it, and a search engine will not read the words inside it. If you need the words, keep the original PDF; use the JPG only where a picture is what the destination wants.",
+          "Quality is the second thing to get straight. Images are rendered at a resolution suited for screen use and standard printing, which covers slides, websites, social posts, and ordinary printouts. It does not promise the very high resolution needed for large-format or professional print work — for that, the page suggests working with the original PDF directly. If it looks sharp on screen and prints cleanly at normal size, it is doing its job.",
+          "File handling follows from the one-image-per-page rule. A single page gives you a single JPG. Several pages give you a .zip containing one JPG per page, which keeps a long document's images together in one download. Rename the images after unzipping if you need them to match a naming scheme.",
         ],
       },
       {
         title: "Before you convert: a quick checklist",
         list: {
           items: [
-            "**Check the file size.** The limit is 20 MB per file. If a PDF exceeds it, split it with the Split PDF tool and convert the part you need.",
-            "**Unlock a protected PDF first.** Encrypted files cannot be processed directly.",
-            "**Convert only the pages you need.** A blank range converts the whole document, which is wasteful for a 40-page report when you want one chart.",
-            "**Keep the original PDF.** The JPGs are pictures of pages, not replacements for the document.",
+            "**Check the file size.** The limit is 20 MB per file. A very long or image-heavy PDF may exceed it — if so, split it with the Split PDF tool first and convert the part you need.",
+            "**Unlock a protected PDF first.** Encrypted files cannot be processed directly, so run the file through the Unlock PDF tool before uploading it here.",
+            "**Count the pages from the cover.** Page 1 in the range field is the first page of the PDF file, which may be a cover or title page rather than the document's own page 1.",
+            "**Convert only the pages you need.** Leaving the range blank converts the whole document, which is wasteful for a 40-page report when you only want one chart. Typing the exact pages keeps the .zip small.",
+            "**Keep the original PDF.** The JPGs are pictures of pages, not replacements for the document. Keep the PDF so you still have searchable, copyable text.",
           ],
         },
       },
@@ -806,41 +799,37 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       },
       {
         title: "How to convert JPG to PDF, step by step",
-        list: {
-          ordered: true,
-          items: [
-            "**Gather your images first.** Collect the JPG or PNG files and check each one opens properly. A blurry or sideways photo stays that way in the PDF, so fix it now. If a file is over the 20 MB limit, shrink it with the Image Compressor or Image Resizer.",
-            "**Upload one or more images.** Drag them onto the upload area or use the file picker. Processing starts automatically once the images are chosen — there is no separate button to press.",
-            "**Drag the thumbnails into page order.** The PDF follows your arrangement exactly, first thumbnail to last page. A title or cover image goes first.",
-            "**Download the PDF and check it.** A ten-image batch should give a ten-page PDF. If a page is out of place, re-upload, rearrange and convert again — your originals are never changed.",
-          ],
-        },
+        paragraphs: [
+          "**1. Gather your images first.** Collect the JPG or PNG files you want in the PDF — photos from your phone, scans of a document, screenshots — and check each one opens properly. A blurry or sideways photo stays blurry or sideways in the PDF, so fix or retake the bad ones now, while it costs nothing. If a file is over the 20 MB limit, shrink it first with the Image Compressor or Image Resizer; the converter will not accept it as it stands.",
+          "**2. Upload one or more images.** Drag the files onto the upload area or use the file picker to select them. You can upload a single image or a whole batch at once. Processing starts automatically as soon as the images are chosen; there is no separate button to press and no waiting room to sit in.",
+          "**3. Drag the thumbnails into page order.** The finished PDF follows exactly the order you arrange on screen, first thumbnail to last page. This is the step that decides whether your document reads properly, so take a moment: if you are converting scans of a multi-page form, read the page numbers in order. A title or cover image, if you have one, goes first.",
+          "**4. Download the PDF and check it before you send it.** Download the resulting file and open it. Skim through the pages and confirm the order is right and nothing is missing — a ten-image batch should give you a ten-page PDF. If a page is out of place, re-upload the images, arrange them correctly, and convert again; your originals are never changed, so you can repeat the process as often as you like. Only attach or upload the PDF once you have looked at it yourself.",
+        ],
       },
       {
         title: "Who converts JPGs to PDF — and what for",
-        list: {
-          items: [
-            "**Expense claims and receipts.** Photograph each receipt as you go, then convert the set into one PDF at month end, with every receipt a page in date order.",
-            "**Teachers and tutors.** Combine photos of worksheets or handwritten notes into one PDF handout instead of sending ten separate images.",
-            "**Artists and photographers building a portfolio.** The same images combined into one PDF open as a sequence, print cleanly, and attach to a single email.",
-          ],
-        },
+        paragraphs: [
+          "**Expense claims and receipts.** Receipts live as photos on a phone: a taxi fare here, a lunch there, a hotel bill at the end of a trip. Finance departments and expense apps usually want one document, not a dozen loose images. Photograph each receipt as you go, convert the set into a single PDF at the end of the month, and submit one tidy file where every receipt is a page in date order.",
+          "**Teachers and tutors.** Worksheets, handwritten notes, and marked homework often exist only on paper or as phone photos. A teacher photographing a set of revision sheets can combine them into one PDF handout and share a single file with a class instead of sending ten separate images that students have to open one by one.",
+          "**Artists and photographers building a portfolio.** A portfolio sent as separate image files is easy to skim past and easy to lose track of. The same images combined into one PDF open as a sequence: cover image first, then the work in the order the artist chose, each image on its own page. It prints cleanly, attaches to a single email, and reads the same on the recipient's phone as on their laptop.",
+        ],
       },
       {
         title: "What converting does — and doesn't do",
         paragraphs: [
-          "Converting is a packaging job, not an editing job. Images are embedded as-is with no re-compression, so they stay as sharp as the originals — but the PDF's size is roughly the sum of your images, so ten phone photos can be too large to email. If so, run the result through **Compress PDF** afterwards.",
-          "A converted scan is still a picture of text: you cannot search it or copy a paragraph out of it. **PDF OCR** is the next step for that. Converting also does not straighten a crooked scan, crop a photo or fix brightness — do those before you upload.",
+          "Converting JPG to PDF is a packaging job, not an editing job. Each image you upload becomes one page of a single PDF document, in the order you arranged. Nothing about the image itself changes: the page states that images are embedded as-is, with no re-compression, so they look exactly as sharp as the originals. That is good news for quality, and it has one consequence worth knowing — the PDF's file size is roughly the sum of your images, so ten phone photos can easily produce a file too large to email. If that happens, run the result through Compress PDF afterwards, as the page itself suggests.",
+          "What it does not do is just as important. A converted scan is still a picture of text, not real text: you cannot search it, copy a paragraph out of it, or select a line with your cursor. If you need that, the page points to PDF OCR as the next step. Nor does converting straighten a crooked scan, crop a photo, or fix the brightness — those are image-editing jobs, and they need to happen before you upload.",
         ],
       },
       {
         title: "Before you convert: a quick checklist",
         list: {
           items: [
-            "**Check every image opens** on your own device before uploading.",
-            "**Confirm the order on screen.** The only fix for a wrong order is to convert again, or reorder the result with PDF Organizer.",
-            "**Watch the total size.** Convert first, then compress the PDF once, rather than shrinking every image separately.",
-            "**Keep your originals.** If you later want the images back out of the PDF, PDF to JPG extracts them.",
+            "**Check every image opens.** A corrupted or half-downloaded image will not convert well. Open each file once on your own device before uploading.",
+            "**Confirm the order on screen.** The PDF follows your arrangement exactly, and the only fix for a wrong order is to convert again — or to reorder the result with PDF Organizer.",
+            "**Put the cover first.** If one image is a title page, a front cover, or the first page of a document, drag it to the front of the queue before downloading.",
+            "**Watch the total size.** Images are embedded without re-compression, so large photos add up fast. If the PDF ends up too big for email or a portal upload, compress it with Compress PDF after converting — convert first, compress once, rather than shrinking every image separately.",
+            "**Keep your originals.** Converting never edits your source images, so keep them somewhere safe. If you later want the images back out of the PDF, PDF to JPG extracts them again.",
           ],
         },
       },
@@ -1178,48 +1167,41 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       },
       {
         title: "How to resize an image, step by step",
-        list: {
-          ordered: true,
-          items: [
-            "**Start from the best original you have.** Resizing can only work with the pixels an image already contains, so use the original photo, not a copy already shrunk by a chat app.",
-            "**Upload your image.** Files up to 20 MB are accepted, and processing starts automatically once the image is chosen.",
-            "**Enter the target width and height in pixels.** Check the platform's spec or the form's requirement first — it usually states the exact dimensions.",
-            "**Choose a fit mode.** This is the decision that matters; the guide below explains each mode.",
-            "**Download and check the result at its real display size.** Make sure nothing important was cropped and faces and text are not stretched. If it is wrong, change the fit mode and resize again — your original is never changed.",
-          ],
-        },
+        paragraphs: [
+          "**1. Start from the best original you have.** Resizing can only work with the pixels an image already contains, so always resize from the highest-resolution version you have — the original photo, not a copy that has already been shrunk or sent through a chat app.",
+          "**2. Upload your image.** Drag it onto the upload area or use the file picker. Files up to 20 MB are accepted. Processing starts automatically once the image is chosen.",
+          "**3. Enter the target width and height in pixels.** Type the dimensions you need into the width and height boxes — the placeholders suggest 800 by 600, but any size will do. You can enter the width and/or the height, so if only one dimension matters, fill in that one. Check where the image is going first: a platform's spec or a form's requirement usually states the exact dimensions.",
+          "**4. Choose a fit mode — this is the decision that matters.** The five modes decide what happens when your image's shape does not match the target shape. Read the fit-mode guide below before you choose — the right mode depends entirely on what the image is for.",
+          "**5. Download and check the result at the size it will be seen.** Open the downloaded image and look at it at its real display size. Check that nothing important was cropped away and that faces and text are not stretched. If it is wrong, change the fit mode and resize again — your original is never changed.",
+        ],
       },
       {
         title: "The 5 fit modes, explained",
-        list: {
-          items: [
-            "**Cover — crop to fill.** Scales the image until it fills the target, then crops the overflow. Best for profile photos, avatars, thumbnails and banners.",
-            "**Contain — fit within.** Scales the whole image down to fit inside the target, leaving empty space where shapes differ. Nothing is cropped or distorted — best for product photos, diagrams, screenshots and logos.",
-            "**Fill — stretch.** Forces the exact width and height, with no cropping or empty space, but it can distort the image. Use it rarely.",
-            "**Inside — shrink only.** Scales down only if the image is larger than the target; a smaller image is left untouched, so it never gets soft from enlarging.",
-            "**Outside — grow only.** The mirror image: scales up only if the image is smaller than the target. Use it when a minimum size is required, accepting a softer result.",
-          ],
-        },
+        paragraphs: [
+          "**Cover — crop to fill.** Cover scales the image until it completely fills the target dimensions, then crops whatever spills over the edges. Use it when the frame must be filled exactly and losing a little from the edges is acceptable: profile photos, avatars, thumbnails, and banner images.",
+          "**Contain — fit within.** Contain scales the whole image down until it fits inside the target dimensions, leaving empty space where the shapes do not match. Nothing is cropped and nothing is distorted. Use it when the entire image must stay visible — a product photo, a diagram, a screenshot, or a logo.",
+          "**Fill — stretch.** Fill forces the image to the exact target width and height, stretching it if the shapes do not match. It is the only mode that guarantees the exact dimensions with no cropping and no empty space, and the only one that can distort the image. Use it rarely — only when the shape difference is tiny, or when exact dimensions matter more than proportions.",
+          "**Inside — shrink only.** Inside scales the image down to fit within the target size, but only if the image is larger than the target; a smaller image is left untouched. Use it to cap an image's size without ever enlarging a small image and making it soft.",
+          "**Outside — grow only.** Outside is the mirror image: it scales the image up to cover the target size, but only if the image is smaller; a larger image is left alone. Use it when a minimum size is required, accepting that the enlarged result will be softer.",
+        ],
       },
       {
         title: "Who resizes images — and what for",
-        list: {
-          items: [
-            "**Shrinking phone photos for upload forms.** A photo straight from a phone is often several megabytes. Resizing to the dimensions the form displays makes it small enough to upload without visible loss.",
-            "**Standardising product photos for a listing.** Resize every photo to the same dimensions with the same fit mode — usually Cover — for a clean, consistent grid.",
-            "**Preparing screenshots for documents and slides.** Resize a full-screen screenshot to roughly the width it will be displayed at to keep the document light while the text stays readable.",
-          ],
-        },
+        paragraphs: [
+          "**Shrinking phone photos for upload forms.** A photo straight from a phone is often several megabytes, and many forms, portals, and email attachments reject it. Resizing it down to the dimensions the form actually displays — a few hundred pixels wide, in most cases — makes the file small enough to upload without any visible loss.",
+          "**Standardising product photos for a listing.** A shop or marketplace listing looks unprofessional when one product photo is tall, the next is wide, and the third is a different size again. Resizing every photo to the same dimensions with the same fit mode — usually Cover — gives the listing a clean, consistent grid.",
+          "**Preparing screenshots for documents and slides.** A full-screen screenshot is far larger than the space it will occupy in a document or a presentation slide, and dropping it in at full size bloats the file. Resizing the screenshot to roughly the width it will be displayed at keeps the document light while the text in the screenshot stays perfectly readable.",
+        ],
       },
       {
         title: "Before you resize: a quick checklist",
         list: {
           items: [
-            "**Check the required dimensions first.**",
-            "**Pick the fit mode before you download** — it, not the numbers, decides whether anything is cropped, stretched or padded.",
-            "**Keep the original.** If you need a different size later, resize the original again, not the resized copy.",
-            "**Resize for display size, not file size.** For a smaller file at the same dimensions, use Image Compressor instead.",
-            "**Check faces and text after a Cover resize,** since the edges are where they tend to sit.",
+            "**Check the required dimensions first.** Look up the platform's spec, the form's requirement, or your layout's image size before you resize.",
+            "**Pick the fit mode before you download.** The mode, not the numbers, decides whether anything is cropped, stretched, or left with empty space.",
+            "**Keep the original.** Resizing never edits your source image, so keep the full-size original somewhere safe. If you later need a different size, resize the original again rather than resizing the resized copy.",
+            "**Resize for the display size, not the file size.** If the image will be shown at 800 pixels wide, resizing it to 800 pixels wide is the right move. For a smaller file at the same dimensions, use Image Compressor instead.",
+            "**Check faces and text after a Cover resize.** Cover crops the edges, and the edges are exactly where faces, logos, and captions tend to sit.",
           ],
         },
       },
@@ -2198,25 +2180,20 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       },
       {
         title: "How to count words, step by step",
-        list: {
-          ordered: true,
-          items: [
-            "**Paste or type your text into the box.** There is no file upload — paste the full draft rather than a section, so the counts cover everything you will submit or publish.",
-            "**Click \"Run\" to get the count.** You can keep editing and re-run any time, so there is no need to finish the draft before you start checking it.",
-            "**Review the word, character, sentence and paragraph counts together.** Character counts are shown with and without spaces — those matter when a limit is set in characters rather than words.",
-            "**Check the estimated reading time.** It is calculated at roughly 200 words per minute, so treat it as an estimate rather than an exact figure.",
-          ],
-        },
+        paragraphs: [
+          "**1. Paste or type your text into the box.** There is no file upload on this page — you work directly with text in the box, whether you type it from scratch or paste a whole draft in from another document. Paste the full draft rather than a section of it, so the counts cover everything you will submit or publish.",
+          "**2. Click \"Run\" to get the count.** The counts appear after you click \"Run\", and you can keep editing and re-run any time, so there is no need to finish the draft before you start checking it.",
+          "**3. Review the word, character, sentence and paragraph counts together.** Do not look at the word count in isolation. The character counts — shown both with spaces and without — are the numbers that matter when a limit is set in characters rather than words, and the sentence and paragraph counts tell you about the shape of the piece.",
+          "**4. Check the estimated reading time shown alongside the counts.** Reading time is calculated at roughly 200 words per minute, a common average adult silent-reading speed, so treat it as a useful estimate rather than an exact figure.",
+        ],
       },
       {
         title: "Who uses a word counter — and what for",
-        list: {
-          items: [
-            "**Students and researchers working to a word limit.** An essay of \"1,500 to 2,000 words\" is really two limits at once — checking as the draft grows shows whether it needs another example or a tighter paragraph while there is still time to fix it.",
-            "**Writers and editors shaping a draft to a brief.** A draft 300 words short usually needs a section, a worked example or a clearer conclusion, not padding. The paragraph count also reveals a wall of text.",
-            "**Anyone trimming text to a character limit.** Meta descriptions, titles, short bios and form fields are often limited in characters. Showing both totals lets you check against whichever version applies.",
-          ],
-        },
+        paragraphs: [
+          "**Students and researchers working to a word limit.** An essay that must be \"between 1,500 and 2,000 words\" is really two limits at once, and being under by a hundred words is as much a problem as being over by a hundred. Checking the count as the draft grows — rather than only at the end — shows whether the argument needs another example or a tighter paragraph, while there is still time to fix it.",
+          "**Writers and editors shaping a draft to a brief.** A brief often asks for a piece of a certain length, and a draft that comes in 300 words short usually needs more than padding: another section, a worked example, or a clearer conclusion. The sentence and paragraph counts help here too — if a draft is the right length but reads as one unbroken wall of text, the paragraph count is usually the giveaway.",
+          "**Anyone trimming text to fit a character limit.** Some limits are set in characters, not words — a meta description, a title, a short bio, a form field. Because this tool shows the character count both with spaces and without, you can check your text against whichever version of the limit applies to you instead of guessing which one the form is counting.",
+        ],
       },
       {
         title: "Why two word counters can give you different numbers",
@@ -2244,10 +2221,10 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         title: "Getting a clean count: a quick checklist",
         list: {
           items: [
-            "**Count the final text, not a draft with notes in it.** Placeholders like \"add example here\" are counted too.",
-            "**Paste the whole piece.** Headings, captions and quoted passages usually count towards a word limit.",
-            "**Check both character counts.** If the limit does not say whether it includes spaces, the with-spaces total is the safer one to work to.",
-            "**Re-run after every cut or addition.** Make the final count the last thing you check before you submit or publish.",
+            "**Count the final text, not a draft with notes in it.** Anything in the box gets counted — including a reminder to yourself or a line like \"add example here\". Strip out notes and placeholders before you run the count, or they will inflate it.",
+            "**Paste the whole piece.** Headings, captions and quoted passages all count towards a word limit in most settings, so leaving them out gives you a number that flatters the draft and surprises you later.",
+            "**Check both character counts.** If a limit is set in characters, check whether it includes spaces before you decide which of the two totals to use. When the limit does not say, the with-spaces total is the safer one to work to, since it is the larger of the two.",
+            "**Re-run after every cut or addition.** A count taken before your last edit is a count of a draft that no longer exists. Make the final count the last thing you check before you submit or publish.",
           ],
         },
       },
@@ -2582,31 +2559,27 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       },
       {
         title: "How to build your resume, step by step",
-        list: {
-          ordered: true,
-          items: [
-            "**Start from the example JSON.** The input is a single JSON box whose placeholder shows the shape: name, title, email and summary, then `experience`, `education` and `skills` lists. Replace the example values with your own and leave the quotation marks, commas and brackets alone.",
-            "**Fill in experience as a list, one job per entry.** Each job has a title, company, dates and a `bullets` list. Put your most recent job first and write short, specific accomplishment statements.",
-            "**Add education and skills the same way.** Each school is its own entry with a degree, school and dates; skills are short items, one per entry.",
-            "**Click Run, check the result, then download the PDF.** Your details are sent to the server to generate the PDF and are not stored. Check every name and date. To fix anything, edit the JSON and click Run again.",
-          ],
-        },
+        paragraphs: [
+          "**1. Start from the example JSON — do not start from a blank page.** The tool's input is a single JSON textarea, and its placeholder shows the exact shape it expects: name, title, email, and summary at the top, then an `experience` list, an `education` list, and a `skills` list. Replace the example values with your own, one field at a time, and leave the structure alone — the quotation marks, commas, and brackets mark where each field ends.",
+          "**2. Fill in your experience as a list, one job per entry.** Each job is its own block inside the `experience` list, with a title, a company, dates, and a `bullets` list underneath it. Add as many jobs as you need and put your most recent job first. Under each job, write short, specific accomplishment statements.",
+          "**3. Add your education and skills in the same way.** Each school is its own entry in the `education` list, with a degree, a school, and dates. Your skills go in the `skills` list as short items — the example uses \"Figma\", \"User Research\", and \"Prototyping\" — one skill per item, separated by commas.",
+          "**4. Click Run, check the result, then download the PDF.** Clicking Run sends your details to the server, which generates the PDF and returns it to you; the page states your details are not stored. Download the PDF and read it through once: check the spelling of every name and date, and that the order of your jobs is the order you intended. If anything needs fixing, edit the JSON and click Run again — the PDF itself cannot be edited.",
+        ],
       },
       {
         title: "Who uses this resume builder — and what for",
-        list: {
-          items: [
-            "**A first resume, or a first resume in years.** The example gives you a structure to fill in rather than a document to design.",
-            "**Tailoring one resume for each application.** Copy the JSON, change the summary and the most relevant job's bullets for the role, and click Run again.",
-            "**Freelancers and contractors pulling a scattered career together.** Enter each engagement as its own experience entry with one or two bullets on what was delivered.",
-          ],
-        },
+        paragraphs: [
+          "**A first resume, or a first resume in years.** If you have never written a resume, the hardest part is usually not the content — it is the blank page and the formatting. Starting from the example JSON gives you a structure to fill in rather than a document to design: name and title at the top, summary next, then experience, education, and skills. For someone returning to work after time away, the same structure lays out a career that may not fit neatly into one job title, without fighting with margins in a word processor.",
+          "**Tailoring one resume for each application.** The strongest applications are rarely the same document sent everywhere. Because the whole resume lives in one block of JSON, a tailored version means copying that block, changing the summary and the most relevant job's bullets to match the role, and clicking Run again.",
+          "**Freelancers and contractors pulling a scattered career together.** Freelance work often means many short engagements, and a resume built from them can easily become a confusing list. Entering each engagement as its own experience entry — title, client or company, dates, and one or two bullets about what was delivered — turns scattered work into a readable sequence.",
+        ],
       },
       {
         title: "Working with the single template: what to put where",
         paragraphs: [
-          "The builder has one template: a clean, standard resume format focused on readability, with no visual templates, colours or fonts to pick. That makes what you write matter more than how it looks.",
-          "Use the **summary** to say in one or two sentences what you do and what you are looking for, not to repeat your job history. Under each job, the **bullets** do the real work: bullets are laid out exactly as entered, so a vague or misspelled one appears exactly that way. And keep a copy of your JSON in a text file — the tool does not store your details, so there is no saved draft to come back to.",
+          "This builder has one template, and that is a deliberate trade-off rather than a missing feature. The layout is a clean, standard resume format focused on readability: the same headings, the same order, and the same spacing every time. There are no visual templates to choose from, no colours or fonts to pick, and no layout to arrange — so you cannot accidentally produce a resume that looks creative but is hard to scan.",
+          "That makes what you write matter more than how it looks. The **summary** is the first thing a reader sees after your name and title, so use it to say, in one or two sentences, what you do and what you are looking for — not to repeat your job history below. Under each job, the **bullets** do the real work: short, specific accomplishment statements work best, and quantified results read far stronger than vague responsibilities. \"Led redesign of core product\", the example bullet, is a start; adding what the redesign achieved would make it stronger still.",
+          "Two things matter. First, the bullets are laid out exactly as entered, so a bullet that is too long, too vague, or misspelled will appear exactly that way in the PDF. Second, keep a copy of that JSON in a text file of your own: the tool does not store your details, so there is no saved draft to come back to.",
         ],
       },
       {
@@ -2614,10 +2587,11 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
         list: {
           items: [
             "**Read the JSON once, slowly.** Every quotation mark needs a closing one, every comma must be in place, and every list closed with a square bracket.",
-            "**Check names, dates and email character by character.**",
-            "**Put your most recent job first** — entries are laid out in the order you enter them.",
-            "**Cut any bullet that says nothing specific.** Replace it with a result, a number or a project.",
-            "**Save your JSON before you close the page.** It is the only copy of your resume.",
+            "**Check names, dates, and email character by character.** These are the details a reader will act on.",
+            "**Put your most recent job first.** The template lays out the entries in the order you enter them.",
+            "**Cut any bullet that says nothing specific.** If a bullet could describe anyone in the role, replace it with something only you could write — a result, a number, a project.",
+            "**Save your JSON before you close the page.** The tool does not store your details, so the JSON in the input box is the only copy of your resume.",
+            "**Open the downloaded PDF before you send it.** If something is wrong, fix the JSON and run it again.",
           ],
         },
       },
@@ -2629,41 +2603,38 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
     sections: [
       {
         title: "How to convert units, step by step",
-        list: {
-          ordered: true,
-          items: [
-            "**Choose a category first.** Length, Weight, Temperature or Volume decides which units appear, and a conversion only works within one category.",
-            "**Pick the unit you are converting from, then the one you are converting to.** Copy the unit exactly as written in your source — millimetre versus centimetre is a factor of ten.",
-            "**Type the value.** There is no convert button: the result updates instantly as you type. The page starts with 1 entered, which shows the factor at a glance.",
-            "**Read the result, and use the swap button for the reverse.** It reverses the two units and keeps your value.",
-          ],
-        },
+        paragraphs: [
+          "**1. Choose a category first.** Pick Length, Weight, Temperature, or Volume before you pick any units. The category decides which units appear in the two dropdowns, and a conversion only works between units in the same category — you cannot convert a length into a weight, or a temperature into a volume.",
+          "**2. Pick the unit you are converting from, then the unit you are converting to.** Set the \"From\" dropdown to the unit your number is already in, and the \"To\" dropdown to the unit you want the answer in. Copy the unit exactly as it is written in your recipe or specification — the difference between a millimetre and a centimetre is a factor of ten, and it is the easiest mistake in this kind of conversion to make.",
+          "**3. Type the value.** Enter your number in the \"From\" field. There is no convert button to press: the result updates instantly as you type, so you can try a few values in a row without starting over. The page starts with the value 1 already entered, which shows you the factor at a glance before you type your own number.",
+          "**4. Read the result, and use the swap button if you need the reverse.** The main result appears in the \"To\" field. If you had the direction backwards — feet into metres rather than metres into feet — use the swap button to reverse the two units instead of retyping the number and reselecting both dropdowns. The value stays where it is; only the direction changes.",
+        ],
       },
       {
         title: "Who converts units — and what for",
-        list: {
-          items: [
-            "**Cooking and baking with a recipe from another country.** Convert weights, volumes and the oven temperature before you start, instead of guessing.",
-            "**Homework and coursework.** Because the result updates as you type, it is easy to check one step of a longer calculation without losing the thread.",
-            "**Shopping, travel and comparing specifications.** Furniture in centimetres, rooms in feet, suitcase limits in kilograms: convert first so you compare numbers in the same unit.",
-          ],
-        },
+        paragraphs: [
+          "**Cooking and baking with a recipe from another country.** A recipe written in grams and millilitres does not help much in a kitchen where the scales read in ounces, and a recipe in pounds and Fahrenheit needs the reverse treatment. Converting the weight and volume amounts before you start weighing anything is the difference between following the recipe and guessing at it, and converting the temperature the same way means the oven is set to the number the recipe actually intended.",
+          "**Homework and coursework.** Length, weight, temperature, and volume conversions turn up constantly in school and college work, from science experiments to maths problems. Because the result updates as you type, it is easy to check a single step in a longer calculation — convert the measurement, write the answer down, and move on — rather than breaking off to work out the factor by hand and losing the thread of the problem.",
+          "**Shopping, travel, and comparing specifications.** Product listings, travel guides, and manuals rarely all use the same units. A piece of furniture listed in centimetres, a room measured in feet, a suitcase limit given in kilograms, or a forecast in Fahrenheit all need the same small step before they can be compared with the numbers you already know. Converting first means the comparison is between two numbers in the same unit — the only comparison that tells you whether something will fit, weigh too much, or feel as warm as it sounds.",
+        ],
       },
       {
         title: "Reading the full conversion table",
         paragraphs: [
-          "Under the main answer, the page shows a table for the unit you started from: every other unit in the category with the value of one of your starting unit. Convert 1 metre and you see 1,000 mm, 100 cm, 0.001 km, 39.3701 in, 3.2808 ft, 1.0936 yd and 0.000621 mi at a glance.",
-          "That answers \"which unit makes this number easiest to work with?\" — 0.000621 miles is hard to picture, 3.2808 feet is immediately usable. Pick a unit that gives a number roughly between 1 and 1,000. The table is also a sanity check: if an answer looks far too large or small, the factor between your units is right there.",
+          "The most useful part of this tool is not always the single answer in the \"To\" field. Underneath it, the page shows the full conversion table for the unit you started from: every other unit in the same category, with the value of one of your starting unit in each of them. Convert 1 metre, for example, and you see at a glance that it is 1,000 millimetres, 100 centimetres, 0.001 kilometres, 39.3701 inches, 3.2808 feet, 1.0936 yards, and 0.000621 miles.",
+          "That table answers the question you often actually have, which is not \"what is this in feet?\" but \"which unit makes this number easiest to work with?\" A length of 0.000621 miles is hard to picture; the same length as 3.2808 feet is immediately usable. A very small length in metres becomes a readable number in millimetres, and a very large one becomes readable in kilometres. Scan the table, pick the unit that gives you a number in a comfortable range — roughly between 1 and 1,000, where possible — and use that one.",
+          "The table is also a quick way to check a result. If an answer looks far too large or far too small, glance at the table: the factor between your two units is right there, and it is usually obvious whether the units were the wrong way round or a decimal point slipped. Because the conversion happens entirely in your browser, checking costs nothing — no page reload, no waiting, and nothing you typed is sent anywhere.",
         ],
       },
       {
         title: "Before you convert: a quick checklist",
         list: {
           items: [
-            "**Check the category.** Pick it first, then the units.",
-            "**Copy the unit from the source.** Converting \"in\" as \"ft\" makes the answer twelve times too large.",
-            "**Remember temperature is different.** It uses a formula, not a fixed multiplier — 0°C is not 0°F.",
-            "**Swap, do not retype,** if the direction is backwards.",
+            "**Check the category.** A number that looks like a weight belongs in Weight, not Volume. Pick the category first, then the units.",
+            "**Copy the unit from the source.** If a listing says \"in\" and you convert as if it said \"ft\", the answer will be twelve times too large.",
+            "**Use the table to pick a sensible unit.** If the answer is a long string of decimals or a tiny fraction, choose a unit that gives a cleaner number.",
+            "**Remember temperature is different.** The other three categories multiply by a fixed factor, but temperature uses a formula — 0°C is not 0°F.",
+            "**Swap, do not retype.** If the direction is backwards, the swap button reverses the units and keeps your value.",
           ],
         },
       },
@@ -2725,42 +2696,38 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       },
       {
         title: "How to calculate your BMI, step by step",
-        list: {
-          ordered: true,
-          items: [
-            "**Choose metric or imperial units.** Pick the set you are surest about — metric (kilograms and centimetres) or imperial (pounds and inches).",
-            "**Enter your weight and height, then double-check them.** BMI divides by height squared, so a small error in height moves the result more than the same-sized error in weight.",
-            "**Click \"Calculate BMI\".** You get three things together: your BMI number, your category, and the healthy weight range for your exact height.",
-            "**Switch units any time.** The same figures are recalculated instantly, so you do not need to re-enter or convert anything.",
-          ],
-        },
+        paragraphs: [
+          "**1. Choose metric or imperial units.** Use the toggle above the form to pick the units you know your numbers in: metric (kilograms and centimetres) or imperial (pounds and inches). Pick the set you are surest about — a height you remember in centimetres but have to guess in inches will give you a worse result than the units you actually know.",
+          "**2. Enter your weight and height.** Type your weight and your height into the two fields, then double-check them before you calculate. BMI is sensitive to height in particular: it divides by height squared, so a small error in height moves the result more than the same-sized error in weight.",
+          "**3. Click \"Calculate BMI\" to see your result.** The result shows three things together: your BMI number, your category (underweight, normal, overweight, or obese), and the healthy weight range for your exact height.",
+          "**4. Switch units any time to check the same figures.** Switch the toggle and the same figures are recalculated instantly, so you do not need to re-enter anything or convert the numbers yourself.",
+        ],
       },
       {
         title: "Who uses a BMI calculator — and what for",
-        list: {
-          items: [
-            "**A quick general check before a health conversation.** The number and its category give an appointment a shared starting figure. It is general information, not medical advice.",
-            "**Keeping track as weight changes over time.** BMI is most useful compared with your own earlier results, measured the same way a few months apart.",
-            "**Understanding the healthy weight range for your height.** The range shows the span of weights inside the normal BMI band (18.5 to 24.9) for your height, rather than one number to aim at.",
-          ],
-        },
+        paragraphs: [
+          "**A quick general check before a health conversation.** Many people arrive at a routine appointment unsure of their BMI and want a rough sense of where they stand. A calculator gives them the number and its category in seconds, so the conversation can start from a shared figure rather than a guess. This is general information, not medical advice — the number is a starting point for a discussion with a qualified healthcare provider, not a conclusion on its own.",
+          "**Keeping track as weight changes over time.** BMI is most useful as a comparison with your own earlier results: the same person, measured the same way, a few months apart. If your weight moves, recalculate with your current weight and the same height, and compare the new number with the old one — that shows direction and size of change rather than one snapshot.",
+          "**Understanding the healthy weight range for your height.** A single target weight can feel arbitrary, so the range is often the more useful figure: it shows the span of weights that fall inside the normal BMI band (18.5 to 24.9) for your exact height, rather than one number to aim at.",
+        ],
       },
       {
         title: "Reading your result: the number, the category, and the range",
         paragraphs: [
-          "In metric units BMI is weight in kilograms divided by height in metres squared (kg / m²); in imperial units it is 703 × weight in pounds divided by height in inches squared. For example, 65 kg at 170 cm is 65 ÷ 1.70² ≈ 22.5, inside the normal band.",
-          "The category follows the WHO's adult thresholds: below 18.5 is underweight, 18.5–24.9 normal, 25–29.9 overweight, and 30 or above obese. These are sharp lines across a continuous scale, so 24.9 and 25.0 land in different categories though they are almost identical. The healthy weight range applies the 18.5 and 24.9 boundaries to your own height. Read number, category and range together.",
+          "The BMI number itself comes from a simple formula. In metric units it is your weight in kilograms divided by your height in metres squared (kg / m²); in imperial units it is 703 times your weight in pounds divided by your height in inches squared (703 × lb / in²). Take the height and weight already filled in on the page — 65 kg and 170 cm. Convert the height to metres (1.70 m), square it (2.89), and divide: 65 ÷ 2.89 gives a BMI of about 22.5, inside the normal band of 18.5 to 24.9.",
+          "The category is where that number lands against the WHO's standard adult thresholds: below 18.5 is underweight, 18.5–24.9 is normal weight, 25–29.9 is overweight, and 30 or above is obese. These are population thresholds, which is why the page describes BMI as a screening number based on population statistics rather than a personal diagnosis. The thresholds are sharp lines across a continuous scale, so a result of 24.9 and a result of 25.0 sit in different categories even though the underlying numbers are almost identical.",
+          "That is where the third part of the result, the healthy weight range, earns its place. It is worked out by applying the normal-BMI boundaries — 18.5 and 24.9 — to your own height, giving you a weight range in kilograms or pounds rather than a single BMI number. Read all three parts together — number, category, and range — and the result says considerably more than any one of them alone.",
         ],
       },
       {
         title: "What to keep in mind before you act on a result",
         list: {
           items: [
-            "**BMI does not measure body fat.** It does not distinguish muscle from fat, or account for age, sex or body composition.",
-            "**It is not designed for children,** who are assessed on age-and-sex growth charts instead.",
-            "**A result near a boundary is still near the boundary.** The number and the healthy weight range show how close to the line you are.",
-            "**Check your inputs first.** Height is squared, so a few centimetres out moves the result more than most people expect.",
-            "**Treat the result as general information.** This tool is not medical advice — speak to a doctor or other qualified health professional before acting on a result.",
+            "**BMI does not measure body fat.** It is a ratio of weight to height, and it does not distinguish muscle from fat — so a very muscular person can show a \"high\" BMI despite low body fat. It also does not account for age, sex, or body composition. A result that surprises you is a reason to talk to a healthcare provider, not a conclusion on its own.",
+            "**It is not designed for children.** Children are assessed on age-and-sex growth charts instead, so do not use this calculator's adult thresholds to judge a child's result.",
+            "**A result near a boundary is still near the boundary.** A BMI of 25.1 is overweight by the definition, but it is far closer to the normal band than a BMI of 29.5. Do not let the category label hide how close to the line you are — the number and the healthy weight range tell you that.",
+            "**Check your inputs before you worry about the output.** Height is squared in the formula, so a height entered a few centimetres out moves the result more than most people expect. If a result looks surprising, re-check the height and weight you entered before anything else.",
+            "**Treat the result as general information.** This tool is not medical advice, and it cannot take your individual health into account. If you are considering acting on a result, speak to a doctor or another qualified health professional first.",
           ],
         },
       },
@@ -2832,37 +2799,33 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       },
       {
         title: "How to calculate your EMI, step by step",
-        list: {
-          ordered: true,
-          items: [
-            "**Enter the loan amount.** This is the principal you borrow, not the total you will repay.",
-            "**Enter the annual interest rate** as a percentage, exactly as quoted on the offer. Do not convert it to a monthly rate yourself.",
-            "**Enter the term in months.** If your term is in years, multiply by 12: five years is 60 months, seven years is 84.",
-            "**Run the calculator and review the schedule.** See your fixed monthly EMI and total interest, then read the month-by-month split of principal and interest. Compare total interest, not just the monthly payment.",
-          ],
-        },
+        paragraphs: [
+          "**1. Enter the loan amount.** This is the amount you borrow — the principal — not the total you will repay. Use the amount on your loan offer, or, if you are still deciding, the amount you actually need rather than the largest amount a lender might approve.",
+          "**2. Enter the annual interest rate.** Enter the annual rate as a percentage, exactly as quoted on a loan offer. Do not convert it to a monthly rate yourself. Check the figure first, because a small change here can move the total interest a lot over a long term.",
+          "**3. Enter the term in months.** The term must be in months, because interest accrues monthly and the calculation needs a whole number of months. If your term is given in years, multiply by 12: five years is 60 months, seven years is 84 months.",
+          "**4. Run the calculator and review the schedule.** Click \"Run — Loan / EMI Calculator\" to see your fixed monthly EMI and total interest, then read the month-by-month schedule to see how much of each payment is principal and how much is interest. Adjust any value to compare scenarios, and compare total interest, not just the monthly payment.",
+        ],
       },
       {
         title: "Who uses a loan EMI calculator — and what for",
-        list: {
-          items: [
-            "**Comparing personal loan offers.** Monthly payments can look close while total interest is far apart. Running each offer through shows the full cost in the same format.",
-            "**Checking a car loan before signing.** A longer term makes the payment look comfortable while adding interest over the extra years — you see both numbers at once.",
-            "**Planning a student loan or large purchase.** Test whether the payment fits your budget over the whole term. Try a shorter term, then a longer one.",
-          ],
-        },
+        paragraphs: [
+          "**Comparing personal loan offers.** Two lenders can quote the same amount with different rates and terms, and the monthly payments can look close while the total interest is far apart. Running each offer through the calculator shows the full cost of each in the same format, so you compare what you will repay in total, not just the monthly figure.",
+          "**Checking a car loan before signing.** A longer car-loan term can make the monthly payment look comfortable while adding a large amount of interest over the extra years. Entering the amount, rate, and term in months shows both numbers at once, so you can see what the lower payment is costing you in total interest before you agree.",
+          "**Planning a student loan or a large purchase.** For a student loan or any other fixed-rate installment loan, the calculator tests whether the monthly payment fits your budget over the whole term, not just the first few months. Try a shorter term, then a longer one, and watch the payment rise or fall as the total interest moves the other way.",
+        ],
       },
       {
         title: "How your EMI is worked out",
         paragraphs: [
-          "EMI stands for Equated Monthly Installment: the fixed monthly amount, combining principal and interest, that stays the same size over the term. The calculator uses the standard reducing-balance EMI formula, so interest each month is charged on the amount you still owe, not on the original loan.",
-          "That is why the split inside each fixed payment changes even though the payment does not. Early on, most of each payment is interest; as the balance shrinks, more goes toward principal. The amortization schedule shows this shift payment by payment.",
+          "EMI stands for Equated Monthly Installment: the fixed amount you pay each month, combining principal and interest, that keeps every payment the same size over the loan's term. This calculator uses the standard reducing-balance EMI formula. \"Reducing balance\" is the key idea: interest each month is charged on the amount you still owe, not on the original loan amount, so the balance the interest is charged on falls with every payment.",
+          "That is why the split inside each fixed payment changes, even though the payment itself does not. Early on, when the balance is highest, most of each payment is interest and only a small part reduces the principal. As the balance shrinks, less interest accrues, so more of the same fixed payment goes toward principal. The amortization schedule shows this shift payment by payment, and the payment stays fixed because the loan is fixed-rate: amount, rate, and term are all set at the start.",
         ],
       },
       {
         title: "Reading your results",
         paragraphs: [
-          "Check the monthly EMI against your budget first, but read the total interest too — on a long term it can be a large share of what you pay. A shorter term raises the monthly payment but usually cuts total interest sharply; a longer term does the opposite. The calculator shows both sides of that trade-off in numbers.",
+          "The monthly EMI is the headline number — check it against your budget first, since it is the amount you must pay every month for the full term. But it is not the whole cost. The total interest is the second number to read, and often the more revealing one: the difference between what you borrowed and what you will have repaid by the end, which on a long term can be a large share of the total paid.",
+          "The amortization schedule ties the two together. Each row is one monthly payment, split into its principal part and its interest part. Read the first few rows to see how much of your early payments is interest, then look for the point where the principal part overtakes the interest part. A shorter term raises the monthly payment but usually cuts total interest sharply; a longer term does the opposite. There is no universally right choice — it depends on what you can afford each month — but the calculator shows both sides of that trade-off in numbers.",
           "This tool gives general estimates for informational purposes only and isn't financial advice. Consult a qualified financial advisor or your lender before making financial decisions.",
         ],
       },
@@ -2919,37 +2882,34 @@ export const TOOL_GUIDES: Partial<Record<string, ToolGuide>> = {
       },
       {
         title: "How to calculate your mortgage payment, step by step",
-        list: {
-          ordered: true,
-          items: [
-            "**Enter the home price.** This is the price of the home, not the amount you borrow — the loan amount is worked out from the price and your down payment.",
-            "**Enter your down payment as a percentage.** The field starts at 20%. A larger percentage means a smaller loan.",
-            "**Enter the annual interest rate and the term in years.** The term starts at 30 years. Fractional years are accepted and converted to the nearest whole month, so there is no need to convert to months.",
-            "**Calculate, then review the schedule.** The payment is principal and interest only — add property tax, homeowners insurance, and any mortgage insurance or HOA fees separately for your real monthly cost.",
-          ],
-        },
+        paragraphs: [
+          "**1. Enter the home price.** This is the price of the home, not the amount you will borrow — the calculator works out the loan amount from this price and your down payment. If you are comparing homes at different prices, run each price separately.",
+          "**2. Enter your down payment as a percentage.** The field starts at 20%. A larger percentage means a smaller loan amount, since the loan amount is the home price minus the down payment. Enter the percentage you expect to put down, and try a higher or lower figure to see the difference.",
+          "**3. Enter the annual interest rate and the term in years.** Enter the annual rate as a percentage, as quoted on a mortgage offer, and the term in years — the field starts at 30 years. Fractional years are accepted and converted to the nearest whole month internally, so there is no need to convert years to months yourself (unlike the Loan / EMI Calculator, which takes months).",
+          "**4. Calculate, then review the schedule.** Click \"Calculate\" to see your monthly payment and total interest, then check the schedule for the principal-versus-interest split over time. The payment shown is principal and interest only: add property tax, homeowners insurance, and any mortgage insurance or HOA fees separately for your real total monthly cost.",
+        ],
       },
       {
         title: "Who uses a mortgage calculator — and what for",
-        list: {
-          items: [
-            "**First-time buyers testing a price range.** Try several prices with the same down payment, rate and term to see which sit inside your budget — before tax and insurance.",
-            "**Comparing a 15-year term with a 30-year term.** A 30-year term usually gives a lower payment but much more total interest; a 15-year term the reverse.",
-            "**Refinancing or re-checking a mortgage.** Enter the new offer's figures and compare with your current payment.",
-          ],
-        },
+        paragraphs: [
+          "**First-time buyers testing a price range.** A buyer who knows roughly what they can pay each month still has to work out which home prices that payment corresponds to. Trying several prices with the same down payment percentage, rate, and term shows the monthly payment for each, so the buyer can see which prices sit inside their budget — before tax and insurance are added on top.",
+          "**Comparing a 15-year term with a 30-year term.** The same price and down payment can produce very different loans depending on the term. A 30-year term, the default here, usually gives a lower monthly payment but much more total interest, because interest accrues for twice as long. A 15-year term usually gives a higher payment but far less total interest.",
+          "**Refinancing or re-checking an existing mortgage.** A homeowner weighing a new rate can enter the price, down payment percentage, rate, and term matching the new offer and compare the result with their current payment. The schedule shows how the principal and interest split changes as the balance falls, so they can see how much of each payment is reducing what they owe.",
+        ],
       },
       {
         title: "How your mortgage payment is worked out",
         paragraphs: [
-          "The loan amount is the home price minus the down payment, so with the default 20% down, payment and interest are calculated on the remaining 80%. From there the loan amount, rate and term produce a single fixed monthly payment that repays the loan, with interest, over exactly that term.",
-          "Interest is charged on the amount still owed, so early payments are mostly interest and later ones mostly principal. The payment stays the same; only its composition changes, as the schedule shows.",
+          "The first step is the loan amount, and it is what makes this a mortgage calculator rather than a general loan calculator. The loan amount is the home price minus the down payment. So with a 20% down payment — the default in the tool — the loan amount is the remaining 80% of the price, and the payment and total interest are calculated on that remaining amount, not on the full home price.",
+          "From there, the calculation follows the same fixed-payment logic as a general loan: the loan amount, rate, and term in years together produce a single fixed monthly payment that repays the loan, with interest, over exactly that term. Interest is charged on the amount still owed, so early payments are mostly interest and later payments mostly principal. The payment stays the same; only its composition changes, as shown in the schedule.",
         ],
       },
       {
         title: "Reading your results",
         paragraphs: [
-          "Check the monthly payment against your budget, remembering it is principal and interest only. Then read the total interest: over a 30-year term it can be very large, and when comparing terms or rates it is usually where the gap is widest, even when monthly payments look close.",
+          "The monthly payment is the first number to read, and the first to check against your budget — but it is principal and interest only. Actual monthly housing costs typically also include property tax, homeowners insurance, and sometimes mortgage insurance or HOA fees, which the page notes can add a meaningful amount on top of the base payment shown here. Add those costs separately for your real total monthly cost.",
+          "The total interest is the second number to read, and often the more revealing one: the difference between the loan amount and everything you will have repaid by the end of the term. Over a 30-year term it can be a very large sum, sometimes close to the amount borrowed. When you compare a 15-year term with a 30-year term, or two different rates, the total interest is usually where the gap is widest, even when the monthly payments look close.",
+          "The amortization schedule ties the two together. Each entry shows one payment, split into its principal and interest parts. Read the first entries to see how much of your early payments is interest, then follow the schedule forward to see the principal share grow as the balance falls. That slow start is normal: in the early years of a long mortgage the balance falls slowly, and faster later.",
           "This tool gives general estimates for informational purposes only and isn't financial advice. Consult a qualified financial advisor or your lender before making financial decisions.",
         ],
       },

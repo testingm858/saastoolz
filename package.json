@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "lastmod": "node scripts/generate-lastmod.mjs",
     "postinstall": "prisma generate",
     "db:import-mysql": "node scripts/import-to-mysql.mjs"
   },

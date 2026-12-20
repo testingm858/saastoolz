@@ -6,6 +6,7 @@ import { ArrowLeft, Eye } from "lucide-react";
 import prisma from "@/lib/prisma";
 import { renderMarkdown } from "@/lib/markdown";
 import { BASE_URL } from "@/lib/site";
+import { blogModifiedAt } from "@/lib/blog-dates";
 import { getVisitorId } from "@/lib/visitor";
 import LikeButton from "@/components/LikeButton";
 import AdSlot from "@/components/AdSlot";
@@ -41,7 +42,8 @@ export default async function BlogPostPage({ params }: Props) {
 
   // The view-count bump doesn't gate anything the reader sees — fire it
   // without blocking the render.
-  void prisma.blogPost.update({ where: { id: post.id }, data: { views: { increment: 1 } } }).catch(() => {});
+  // Raw SQL so a visit doesn't bump `updatedAt`, which means "content edited".
+  void prisma.$executeRaw`UPDATE blog_posts SET views = views + 1 WHERE id = ${post.id}`.catch(() => {});
 
   const postUrl = `${BASE_URL}/blog/${post.slug}`;
   const [visitorId, adCodes] = await Promise.all([
@@ -62,7 +64,7 @@ export default async function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.excerpt ?? undefined,
     datePublished: post.publishedAt?.toISOString(),
-    dateModified: post.updatedAt.toISOString(),
+    dateModified: blogModifiedAt(post).toISOString(),
     url: postUrl,
     image: post.coverImage ?? `${postUrl}/opengraph-image`,
     author: { "@type": "Organization", name: "SaaSToolz" },

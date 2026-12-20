@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description: "The terms of service that govern your use of SaaSToolz, including acceptable use, accounts, content, advertising and limitations of liability.",
   alternates: { canonical: "/terms" },
-  openGraph: { title: "Terms of Service | SaaSToolz", description: "The terms of service that govern your use of SaaSToolz, including acceptable use, accounts, content, advertising and limitations of liability.", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  openGraph: { type: "website", title: "Terms of Service | SaaSToolz", description: "The terms of service that govern your use of SaaSToolz, including acceptable use, accounts, content, advertising and limitations of liability.", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 
 const LAST_UPDATED = "September 15, 2026";

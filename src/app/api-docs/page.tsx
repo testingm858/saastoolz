@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "API Docs — SaaSToolz REST Endpoint",
   description: "Reference for the REST endpoint that powers every SaaSToolz tool, including how to call it, what to send and what it returns.",
   alternates: { canonical: "/api-docs" },
-  openGraph: { title: "API Docs | SaaSToolz", description: "Reference for the REST endpoint that powers every SaaSToolz tool, including how to call it, what to send and what it returns.", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  openGraph: { type: "website", title: "API Docs | SaaSToolz", description: "Reference for the REST endpoint that powers every SaaSToolz tool, including how to call it, what to send and what it returns.", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 
 const CODE_BLOCK_CLASS =

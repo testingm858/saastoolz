@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/pricing" },
   openGraph: {
+    type: "website",
     title: "Pricing | SaaSToolz",
     description: DESCRIPTION,
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],

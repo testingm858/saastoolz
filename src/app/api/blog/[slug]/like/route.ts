@@ -20,13 +20,13 @@ export async function POST(_req: NextRequest, { params }: Params) {
   if (existing) {
     await Promise.all([
       prisma.like.delete({ where: { id: existing.id } }),
-      prisma.blogPost.update({ where: { id: post.id }, data: { likes: { decrement: 1 } } }),
+      prisma.$executeRaw`UPDATE blog_posts SET likes = likes - 1 WHERE id = ${post.id}`,
     ]);
     liked = false;
   } else {
     await Promise.all([
       prisma.like.create({ data: { targetType: "blog", targetId: slug, visitorId } }),
-      prisma.blogPost.update({ where: { id: post.id }, data: { likes: { increment: 1 } } }),
+      prisma.$executeRaw`UPDATE blog_posts SET likes = likes + 1 WHERE id = ${post.id}`,
     ]);
     liked = true;
   }
