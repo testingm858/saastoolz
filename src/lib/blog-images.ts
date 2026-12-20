@@ -1,14 +1,16 @@
 // Converts an admin-uploaded blog cover image from a base64 `data:` URL into
-// a real file under /public/uploads/blog, so it ships as its own cacheable,
-// next/image-optimizable asset instead of ~2MB of inline base64 bloating the
-// DB row and every page load. Already-persisted paths and null pass through
-// unchanged (the admin form resubmits the existing value on edits that don't
-// touch the image).
-
+// a real file, so it ships as its own cacheable, next/image-optimizable asset
+// instead of ~2MB of inline base64 bloating the DB row and every page load.
+// Already-persisted paths and null pass through unchanged (the admin form
+// resubmits the existing value on edits that don't touch the image).
+//
+// Files live outside the app folder: every release publishes a fresh copy of it,
+// which deleted uploads. src/app/uploads/blog/[file]/route.ts serves them.
 import { mkdir, unlink, writeFile } from "fs/promises";
+import os from "os";
 import path from "path";
 
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "blog");
+export const UPLOAD_DIR = process.env.BLOG_UPLOAD_DIR || path.join(os.homedir(), "saastoolz-uploads", "blog");
 const PUBLIC_PREFIX = "/uploads/blog/";
 
 const EXT_BY_MIME: Record<string, string> = {
