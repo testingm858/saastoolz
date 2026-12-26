@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ALL_TOOLS, FREE_TOOLS, AI_TOOLS } from "@/lib/tools";
 
 export const metadata: Metadata = {
   title: "Changelog — What's New on SaaSToolz",
@@ -10,13 +9,54 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
+    date: "2026-12-26",
+    title: "Accuracy pass",
+    items: [
+      "Corrected pages that said a tool ran in your browser when it processes input on our servers, including the Privacy Policy and the Developer Tools page.",
+      "Added guides to the Calculators, Writing, Design and Audio category pages.",
+    ],
+  },
+  {
+    date: "2026-12-20",
+    title: "Fuller tool pages",
+    items: [
+      "Every tool page now shows its full how-to content.",
+      "Added bookmark and share buttons, and links between the color tools.",
+    ],
+  },
+  {
+    date: "2026-12-08",
+    title: "Longer guides",
+    items: ["Expanded the written guides on many tool pages with examples of when to use each tool."],
+  },
+  {
+    date: "2026-12-03",
+    title: "Calculator and PDF hubs",
+    items: [
+      "New overview pages for calculators and PDF tools.",
+      "Added worked examples and answers to common questions on the most used tools.",
+    ],
+  },
+  {
+    date: "2026-10-04",
+    title: "Bigger uploads and better compression",
+    items: [
+      "Upload limits now depend on your account: 20MB signed out, 30MB with a free account.",
+      "Compress PDF and Compress Image reduce size without damaging quality.",
+    ],
+  },
+  {
+    date: "2026-09-15",
+    title: "New calculators",
+    items: ["Added the Zakat Calculator and the Unit Converter."],
+  },
+  {
     date: "2026-07-15",
     title: "Launch",
     items: [
-      `${ALL_TOOLS.length} tools live — ${FREE_TOOLS.length} free, ${AI_TOOLS.length} Pro/AI-powered.`,
-      "Google sign-in, Stripe billing (Pro & Enterprise plans, 14-day trial).",
+      "Free PDF, image, audio, developer, SEO, writing, calculator and design tools.",
       "Searchable tool directory at /tools.",
-      "Per-tool daily usage limits for free/anonymous use; AI credit metering for Pro.",
+      "Google sign-in.",
     ],
   },
 ];

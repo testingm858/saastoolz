@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -26,6 +26,12 @@ const SHORT_TITLES: Record<string, string> = {
   "complete-guide-to-pdf-tools": "Complete Guide to Working With PDFs Online | SaaSToolz",
 };
 
+// Posts that are linked to but not published: visitors go to the matching tool
+// instead of a 404. Publishing the post takes over automatically.
+const UNPUBLISHED_FALLBACKS: Record<string, string> = {
+  "how-to-password-protect-a-pdf-and-unlock-one": "/tools/pdf-protect",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await prisma.blogPost.findUnique({ where: { slug } });
@@ -46,7 +52,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await prisma.blogPost.findUnique({ where: { slug } });
-  if (!post || !post.published) notFound();
+  if (!post || !post.published) {
+    if (UNPUBLISHED_FALLBACKS[slug]) redirect(UNPUBLISHED_FALLBACKS[slug]);
+    notFound();
+  }
 
   // The view-count bump doesn't gate anything the reader sees — fire it
   // without blocking the render.

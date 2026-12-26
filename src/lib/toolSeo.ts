@@ -790,9 +790,9 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
     ],
     faqs: [
       { q: "What's the difference between linear and radial gradients?", a: "A linear gradient transitions colors in a straight line across a chosen angle. A radial gradient transitions outward from a center point in a circle or ellipse. Pick based on the shape you want the color transition to follow." },
-      { q: "Can I use more than two colors?", a: "Yes — add as many color stops as you need, each with its own position along the gradient, for a multi-color transition." },
+      { q: "Can I use more than two colors?", a: "The generator builds two-color gradients. For more, copy the CSS and add extra color stops inside the parentheses, for example linear-gradient(135deg, #7c3aed, #f59e0b 50%, #ec4899)." },
       { q: "Will the generated CSS work in every browser?", a: "The standard linear-gradient() and radial-gradient() syntax is supported by every current major browser, so the code works without needing vendor prefixes." },
-      { q: "Does this tool send anything to a server?", a: "No — the gradient is built and rendered entirely in your browser; nothing you choose is transmitted or stored." },
+      { q: "Does this tool send anything to a server?", a: "No personal files are involved — the values you choose are sent to our servers to build the CSS, which is returned to you and not stored." },
       { q: "Is this tool free to use?", a: "Yes — completely free, with no signup required." },
     ],
   },
@@ -839,7 +839,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "image-rotate": {
     title: "Rotate Image Online — 90°, 180°, 270° | SaaSToolz",
     metaDescription:
-      "Rotate an image 90 degrees clockwise, counter-clockwise, or 180 degrees, directly in your browser. Free, instant, no signup, no watermark.",
+      "Rotate an image 90 degrees clockwise, counter-clockwise, or 180 degrees online. Free, instant, no signup, no watermark.",
     intro:
       "Rotate Image turns an image a quarter-turn clockwise, a quarter-turn counter-clockwise, or a full half-turn (180 degrees) — the standard fix for a photo or scan that came out sideways or upside-down.",
     steps: [
@@ -899,7 +899,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
   "html-encode": {
     title: "HTML Encoder/Decoder — Free, Instant | SaaSToolz",
     metaDescription:
-      "Encode special characters to HTML entities, or decode entities back to plain text, instantly in your browser. Free, no signup.",
+      "Encode special characters to HTML entities, or decode entities back to plain text, instantly. Free, no signup.",
     intro:
       "HTML Encoder/Decoder converts the five characters that have special meaning in HTML (&, <, >, \" and ') into their safe entity form, or reverses the process to turn entities like &amp; back into plain text.",
     steps: [
@@ -912,7 +912,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "Why would I need to encode these characters?", a: "If a literal < or & ends up inside HTML content without encoding, a browser can misread it as the start of a tag or entity, breaking the page or, in the worst case, enabling injected content. Encoding makes the characters display safely as text." },
       { q: "Which characters does this convert?", a: "The five with HTML significance: & becomes &amp;, < becomes &lt;, > becomes &gt;, \" becomes &quot;, and ' becomes &#39;." },
       { q: "When would I need to decode instead?", a: "When you've received HTML-encoded text (for example, from an API or a CMS export) and need the actual readable characters back, such as turning &amp; back into &." },
-      { q: "Does this tool send my text to a server?", a: "No — the conversion happens entirely in your browser; nothing you enter is transmitted or stored." },
+      { q: "Does this tool send my text to a server?", a: "Yes — your text is sent to our servers to convert and the result is returned to you; we don't store the content." },
       { q: "Is this tool free to use?", a: "Yes — completely free, with no signup and no usage limits for casual use." },
     ],
   },
@@ -1016,7 +1016,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "What do the default columns and rows look like in the CSS?", a: "By default each column and row gets an equal fraction of the available space, written as repeat(n, 1fr) — so three equal columns becomes repeat(3, 1fr)." },
       { q: "Can I set custom column widths instead of equal ones?", a: "Yes — enter your own track sizes (like 200px 1fr 2fr) instead of using the equal-column default, for layouts where columns shouldn't all be the same width." },
       { q: "Do I need to add anything else to make this work?", a: "Just apply display: grid (included in the generated code) to the container, and the grid-template and gap properties handle the layout — no extra markup is required beyond normal HTML elements inside the container." },
-      { q: "Does this tool send anything to a server?", a: "No — the CSS is generated entirely in your browser; nothing you enter is transmitted or stored." },
+      { q: "Does this tool send anything to a server?", a: "No personal files are involved — the values you choose are sent to our servers to build the CSS, which is returned to you and not stored." },
       { q: "Is this tool free to use?", a: "Yes — completely free, with no signup required." },
     ],
   },
@@ -1056,7 +1056,7 @@ const OVERRIDES: Record<string, ToolSeoContent> = {
       { q: "What's the difference between justify-content and align-items?", a: "justify-content positions items along the main axis (horizontally for a row, vertically for a column), while align-items positions them along the cross axis (the opposite direction). Switching direction swaps which one controls which visual axis." },
       { q: "Why would I use row-reverse or column-reverse instead of changing my HTML order?", a: "Reversing the direction flips the visual order without touching your markup, which keeps the DOM order (important for accessibility and tab order) separate from the visual order." },
       { q: "Do I need anything besides this CSS to make the layout work?", a: "Just apply display: flex (included in the generated code) to the container; its direct children become flex items automatically with no extra markup needed." },
-      { q: "Does this tool send anything to a server?", a: "No — the CSS is generated entirely in your browser; nothing you enter is transmitted or stored." },
+      { q: "Does this tool send anything to a server?", a: "No personal files are involved — the values you choose are sent to our servers to build the CSS, which is returned to you and not stored." },
       { q: "Is this tool free to use?", a: "Yes — completely free, with no signup required." },
     ],
   },

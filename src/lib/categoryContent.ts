@@ -68,7 +68,7 @@ export const CATEGORY_CONTENT: Partial<Record<ToolCategory, CategoryContent>> = 
   developer: {
     paragraphs: [
       "These are the small, repetitive jobs that come up constantly while building software — formatting a blob of minified JSON so you can actually read it, decoding a JWT to see what's inside without writing a script, generating a UUID, or diffing two versions of a config file. None of them are hard problems, but they're annoying enough to context-switch for, so having them all in one place, working instantly with no install, saves the actual friction.",
-      "Everything here runs client-side in your browser — the tools don't send what you paste to a server, which matters when what you're pasting is a real API response, a token, or a connection string from a project you're debugging.",
+      "Most of these tools send what you paste to our servers, which process it and return the result without storing it; JSON Viewer is the exception and works entirely in your browser. Before pasting a real API response, token or connection string, replace the secrets with sample values.",
     ],
     taskGuide: [
       { task: "Format and validate a JSON payload", toolId: "json-formatter" },
@@ -79,12 +79,12 @@ export const CATEGORY_CONTENT: Partial<Record<ToolCategory, CategoryContent>> = 
       { task: "Generate a .gitignore for your stack", toolId: "gitignore-generator" },
     ],
     privacyNote:
-      "Formatting, validation, encoding and hashing all run entirely in your browser via JavaScript — nothing you paste in (including API keys, tokens or credentials you're debugging) is ever transmitted to or stored on our servers.",
+      "Apart from JSON Viewer, the tools here process your input on our servers and do not store it. That includes formatting, encoding, decoding and hashing, so do not paste live API keys, passwords or production tokens — use redacted or sample values instead.",
     faqs: [
-      { q: "Is it safe to paste a real API response or token into these tools?", a: "For the formatting/decoding tools (JSON Formatter, JWT Decoder, etc.), processing happens entirely client-side in your browser — nothing is sent to a server. As general practice, still avoid pasting live production secrets into any third-party tool if you can substitute a redacted sample instead." },
-      { q: "Can I use these tools in a CI pipeline or script?", a: "These are interactive browser tools for quick manual checks, not an API — for automation, use the equivalent library or CLI in your language of choice." },
+      { q: "Is it safe to paste a real API response or token into these tools?", a: "Use a redacted or sample value. JSON Viewer works entirely in your browser, but the other tools here, including JSON Formatter and JWT Decoder, send your input to our servers to process it. It isn't stored, yet live secrets are safest kept out of any online tool." },
+      { q: "Can I use these tools in a CI pipeline or script?", a: "These are meant for quick manual checks in the browser — for automation, use the equivalent library or CLI in your language of choice." },
       { q: "Why does JWT Decoder show the payload without needing the secret?", a: "A JWT's header and payload are only Base64-encoded, not encrypted, so anyone can read them without the signing secret — the secret is only needed to verify the signature is valid, which is a separate step." },
-      { q: "Do these tools support very large files?", a: "Most handle typical development-sized payloads (up to a few megabytes) smoothly; extremely large inputs may render more slowly since everything processes in-browser." },
+      { q: "Do these tools support very large files?", a: "They suit typical development-sized payloads. For very large inputs, a local command-line tool will be faster and more reliable." },
     ],
   },
   seo: {
@@ -101,12 +101,92 @@ export const CATEGORY_CONTENT: Partial<Record<ToolCategory, CategoryContent>> = 
       { task: "Trace a redirect chain for a broken link", toolId: "redirect-checker" },
     ],
     privacyNote:
-      "These tools work on the content and URLs you provide directly — nothing is crawled or stored on our end beyond generating the output you asked for, and the generated tags/files are yours to use on as many sites as you need.",
+      "Your input is sent to our servers to generate the output and is not stored. Tools that check a URL, such as Redirect Checker and HTTP Header Checker, request that address from our servers. The generated tags and files are yours to use on as many sites as you need.",
     faqs: [
       { q: "Do I need all of these tags on every page?", a: "Title and meta description, yes, on every page. Canonical tags matter most when similar content is reachable at multiple URLs. Open Graph and Twitter Card tags matter most for pages you expect to be shared on social media." },
       { q: "What's the difference between robots.txt and a noindex tag?", a: "robots.txt tells crawlers which paths to avoid crawling at all; a noindex meta tag lets a page be crawled but tells search engines not to show it in results. Use noindex, not robots.txt, if a page must stay fully out of search results." },
       { q: "Does adding schema markup guarantee a rich result in Google?", a: "No — correct markup makes a page eligible for a rich result, but whether Google actually shows one depends on their own algorithms and isn't guaranteed." },
       { q: "How do I check that my sitemap and robots.txt are actually live?", a: "Visit yoursite.com/robots.txt and yoursite.com/sitemap.xml directly in a browser after uploading — both should load as plain text/XML with a 200 status, not a 404." },
+    ],
+  },
+  calculator: {
+    paragraphs: [
+      "These calculators answer questions that are easy to get slightly wrong by hand: what a loan really costs each month, how much of a price is tax, what margin a sale leaves, or when a pregnancy is due. Each one has its own page with the inputs it needs and an explanation of how to read the result.",
+      "They fall into four groups. Money covers loans, mortgages, GST/VAT, currency, profit margin, ROI and Zakat. Health covers BMI, BMR, calories and pregnancy dates. Work and business covers SaaS recurring revenue and meeting cost. Everyday covers age, percentages, time zones, fuel cost and unit conversion.",
+      "A calculator gives an estimate from the numbers you enter. For a loan or mortgage offer, a medical question or a tax filing, confirm the figure with your lender, doctor or adviser before acting on it.",
+    ],
+    taskGuide: [
+      { task: "Work out the monthly payment on a personal or car loan", toolId: "loan-calculator" },
+      { task: "Estimate a home loan payment and total interest", toolId: "mortgage-calculator" },
+      { task: "Add GST or VAT to a price, or take it back out", toolId: "gst-calculator" },
+      { task: "Check the margin and markup on a sale", toolId: "profit-calculator" },
+      { task: "Estimate how many calories you use in a day", toolId: "calorie-calculator" },
+      { task: "Convert length, weight, temperature or volume", toolId: "unit-converter" },
+    ],
+    privacyNote:
+      "Most calculators send the numbers you enter to our servers to compute the result and do not store them. Unit Converter runs entirely in your browser.",
+    faqs: [
+      { q: "Which calculator should I use for a loan versus a mortgage?", a: "Use Loan / EMI Calculator for a fixed-rate personal, car or education loan where you know the amount, rate and term. Use Mortgage Calculator for a home purchase." },
+      { q: "Where do the currency rates come from?", a: "Currency Converter uses daily European Central Bank reference rates for 30 major currencies. The rate your bank or card provider gives you will usually differ." },
+      { q: "Is BMR the same as daily calorie needs?", a: "No. BMR is the energy your body uses at complete rest. Daily needs are higher because they add activity, which Calorie Calculator estimates from your activity level." },
+    ],
+  },
+  writing: {
+    paragraphs: [
+      "This group covers the text chores that come up around writing and paperwork: fixing capitalisation, cleaning up pasted text, turning a headline into a URL slug, generating a password, and producing documents such as invoices, resumes and contract drafts.",
+      "For cleaning a messy list, the order matters. Remove extra spaces first, then remove duplicate lines, then sort. Duplicate matching is exact, so a trailing space or a different capital letter makes two lines count as different.",
+      "Contract Builder produces a starting template, not legal advice. Have a qualified lawyer review anything you intend to sign.",
+    ],
+    taskGuide: [
+      { task: "Change text to Title Case, camelCase or snake_case", toolId: "case-converter" },
+      { task: "Strip stray spaces and blank lines from pasted text", toolId: "remove-spaces" },
+      { task: "Delete repeated lines from a list", toolId: "remove-duplicates" },
+      { task: "Make a clean URL from a headline", toolId: "slug-generator" },
+      { task: "Bill a client and export the invoice", toolId: "invoice-generator" },
+      { task: "Put together a resume and save it as a PDF", toolId: "resume-builder" },
+    ],
+    privacyNote:
+      "Most writing tools send your text to our servers to process it and do not store it. Invoice Generator builds the document in your browser, but records the invoice number, company and customer details and total when you print or export it.",
+    faqs: [
+      { q: "Will Remove Duplicate Lines change the order of my list?", a: "No. The first occurrence of each line stays where it was and only later repeats are removed." },
+      { q: "Should I use a generated password as it is?", a: "Generate a different one for every account and keep it in a password manager. Length matters more than memorability when a manager stores it for you." },
+      { q: "Are the contract templates legally binding?", a: "A template is only a draft. Whether a signed agreement is enforceable depends on its contents and your jurisdiction, so get legal review for anything important." },
+    ],
+  },
+  design: {
+    paragraphs: [
+      "These generators write the CSS and SVG that is tedious to type from memory: gradients, shadows, buttons, keyframe animations, grid and flexbox layouts, blob shapes and color palettes. You set a few values and copy the result into your own stylesheet or markup.",
+      "A practical order for a new page is to choose the palette first, lay out the structure with grid or flexbox, then add depth and motion. Check text contrast against your chosen colors before you ship, and keep animations short so they do not get in the way of reading.",
+    ],
+    taskGuide: [
+      { task: "Build a set of colors from one base color", toolId: "color-palette" },
+      { task: "Create a two-color background gradient", toolId: "gradient-generator" },
+      { task: "Give a card some depth", toolId: "box-shadow" },
+      { task: "Lay out rows and columns", toolId: "grid-generator" },
+      { task: "Line up items along one axis", toolId: "flexbox-generator" },
+      { task: "Add a fade, slide, bounce or spin effect", toolId: "animation-generator" },
+    ],
+    privacyNote:
+      "The values you choose are sent to our servers to build the code, which is returned to you and not stored. The CSS and SVG you generate are yours to use.",
+    faqs: [
+      { q: "Grid or flexbox?", a: "Use flexbox when items run in one direction, such as a navigation bar. Use grid when you need rows and columns to line up together, such as a card gallery." },
+      { q: "Do I need a framework to use the generated code?", a: "No. It is plain CSS or SVG, so it works in any project." },
+    ],
+  },
+  audio: {
+    paragraphs: [
+      "There are two audio tools here. Audio Converter changes a file between MP3, WAV, OGG and FLAC. Audio Watermark mixes a short clip, such as a spoken tag, repeatedly into a track so you can share a preview without handing over the clean version.",
+      "Choose the format by what happens next. MP3 plays almost everywhere and keeps files small. WAV is uncompressed and suits editing. FLAC keeps full quality in a smaller file than WAV. Converting an MP3 to WAV or FLAC does not restore detail that MP3 compression already removed, so convert from your best source.",
+    ],
+    taskGuide: [
+      { task: "Convert a recording to another format", toolId: "audio-converter" },
+      { task: "Protect a preview track before you are paid", toolId: "audio-watermark" },
+    ],
+    privacyNote:
+      "Audio files are uploaded to our servers, processed, and deleted within 1 hour.",
+    faqs: [
+      { q: "What format is the watermarked track?", a: "An MP3, whatever formats you upload." },
+      { q: "What if my watermark clip is shorter than the track?", a: "It loops for the full length of the main track." },
     ],
   },
 };

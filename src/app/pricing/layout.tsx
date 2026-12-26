@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   title: "Pricing — Free Tools and Pro Plan",
   description: DESCRIPTION,
   alternates: { canonical: "/pricing" },
+  // Kept out of search while the Pro AI tools it advertises are switched off.
+  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     title: "Pricing | SaaSToolz",

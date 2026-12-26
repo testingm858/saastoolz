@@ -137,7 +137,7 @@ export default function PricingPage() {
             { q: "Do I need a credit card to start?", a: "No. The free plan requires no card. The Pro trial also starts without a card — you're only charged after 14 days." },
             { q: "What are AI credits?", a: "Credits are consumed when you use AI tools. Pro gets 500/month, Enterprise gets 5,000/month. They reset on your billing date." },
             { q: "Can I cancel anytime?", a: "Yes, cancel with one click from your dashboard. You keep Pro access until the end of your billing period." },
-            { q: "Are free tools really free?", a: "Yes. 121 tools are permanently free with no account required. No trial expiry, no hidden limits that switch on." },
+            { q: "Are free tools really free?", a: "Yes. 117 tools are permanently free with no account required. No trial expiry, no hidden limits that switch on." },
           ].map((faq) => (
             <div key={faq.q} className="bg-white border border-gray-100 rounded-xl p-5">
               <h3 className="font-semibold text-gray-900 mb-2">{faq.q}</h3>

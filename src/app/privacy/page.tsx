@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", title: "Privacy Policy | SaaSToolz", description: "How SaaSToolz collects, uses and protects your data, including cookies, analytics and advertising, and the choices you have over your information.", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 
-const LAST_UPDATED = "September 15, 2026";
+const LAST_UPDATED = "December 26, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -19,11 +19,18 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold text-gray-900 mb-2">1. What we collect</h2>
           <p>
-            Free tools that run entirely in your browser (most PDF, image, text and
-            developer tools) never send your file or text content to our servers —
-            it never leaves your device. Where a tool does require server
-            processing, uploaded files are processed in memory and deleted within
-            1 hour; we don&apos;t retain a copy.
+            Most free tools process your input on our servers. Text and values you
+            enter are sent to us to produce the result and are not stored; uploaded
+            files are processed and deleted within 1 hour, and we don&apos;t retain
+            a copy. A few tools, including Invoice Generator, JSON Viewer, Unit
+            Converter and HEX to RGB, do their work entirely in your browser.
+          </p>
+          <p className="mt-2">
+            One exception to note: the Invoice Generator builds your document in the
+            browser, but when you print or export it we record the invoice number,
+            your company name, email and tax number, the customer&apos;s name,
+            company and email, the currency and the total. Line items and notes are
+            not sent to us.
           </p>
           <p className="mt-2">
             If you create an account, we store your name, email address, and — if
